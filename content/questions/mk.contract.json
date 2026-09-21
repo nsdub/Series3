@@ -1,0 +1,516 @@
+{
+  "topic": "mk.contract",
+  "part": "market",
+  "questions": [
+    {
+      "id": "mk.contract.001",
+      "format": "mc",
+      "prompt": "The tick value of a corn futures contract, with a 5,000 bushel size and a quarter-cent minimum fluctuation, is:",
+      "options": [
+        "$12.50",
+        "$10.00",
+        "$25.00",
+        "$6.25"
+      ],
+      "answer": 0,
+      "explanation": "Tick value equals contract size times tick size: 5,000 bushels x $0.0025 = $12.50. The same figure applies to wheat and soybeans, which share the 5,000 bushel size.",
+      "citation": "CME contract specifications",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.contract.002",
+      "format": "mc",
+      "prompt": "A crude oil futures contract covers 1,000 barrels with a minimum fluctuation of $0.01 per barrel. One tick is worth:",
+      "options": [
+        "$10.00",
+        "$1.00",
+        "$25.00",
+        "$100.00"
+      ],
+      "answer": 0,
+      "explanation": "1,000 barrels x $0.01 = $10.00 per tick.",
+      "citation": "NYMEX contract specifications",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.contract.003",
+      "format": "mc",
+      "prompt": "A Treasury bond futures contract has a face value of $100,000 and trades in 32nds. One 32nd is worth:",
+      "options": [
+        "$31.25",
+        "$15.625",
+        "$62.50",
+        "$100.00"
+      ],
+      "answer": 0,
+      "explanation": "One full point on $100,000 face is $1,000, so one 32nd is $1,000 / 32 = $31.25.",
+      "citation": "CBOT contract specifications",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.contract.004",
+      "format": "mc",
+      "prompt": "A Eurodollar futures contract has a notional of $1,000,000 and a three-month term. One basis point is worth:",
+      "options": [
+        "$25.00",
+        "$12.50",
+        "$10.00",
+        "$100.00"
+      ],
+      "answer": 0,
+      "explanation": "$1,000,000 x 0.0001 x (3/12) = $25.00 per basis point. The minimum fluctuation of half a basis point is therefore $12.50.",
+      "citation": "CME contract specifications",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.005",
+      "format": "mc",
+      "prompt": "A gold futures contract covers 100 troy ounces with a $0.10 minimum fluctuation. One tick is worth:",
+      "options": [
+        "$10.00",
+        "$1.00",
+        "$25.00",
+        "$100.00"
+      ],
+      "answer": 0,
+      "explanation": "Tick value equals contract size times tick size: 100 troy ounces x $0.10 = $10.00. Gold and crude oil share a $10.00 tick despite very different contract sizes, because their tick sizes differ correspondingly.",
+      "citation": "COMEX contract specifications",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.contract.006",
+      "format": "mc",
+      "prompt": "A silver futures contract covers 5,000 troy ounces with a $0.005 minimum fluctuation. One tick is worth:",
+      "options": [
+        "$25.00",
+        "$12.50",
+        "$5.00",
+        "$50.00"
+      ],
+      "answer": 0,
+      "explanation": "Tick value equals contract size times tick size: 5,000 troy ounces x $0.005 = $25.00. Silver's tick is the largest among the common metals contracts, so a small price move produces a large dollar change.",
+      "citation": "COMEX contract specifications",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.007",
+      "format": "mc",
+      "prompt": "December corn is quoted at 462'4. The contract's total value is:",
+      "options": [
+        "$23,125",
+        "$46,250",
+        "$2,312.50",
+        "$4,625"
+      ],
+      "answer": 0,
+      "explanation": "462'4 means 462.5 cents, or $4.625 per bushel. On 5,000 bushels that is $23,125.",
+      "citation": "CBOT contract specifications",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.008",
+      "format": "mc",
+      "prompt": "A T-Bond future is quoted at 121-16. Its dollar value is:",
+      "options": [
+        "$121,500",
+        "$121,160",
+        "$121,050",
+        "$12,150"
+      ],
+      "answer": 0,
+      "explanation": "121-16 means 121 and 16/32 percent of par, or 121.5% of $100,000 = $121,500.",
+      "citation": "CBOT contract specifications",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.009",
+      "format": "tf",
+      "prompt": "In a futures contract, the deliverable grade is negotiated between the buyer and seller.",
+      "answer": 1,
+      "explanation": "False. Deliverable grades are specified by the exchange. Only price is negotiated between the parties.",
+      "citation": "Exchange contract specifications",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.contract.010",
+      "format": "mc",
+      "prompt": "In the delivery process, who initiates delivery?",
+      "options": [
+        "The short, by issuing a notice of intention to deliver",
+        "The long, by demanding delivery",
+        "The clearinghouse, by random assignment",
+        "The exchange, on the last trading day"
+      ],
+      "answer": 0,
+      "explanation": "The short initiates by issuing the notice. The clearinghouse then assigns it to a long, conventionally the oldest outstanding long position.",
+      "citation": "Exchange delivery rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.contract.011",
+      "format": "mc",
+      "prompt": "The seller's option in the delivery process refers to the short's right to choose:",
+      "options": [
+        "Timing within the delivery period, deliverable grade, and location",
+        "The price at which delivery is invoiced",
+        "Whether to deliver at all",
+        "Which long receives the notice"
+      ],
+      "answer": 0,
+      "explanation": "The short chooses when within the delivery period, which deliverable grade, and which approved location. It does not extend to choosing the price or the recipient.",
+      "citation": "Exchange delivery rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.012",
+      "format": "mc",
+      "prompt": "A long who does not wish to take delivery must offset:",
+      "options": [
+        "Before first notice day",
+        "Before last trading day",
+        "Within the delivery period",
+        "On the day a notice is received"
+      ],
+      "answer": 0,
+      "explanation": "First notice day is the first day a delivery notice may be issued, and it typically precedes last trading day. A long still holding on first notice day risks assignment.",
+      "citation": "Exchange delivery rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.013",
+      "format": "tf",
+      "prompt": "A cash-settled contract has a first notice day.",
+      "answer": 1,
+      "explanation": "False. Cash-settled contracts such as stock index and Eurodollar futures have no physical delivery, so there is no notice process and no first notice day. Final settlement is a cash payment against a reference index.",
+      "citation": "Exchange contract specifications",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.014",
+      "format": "mc",
+      "prompt": "A live cattle contract covers 40,000 pounds with a minimum fluctuation of $0.00025 per pound. One tick is worth:",
+      "options": [
+        "$10.00",
+        "$12.50",
+        "$25.00",
+        "$4.00"
+      ],
+      "answer": 0,
+      "explanation": "Tick value equals contract size times tick size: 40,000 pounds x $0.00025 = $10.00. Lean hogs share the same contract size and tick, so the same $10.00 figure applies there.",
+      "citation": "CME contract specifications",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.015",
+      "format": "mc",
+      "prompt": "An E-mini S&P 500 contract has a multiplier of $50 and a minimum fluctuation of 0.25 index points. One tick is worth:",
+      "options": [
+        "$12.50",
+        "$25.00",
+        "$50.00",
+        "$5.00"
+      ],
+      "answer": 0,
+      "explanation": "Tick value equals the index multiplier times the tick size: $50 x 0.25 index points = $12.50. Stock index contracts are cash settled, so there is no delivery process behind this value.",
+      "citation": "CME contract specifications",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.016",
+      "format": "mc",
+      "prompt": "The general method for computing tick value is:",
+      "options": [
+        "Contract size multiplied by the minimum price fluctuation",
+        "Contract value divided by 32",
+        "Margin divided by contract size",
+        "Price multiplied by contract size"
+      ],
+      "answer": 0,
+      "explanation": "Tick value = contract size x tick size. A question involving an unfamiliar contract expects this multiplication rather than recall of a table.",
+      "citation": "Exchange contract specifications",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.contract.017",
+      "format": "mc",
+      "prompt": "Corn moves from 458'4 to 460'0. In ticks and dollars on one contract, this is:",
+      "options": [
+        "6 ticks, $75",
+        "1.5 ticks, $18.75",
+        "6 ticks, $150",
+        "12 ticks, $150"
+      ],
+      "answer": 0,
+      "explanation": "458.5 to 460.0 is 1.5 cents, and at a quarter-cent per tick that is 6 ticks. Six ticks at $12.50 is $75.",
+      "citation": "CBOT contract specifications",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.018",
+      "format": "mc",
+      "prompt": "A soybean meal contract covers 100 tons with a $0.10 per ton minimum fluctuation. One tick is worth:",
+      "options": [
+        "$10.00",
+        "$12.50",
+        "$6.00",
+        "$25.00"
+      ],
+      "answer": 0,
+      "explanation": "Tick value equals contract size times tick size: 100 tons x $0.10 per ton = $10.00. Soybean meal is quoted in dollars per ton, unlike the grains, which are quoted in cents per bushel.",
+      "citation": "CBOT contract specifications",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.019",
+      "format": "mc",
+      "prompt": "A soybean oil contract covers 60,000 pounds with a $0.0001 per pound minimum fluctuation. One tick is worth:",
+      "options": [
+        "$6.00",
+        "$10.00",
+        "$12.50",
+        "$60.00"
+      ],
+      "answer": 0,
+      "explanation": "Tick value equals contract size times tick size: 60,000 pounds x $0.0001 per pound = $6.00. Soybean oil is quoted in cents per pound, so the tick looks small but applies to a large quantity.",
+      "citation": "CBOT contract specifications",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.contract.020",
+      "format": "tf",
+      "prompt": "The clearinghouse assigns a delivery notice to the oldest outstanding long position, by convention.",
+      "answer": 0,
+      "explanation": "True. Oldest-long assignment is the conventional method, though the precise allocation procedure is set by the clearing organisation's rules.",
+      "citation": "Clearing organisation delivery rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.021",
+      "format": "mc",
+      "prompt": "A warehouse receipt in the delivery process:",
+      "options": [
+        "Transfers title to the stored commodity",
+        "Guarantees a minimum price",
+        "Substitutes for margin",
+        "Extends the delivery period"
+      ],
+      "answer": 0,
+      "explanation": "Warehouse receipts or shipping certificates are the instruments by which title passes on delivery.",
+      "citation": "Exchange delivery rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.022",
+      "format": "mc",
+      "prompt": "Why does the nearby contract often trade at a discount to the value of the most desirable deliverable grade?",
+      "options": [
+        "Because the short chooses which grade to deliver",
+        "Because the long chooses the delivery location",
+        "Because the exchange caps the nearby price",
+        "Because storage costs are higher in the nearby month"
+      ],
+      "answer": 0,
+      "explanation": "The seller's option means the short will deliver the cheapest acceptable grade. The market prices the contract toward that cheapest-to-deliver rather than the most desirable grade.",
+      "citation": "Exchange delivery rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.contract.023",
+      "format": "mc",
+      "prompt": "A 10-year Treasury note futures contract has a face value of $100,000 and trades in half-32nds. One tick is worth:",
+      "options": [
+        "$15.625",
+        "$31.25",
+        "$7.8125",
+        "$62.50"
+      ],
+      "answer": 0,
+      "explanation": "One 32nd on $100,000 is $31.25, so half of a 32nd is $15.625.",
+      "citation": "CBOT contract specifications",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.contract.024",
+      "format": "mc",
+      "prompt": "A copper contract covers 25,000 pounds with a $0.0005 per pound minimum fluctuation. One tick is worth:",
+      "options": [
+        "$12.50",
+        "$25.00",
+        "$10.00",
+        "$5.00"
+      ],
+      "answer": 0,
+      "explanation": "Tick value equals contract size times tick size: 25,000 pounds x $0.0005 per pound = $12.50. Copper shares the $12.50 tick with corn, though the underlying quantities are entirely different.",
+      "citation": "COMEX contract specifications",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.contract.025",
+      "format": "mc",
+      "prompt": "The last trading day of a futures contract is:",
+      "options": [
+        "The final session in which that contract month trades",
+        "The first day a delivery notice may be issued",
+        "The day the exchange sets the settlement price for the year",
+        "The day position limits are lifted"
+      ],
+      "answer": 0,
+      "explanation": "Last trading day is the final session for the month. First notice day is a separate and typically earlier date governing the delivery notice process.",
+      "citation": "Exchange contract specifications",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.contract.026",
+      "format": "mc",
+      "prompt": "A Euro FX contract covers 125,000 euros with a $0.00005 minimum fluctuation. One tick is worth:",
+      "options": [
+        "$6.25",
+        "$12.50",
+        "$10.00",
+        "$62.50"
+      ],
+      "answer": 0,
+      "explanation": "Tick value equals contract size times tick size: 125,000 euros x $0.00005 = $6.25. Currency futures are quoted in US dollars per unit of the foreign currency, so the tick value is already in dollars.",
+      "citation": "CME contract specifications",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.contract.027",
+      "format": "tf",
+      "prompt": "Some contracts widen or remove daily price limits as the contract approaches delivery.",
+      "answer": 0,
+      "explanation": "True. Limits are commonly expanded or eliminated in the delivery month so that the futures price can converge freely with the cash market.",
+      "citation": "Exchange rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.028",
+      "format": "mc",
+      "prompt": "Crude oil moves from $78.40 to $79.15. On one contract this is:",
+      "options": [
+        "$750 profit to a long",
+        "$75 profit to a long",
+        "$750 profit to a short",
+        "$7,500 profit to a long"
+      ],
+      "answer": 0,
+      "explanation": "A $0.75 move on 1,000 barrels is $750, and a rising price favours the long.",
+      "citation": "NYMEX contract specifications",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.029",
+      "format": "mc",
+      "prompt": "What does the exchange NOT specify in a futures contract?",
+      "options": [
+        "The price",
+        "The contract size",
+        "The delivery months",
+        "The minimum price fluctuation"
+      ],
+      "answer": 0,
+      "explanation": "Price is the one term left to the market. Everything else is standardised so that contracts are fungible.",
+      "citation": "Exchange contract specifications",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.contract.030",
+      "format": "mc",
+      "prompt": "A T-Bond futures position moves from 118-16 to 117-08. For a long holding one contract this is:",
+      "options": [
+        "A $1,250 loss",
+        "A $1,250 gain",
+        "A $1,000 loss",
+        "A $400 loss"
+      ],
+      "answer": 0,
+      "explanation": "118 16/32 to 117 8/32 is a fall of 40 thirty-seconds. At $31.25 each, that is $1,250 against a long position.",
+      "citation": "CBOT contract specifications",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.contract.031",
+      "format": "mc",
+      "prompt": "Lean hogs trade in a 40,000 pound contract with a $0.00025 minimum fluctuation. A move of $0.0050 per pound equals:",
+      "options": [
+        "$200",
+        "$100",
+        "$20",
+        "$500"
+      ],
+      "answer": 0,
+      "explanation": "40,000 pounds x $0.0050 = $200. Equivalently, 20 ticks at $10 each.",
+      "citation": "CME contract specifications",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.contract.032",
+      "format": "tf",
+      "prompt": "Because contract terms are standardised, a December corn contract bought from one trader can be offset by selling to a different trader.",
+      "answer": 0,
+      "explanation": "True. Standardisation makes contracts fungible and clearinghouse interposition makes offset operationally possible, so the original counterparty is irrelevant.",
+      "citation": "Market structure principles",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.contract.033",
+      "format": "mc",
+      "prompt": "Which contract has the largest tick value among the following?",
+      "options": [
+        "Silver at $25.00",
+        "Corn at $12.50",
+        "Gold at $10.00",
+        "Soybean oil at $6.00"
+      ],
+      "answer": 0,
+      "explanation": "Silver's 5,000 ounce size and $0.005 fluctuation produce a $25.00 tick, the largest of the four.",
+      "citation": "Exchange contract specifications",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.034",
+      "format": "mc",
+      "prompt": "Wheat rises from $6.42 to $6.55 per bushel. On two contracts this is:",
+      "options": [
+        "$1,300",
+        "$650",
+        "$130",
+        "$2,600"
+      ],
+      "answer": 0,
+      "explanation": "A $0.13 move on 5,000 bushels is $650 per contract, so $1,300 on two.",
+      "citation": "CBOT contract specifications",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.035",
+      "format": "mc",
+      "prompt": "A Japanese yen contract covers 12,500,000 yen with a $0.0000005 minimum fluctuation. One tick is worth:",
+      "options": [
+        "$6.25",
+        "$12.50",
+        "$625.00",
+        "$1.25"
+      ],
+      "answer": 0,
+      "explanation": "Tick value equals contract size times tick size: 12,500,000 yen x $0.0000005 = $6.25. The yen contract carries more decimal places than other currencies because the yen is worth a small fraction of a dollar.",
+      "citation": "CME contract specifications",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.contract.036",
+      "format": "mc",
+      "prompt": "Delivery points in a futures contract are:",
+      "options": [
+        "Approved locations specified by the exchange, such as warehouses or pipelines",
+        "Chosen by the long at the time of assignment",
+        "Negotiated between the parties at delivery",
+        "Set by the CFTC for each commodity"
+      ],
+      "answer": 0,
+      "explanation": "The exchange specifies approved delivery locations. Within those, the short chooses which to use as part of the seller's option.",
+      "citation": "Exchange contract specifications",
+      "difficulty": 2
+    }
+  ]
+}

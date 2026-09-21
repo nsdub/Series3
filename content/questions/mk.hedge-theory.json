@@ -1,0 +1,387 @@
+{
+  "topic": "mk.hedge-theory",
+  "part": "market",
+  "questions": [
+    {
+      "id": "mk.hedge-theory.001",
+      "format": "mc",
+      "prompt": "A short hedge is used by someone who:",
+      "options": [
+        "Owns or will own the commodity and fears a price decline",
+        "Will buy the commodity later and fears a price rise",
+        "Holds no cash position",
+        "Wants unlimited upside"
+      ],
+      "answer": 0,
+      "explanation": "The owner of a commodity fearing a decline sells futures. Producers, elevators, miners, and portfolio managers holding assets all take short hedges.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.hedge-theory.002",
+      "format": "mc",
+      "prompt": "A long hedge is used by someone who:",
+      "options": [
+        "Will buy the commodity later and fears a price rise",
+        "Owns the commodity and fears a decline",
+        "Is speculating on a rally",
+        "Holds an inverted spread"
+      ],
+      "answer": 0,
+      "explanation": "A future buyer fearing a rise buys futures. Processors, refiners, and manufacturers buying inputs take long hedges.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.hedge-theory.003",
+      "format": "mc",
+      "prompt": "The mnemonic that reliably resolves hedge direction is:",
+      "options": [
+        "Hedge the position you do not yet have — sell later means sell futures now",
+        "Always sell futures",
+        "Hedgers are always long",
+        "Match the futures month to the cash month"
+      ],
+      "answer": 0,
+      "explanation": "If you will sell the commodity later, sell futures. If you will buy it later, buy futures. Stating the direction before computing size prevents the most expensive error in the topic.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.004",
+      "format": "tf",
+      "prompt": "A hedge eliminates price risk entirely.",
+      "answer": 1,
+      "explanation": "False. A hedge converts price risk into basis risk, which is smaller and more predictable but not zero.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.hedge-theory.005",
+      "format": "tf",
+      "prompt": "A futures hedge gives up the favourable price move as well as protecting against the unfavourable one.",
+      "answer": 0,
+      "explanation": "True. The hedge works in both directions. A hedger who wants protection while keeping the upside should buy an option instead, and pay the premium for that asymmetry.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.hedge-theory.006",
+      "format": "mc",
+      "prompt": "The primary purpose of a hedge is to:",
+      "options": [
+        "Lock in a price",
+        "Generate trading profits",
+        "Increase leverage",
+        "Reduce margin requirements"
+      ],
+      "answer": 0,
+      "explanation": "A hedge is not a profit centre. Its purpose is price certainty, accepting that a favourable move is forgone along with the unfavourable one.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.hedge-theory.007",
+      "format": "mc",
+      "prompt": "Anticipatory hedging is:",
+      "options": [
+        "Hedging an exposure that does not yet exist but is genuinely expected",
+        "Hedging after the cash position is sold",
+        "Hedging with options only",
+        "Over-hedging deliberately"
+      ],
+      "answer": 0,
+      "explanation": "A farmer hedging an unplanted crop or a processor hedging an order not yet won is hedging anticipatorily. It qualifies as bona fide hedging provided the anticipated position is genuine.",
+      "citation": "CFTC Regulation 1.3(z)",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.008",
+      "format": "mc",
+      "prompt": "Cross hedging adds which risk on top of ordinary basis risk?",
+      "options": [
+        "Correlation risk between the two commodities",
+        "Credit risk",
+        "Delivery risk",
+        "Regulatory risk"
+      ],
+      "answer": 0,
+      "explanation": "Hedging jet fuel with heating oil or a corporate bond portfolio with Treasury futures introduces the risk that the two do not move together as expected.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.009",
+      "format": "mc",
+      "prompt": "Selective hedging means:",
+      "options": [
+        "Hedging only part of the exposure or lifting a hedge on a market view, which reintroduces speculation",
+        "Using only options to hedge",
+        "Hedging only in normal markets",
+        "Hedging with the nearby month only"
+      ],
+      "answer": 0,
+      "explanation": "A hedge placed and lifted on a price opinion is a directional bet on timing. The pure hedge maintains the offset regardless of view.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.010",
+      "format": "mc",
+      "prompt": "Over-hedging is:",
+      "options": [
+        "Holding a futures position larger than the cash position, which is speculation on the excess",
+        "Hedging too early",
+        "Using more than one contract month",
+        "Hedging with both futures and options"
+      ],
+      "answer": 0,
+      "explanation": "The excess beyond the cash position is a speculative position and is not entitled to hedge margin or position-limit treatment.",
+      "citation": "Hedging theory; CFTC Regulation 1.3(z)",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.011",
+      "format": "mc",
+      "prompt": "The economic rationale for allowing a bona fide hedger to exceed speculative position limits is that:",
+      "answer": 0,
+      "explanation": "Position limits exist to prevent a single trader accumulating a position large enough to distort the market. A hedger's position is tied to a genuine cash-market exposure, so it does not carry that risk — which is why the exemption exists and why demonstrating the cash position is a condition of it.",
+      "citation": "CEA Section 4a(c); CFTC Part 150",
+      "difficulty": 2,
+      "options": [
+        "The futures position offsets a real cash exposure, so it lacks the manipulative potential the limit addresses",
+        "Hedgers pay higher commissions and so earn the privilege",
+        "Hedgers are always larger firms than speculators",
+        "Hedgers trade only in the deferred months"
+      ]
+    },
+    {
+      "id": "mk.hedge-theory.012",
+      "format": "mc",
+      "prompt": "Which participant would take a long hedge?",
+      "options": [
+        "A chocolate manufacturer that will buy cocoa in six months",
+        "A cocoa farmer with a growing crop",
+        "A warehouse holding cocoa inventory",
+        "A speculator expecting cocoa to fall"
+      ],
+      "answer": 0,
+      "explanation": "A future buyer fearing a price rise buys futures. The farmer and warehouse both own or will own the commodity and would take short hedges.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.hedge-theory.013",
+      "format": "mc",
+      "prompt": "A portfolio manager holding equities and fearing a market decline would:",
+      "options": [
+        "Sell stock index futures — a short hedge",
+        "Buy stock index futures",
+        "Write puts",
+        "Take no position"
+      ],
+      "answer": 0,
+      "explanation": "Holding an asset and fearing a decline is the classic short hedge. The number of contracts is adjusted by the portfolio's beta.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.014",
+      "format": "mc",
+      "prompt": "A manager expecting a large cash inflow to invest and fearing the market will rise first would:",
+      "options": [
+        "Buy stock index futures — a long hedge",
+        "Sell stock index futures",
+        "Buy puts",
+        "Wait and invest at market"
+      ],
+      "answer": 0,
+      "explanation": "A future buyer fearing a rise takes a long hedge. This is sometimes called a cash-substitution or anticipatory hedge.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.015",
+      "format": "mc",
+      "prompt": "In June a farmer sells December corn at $4.50. In October cash is $4.00 and futures $4.10. The farmer's effective price is:",
+      "options": [
+        "$4.40",
+        "$4.00",
+        "$4.50",
+        "$4.10"
+      ],
+      "answer": 0,
+      "explanation": "Cash sale of $4.00 plus a futures gain of $0.40 gives $4.40. Equivalently, the initial futures price of $4.50 plus the ending basis of minus $0.10.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.016",
+      "format": "mc",
+      "prompt": "In the same hedge, had corn risen to $5.00 cash and $5.00 futures, the farmer's effective price would be approximately:",
+      "options": [
+        "$4.50, since the futures loss offsets the higher cash price",
+        "$5.00",
+        "$4.00",
+        "$5.50"
+      ],
+      "answer": 0,
+      "explanation": "The farmer sells cash at $5.00 but loses $0.50 on the short futures, netting about $4.50. The hedge works in both directions, which is exactly its cost.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.017",
+      "format": "tf",
+      "prompt": "Hedge accounts receive lower margin than speculative accounts.",
+      "answer": 0,
+      "explanation": "True. The offsetting cash position reduces the economic risk being secured, so the requirement is lower.",
+      "citation": "Exchange margin rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.hedge-theory.018",
+      "format": "mc",
+      "prompt": "A trader designates an account as a hedge account but holds no cash position. This is:",
+      "options": [
+        "A serious violation, since hedge status requires a demonstrable cash position",
+        "Permissible if the trader intends to acquire one eventually",
+        "Permissible if margin is paid in full",
+        "A recordkeeping matter only"
+      ],
+      "answer": 0,
+      "explanation": "Claiming hedge treatment without a cash position misrepresents the account to obtain lower margin and position-limit relief to which the trader is not entitled.",
+      "citation": "CFTC Regulation 1.3(z)",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.019",
+      "format": "mc",
+      "prompt": "Basis risk is best described as:",
+      "options": [
+        "The risk that the cash-futures relationship changes between placing and lifting the hedge",
+        "The risk that the futures price moves",
+        "The risk the counterparty defaults",
+        "The risk of a margin call"
+      ],
+      "answer": 0,
+      "explanation": "The hedge neutralises the absolute price level and leaves the hedger exposed to changes in the relationship between cash and futures.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.hedge-theory.020",
+      "format": "mc",
+      "prompt": "Which is the strongest argument that hedging is not speculation?",
+      "options": [
+        "The hedger holds an offsetting cash position, so the combined exposure is reduced rather than created",
+        "Hedgers trade smaller size",
+        "Hedgers use only nearby months",
+        "Hedgers are always commercial firms"
+      ],
+      "answer": 0,
+      "explanation": "The futures position offsets an existing exposure. Speculation creates an exposure that did not exist before; hedging reduces one that did.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.021",
+      "format": "mc",
+      "prompt": "An exporter with a forward sale commitment in a foreign currency would most likely:",
+      "options": [
+        "Take a hedge in currency futures to lock in the exchange rate",
+        "Take no action",
+        "Buy commodity futures",
+        "Write options on the currency"
+      ],
+      "answer": 0,
+      "explanation": "A committed future receipt in a foreign currency is an exposure to exchange-rate movement, and currency futures hedge it directly.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.022",
+      "format": "tf",
+      "prompt": "A hedger who wants downside protection while keeping upside participation should sell futures.",
+      "answer": 1,
+      "explanation": "False. Selling futures gives up the upside. Buying a put sets a floor while leaving the upside open, at the cost of the premium.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.hedge-theory.023",
+      "format": "mc",
+      "prompt": "A hedge ratio for a cross hedge should reflect:",
+      "options": [
+        "The relationship between the cash commodity and the futures contract used",
+        "The margin requirement",
+        "The number of contract months listed",
+        "The bid-ask spread"
+      ],
+      "answer": 0,
+      "explanation": "Because the two are not identical, the number of contracts must be adjusted for how they move relative to each other, rather than matching quantity one for one.",
+      "citation": "Hedging theory",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.hedge-theory.024",
+      "format": "mc",
+      "prompt": "A refiner buying crude and selling refined products is naturally exposed to:",
+      "options": [
+        "The refining margin, which can be hedged with a crack spread",
+        "Only the price of crude",
+        "Only the price of petrol",
+        "No commodity price risk"
+      ],
+      "answer": 0,
+      "explanation": "The refiner's economics depend on the difference between input and output prices, so hedging with a crack spread addresses the actual exposure more precisely than hedging either leg alone.",
+      "citation": "Hedging theory",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.hedge-theory.025",
+      "format": "mc",
+      "prompt": "Which statement about a perfect hedge is accurate?",
+      "options": [
+        "It requires the basis to be unchanged between placement and lifting",
+        "It requires the futures price to be unchanged",
+        "It eliminates the need for margin",
+        "It is achievable only with options"
+      ],
+      "answer": 0,
+      "explanation": "If the ending basis equals the beginning basis, the futures result exactly offsets the cash move relative to the initial futures price. Basis change is the only source of variance.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.026",
+      "format": "mc",
+      "prompt": "An elevator holding grain inventory has which natural exposure?",
+      "options": [
+        "Long the cash commodity, so it fears a price decline",
+        "Short the cash commodity, so it fears a price rise",
+        "No exposure, since it merely stores grain",
+        "Exposure only to storage costs"
+      ],
+      "answer": 0,
+      "explanation": "Owning inventory is a long cash position. The elevator hedges by selling futures — a short hedge.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.hedge-theory.027",
+      "format": "mc",
+      "prompt": "Why is a hedge described as converting price risk into basis risk rather than removing risk?",
+      "options": [
+        "The cash and futures legs may not move identically, leaving the difference as the residual exposure",
+        "Margin calls create new risk",
+        "Commissions offset the benefit",
+        "Futures contracts can default"
+      ],
+      "answer": 0,
+      "explanation": "The offset is close but not exact. Whatever the cash and futures legs fail to cancel is the basis change, and that residual is what the hedger retains.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    }
+  ]
+}

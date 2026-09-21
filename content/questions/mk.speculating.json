@@ -1,0 +1,474 @@
+{
+  "topic": "mk.speculating",
+  "part": "market",
+  "questions": [
+    {
+      "id": "mk.speculating.001",
+      "format": "mc",
+      "prompt": "A trader buys 2 December corn at 442'0 and sells at 456'4. The result is:",
+      "options": [
+        "A profit of $1,450",
+        "A profit of $725",
+        "A loss of $1,450",
+        "A profit of $2,900"
+      ],
+      "answer": 0,
+      "explanation": "The move is 14.5 cents, which is 58 quarter-cent ticks. At $12.50 per tick on two contracts: 58 x $12.50 x 2 = $1,450. Checking the other way, $0.145 x 5,000 x 2 = $1,450.",
+      "citation": "Standard futures calculations",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.speculating.002",
+      "format": "mc",
+      "prompt": "A trader sells 1 crude at $78.40 and buys back at $76.15. The result is:",
+      "options": [
+        "A profit of $2,250",
+        "A loss of $2,250",
+        "A profit of $225",
+        "A profit of $22,500"
+      ],
+      "answer": 0,
+      "explanation": "The market moved $2.25 in the short's favour. On 1,000 barrels that is $2,250.",
+      "citation": "Standard futures calculations",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.speculating.003",
+      "format": "mc",
+      "prompt": "A trader buys 1 T-Bond at 118-16 and sells at 117-08. The result is:",
+      "options": [
+        "A loss of $1,250",
+        "A gain of $1,250",
+        "A loss of $1,000",
+        "A loss of $400"
+      ],
+      "answer": 0,
+      "explanation": "From 118 16/32 to 117 8/32 is a fall of 40 thirty-seconds against a long. At $31.25 each that is $1,250.",
+      "citation": "Standard futures calculations",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.speculating.004",
+      "format": "mc",
+      "prompt": "A trader sells 5 gold at $1,842.30 and buys back at $1,851.80. The result is:",
+      "options": [
+        "A loss of $4,750",
+        "A profit of $4,750",
+        "A loss of $950",
+        "A loss of $475"
+      ],
+      "answer": 0,
+      "explanation": "The market rose $9.50 against the short. On 100 ounces that is $950 per contract, and five contracts gives $4,750.",
+      "citation": "Standard futures calculations",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.speculating.005",
+      "format": "mc",
+      "prompt": "A trader buys 1 corn at $4.42 with initial margin of $1,500 and sells at $4.565. Return on margin is approximately:",
+      "options": [
+        "48.3%",
+        "3.3%",
+        "14.5%",
+        "24.2%"
+      ],
+      "answer": 0,
+      "explanation": "Profit is $0.145 x 5,000 = $725. Return on margin is $725 / $1,500 = 48.3%, on an underlying move of only about 3.3%. That gap is leverage.",
+      "citation": "Standard futures calculations",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.speculating.006",
+      "format": "mc",
+      "prompt": "A trader deposits $5,000, buys 1 contract with initial margin $3,000 and maintenance $2,200, and the position loses $2,100. The trader:",
+      "options": [
+        "Receives no margin call, since equity of $2,900 exceeds maintenance",
+        "Must deposit $2,100",
+        "Must deposit $300",
+        "Must deposit $800"
+      ],
+      "answer": 0,
+      "explanation": "Equity is $5,000 minus $2,100, which is $2,900. That exceeds the $2,200 maintenance level, so no call is issued. Compare equity against maintenance to decide whether a call exists.",
+      "citation": "Exchange margin rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.speculating.007",
+      "format": "mc",
+      "prompt": "The same trader instead deposits only $3,000. After the $2,100 loss, the call is for:",
+      "options": [
+        "$2,100",
+        "$1,300",
+        "$300",
+        "No call"
+      ],
+      "answer": 0,
+      "explanation": "Equity is $900, below the $2,200 maintenance level, so a call is issued for the amount restoring equity to the initial $3,000 — that is, $2,100.",
+      "citation": "Exchange margin rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.speculating.008",
+      "format": "mc",
+      "prompt": "Commission quoted as '$10 round turn' means:",
+      "options": [
+        "$10 total for both opening and closing the position",
+        "$10 for each side, $20 total",
+        "$10 per contract per day",
+        "$10 plus exchange fees per side"
+      ],
+      "answer": 0,
+      "explanation": "A round turn covers the complete open and close. It is not per side, and exam questions frequently include a round-turn charge that must be deducted from gross P&L.",
+      "citation": "Industry commission conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.speculating.009",
+      "format": "mc",
+      "prompt": "A trader buys corn at $4.42 with a $50 round-turn commission on a 5,000 bushel contract. Break-even is:",
+      "options": [
+        "$4.43",
+        "$4.41",
+        "$4.42",
+        "$4.47"
+      ],
+      "answer": 0,
+      "explanation": "A $50 cost on 5,000 bushels is $0.01 per bushel. Break-even for a long is the entry price plus costs: $4.43.",
+      "citation": "Standard futures calculations",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.speculating.010",
+      "format": "mc",
+      "prompt": "Pyramiding refers to:",
+      "options": [
+        "Adding to a winning position, conventionally in decreasing increments",
+        "Averaging down on a losing position",
+        "Spreading across multiple commodities",
+        "Rolling a position to a later month"
+      ],
+      "answer": 0,
+      "explanation": "Pyramiding increases exposure as the position works, which also raises the average entry on a long and enlarges the position precisely when it is already large.",
+      "citation": "Trading conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.speculating.011",
+      "format": "mc",
+      "prompt": "A trader long 1 contract sells 2 contracts. The resulting position is:",
+      "options": [
+        "Short 1 contract",
+        "Flat",
+        "Long 1 contract",
+        "Short 2 contracts"
+      ],
+      "answer": 0,
+      "explanation": "The first sale offsets the existing long and the second opens a new short. The trader ends up short one contract.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.speculating.012",
+      "format": "mc",
+      "prompt": "A trader short 3 contracts buys 5. The resulting position is:",
+      "options": [
+        "Long 2 contracts",
+        "Short 2 contracts",
+        "Flat",
+        "Long 5 contracts"
+      ],
+      "answer": 0,
+      "explanation": "Three of the purchases offset the short, leaving two new long contracts.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.speculating.013",
+      "format": "mc",
+      "prompt": "A trader sells 2 wheat at $6.55 and buys back at $6.28, with a $40 round turn per contract. Net result is:",
+      "options": [
+        "A profit of $2,620",
+        "A profit of $2,700",
+        "A profit of $2,660",
+        "A loss of $2,620"
+      ],
+      "answer": 0,
+      "explanation": "The move of $0.27 in the short's favour on 5,000 bushels is $1,350 per contract, or $2,700 on two. Less $80 in commissions gives $2,620.",
+      "citation": "Standard futures calculations",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.speculating.014",
+      "format": "mc",
+      "prompt": "A trader buys 1 silver at $24.10 and sells at $24.62. The result is:",
+      "options": [
+        "A profit of $2,600",
+        "A profit of $260",
+        "A loss of $2,600",
+        "A profit of $520"
+      ],
+      "answer": 0,
+      "explanation": "Silver covers 5,000 troy ounces, so a $0.52 move is $0.52 x 5,000 = $2,600. The trader was long into a rising market, so the result is a profit. Checking by ticks: $0.52 divided by the $0.005 tick is 104 ticks at $25.00 each, which is the same $2,600.",
+      "citation": "Standard futures calculations",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.speculating.015",
+      "format": "mc",
+      "prompt": "Account equity is defined as:",
+      "options": [
+        "Cash deposited plus or minus open-trade profit and loss",
+        "Cash deposited only",
+        "Initial margin plus maintenance margin",
+        "Contract value minus margin"
+      ],
+      "answer": 0,
+      "explanation": "Equity reflects deposits adjusted for the marked-to-market value of open positions, which is what is compared against maintenance margin.",
+      "citation": "Exchange margin rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.speculating.016",
+      "format": "mc",
+      "prompt": "Break-even for a short position is:",
+      "options": [
+        "Entry price minus costs per unit",
+        "Entry price plus costs per unit",
+        "Entry price alone",
+        "The maintenance margin level"
+      ],
+      "answer": 0,
+      "explanation": "The short profits as the price falls, so the market must fall by the cost per unit before the trade breaks even.",
+      "citation": "Standard futures calculations",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.speculating.017",
+      "format": "mc",
+      "prompt": "A trader buys 3 lean hogs at $0.8240 and sells at $0.8395 per pound. The result is:",
+      "options": [
+        "A profit of $1,860",
+        "A profit of $620",
+        "A loss of $1,860",
+        "A profit of $186"
+      ],
+      "answer": 0,
+      "explanation": "A $0.0155 move on 40,000 pounds is $620 per contract, and three contracts gives $1,860.",
+      "citation": "Standard futures calculations",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.speculating.018",
+      "format": "tf",
+      "prompt": "A futures trader who computes P&L by ticks and by price difference should get the same answer.",
+      "answer": 0,
+      "explanation": "True. Counting ticks and multiplying by tick value must equal the price difference multiplied by contract size. The two methods agreeing is the fastest available check on an arithmetic slip.",
+      "citation": "Standard futures calculations",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.speculating.019",
+      "format": "mc",
+      "prompt": "A trader long 2 Eurodollar contracts sees the rate implied by the price fall by 12 basis points in their favour. The result is:",
+      "options": [
+        "A profit of $600",
+        "A profit of $300",
+        "A profit of $1,200",
+        "A loss of $600"
+      ],
+      "answer": 0,
+      "explanation": "One basis point is $25 on a Eurodollar contract. Twelve basis points is $300 per contract, and two contracts gives $600.",
+      "citation": "CME contract specifications",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.speculating.020",
+      "format": "mc",
+      "prompt": "A trader deposits $8,000 and buys 2 contracts with initial margin $3,200 each. Excess equity at the outset is:",
+      "options": [
+        "$1,600",
+        "$4,800",
+        "$8,000",
+        "Zero"
+      ],
+      "answer": 0,
+      "explanation": "Total initial margin is $6,400. Equity of $8,000 less that requirement leaves $1,600 of excess.",
+      "citation": "Exchange margin rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.speculating.021",
+      "format": "mc",
+      "prompt": "A trader buys 1 soybean contract at $13.24 and sells at $13.06. The result is:",
+      "options": [
+        "A loss of $900",
+        "A profit of $900",
+        "A loss of $90",
+        "A loss of $1,800"
+      ],
+      "answer": 0,
+      "explanation": "An $0.18 move against a long on 5,000 bushels is $900.",
+      "citation": "Standard futures calculations",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.speculating.022",
+      "format": "mc",
+      "prompt": "Which sequence correctly orders the steps for a futures P&L calculation?",
+      "options": [
+        "Identify direction, count the move, multiply by contract size or tick value, multiply by contracts",
+        "Multiply by contracts, then identify direction",
+        "Compute return on margin, then direction",
+        "Deduct commissions, then determine direction"
+      ],
+      "answer": 0,
+      "explanation": "Fixing the direction first prevents the sign error that is the most common and most costly mistake. The arithmetic follows from there.",
+      "citation": "Standard futures calculations",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.speculating.023",
+      "format": "mc",
+      "prompt": "A trader short 1 live cattle contract at $1.8250 buys back at $1.7960. The result is:",
+      "options": [
+        "A profit of $1,160",
+        "A loss of $1,160",
+        "A profit of $290",
+        "A profit of $116"
+      ],
+      "answer": 0,
+      "explanation": "A $0.0290 fall favours the short. On 40,000 pounds that is $1,160.",
+      "citation": "Standard futures calculations",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.speculating.024",
+      "format": "mc",
+      "prompt": "Return on margin is computed on:",
+      "options": [
+        "The margin posted, not the contract value",
+        "The full contract value",
+        "The account's total equity",
+        "The maintenance margin only"
+      ],
+      "answer": 0,
+      "explanation": "Percentage return is measured against the capital committed, which is the margin. Computing it on contract value obscures the leverage entirely.",
+      "citation": "Standard futures calculations",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.speculating.025",
+      "format": "mc",
+      "prompt": "A trader buys 4 copper contracts at $3.8420 and sells at $3.8975 per pound. The result is:",
+      "options": [
+        "A profit of $5,550",
+        "A profit of $1,387.50",
+        "A loss of $5,550",
+        "A profit of $555"
+      ],
+      "answer": 0,
+      "explanation": "A $0.0555 move on 25,000 pounds is $1,387.50 per contract, and four contracts gives $5,550.",
+      "citation": "Standard futures calculations",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.speculating.026",
+      "format": "tf",
+      "prompt": "Reversing a position means closing it and establishing the opposite position in a single transaction.",
+      "answer": 0,
+      "explanation": "True. A trader long 1 who sells 2 has offset the long and opened a short, ending net short 1.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.speculating.027",
+      "format": "mc",
+      "prompt": "A trader with equity of $4,200 holds 1 contract with maintenance margin of $4,200. The trader:",
+      "options": [
+        "Receives no call, since equity is not below maintenance",
+        "Must deposit the difference to initial",
+        "Must liquidate",
+        "Receives a call for $4,200"
+      ],
+      "answer": 0,
+      "explanation": "A call is triggered only when equity falls below maintenance. Equity exactly at maintenance does not trigger one.",
+      "citation": "Exchange margin rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.speculating.028",
+      "format": "mc",
+      "prompt": "A trader buys 1 E-mini S&P at 4,512.50 and sells at 4,528.75. The result is:",
+      "options": [
+        "A profit of $812.50",
+        "A profit of $1,625",
+        "A loss of $812.50",
+        "A profit of $325"
+      ],
+      "answer": 0,
+      "explanation": "The move is 16.25 index points. At a $50 multiplier that is $812.50. Equivalently, 65 ticks at $12.50 each.",
+      "citation": "CME contract specifications",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.speculating.029",
+      "format": "mc",
+      "prompt": "Net P&L differs from gross P&L by:",
+      "options": [
+        "Commissions and fees",
+        "Margin posted",
+        "Variation margin received",
+        "The settlement price adjustment"
+      ],
+      "answer": 0,
+      "explanation": "Commissions and exchange fees are deducted from the gross trading result. Margin is not a cost and does not enter the P&L calculation.",
+      "citation": "Standard futures calculations",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.speculating.030",
+      "format": "mc",
+      "prompt": "A trader is long 2 wheat at $6.10 and the market falls to $5.94. Marked to market, the account is:",
+      "options": [
+        "Debited $1,600",
+        "Credited $1,600",
+        "Debited $800",
+        "Debited $160"
+      ],
+      "answer": 0,
+      "explanation": "A $0.16 move against a long on 5,000 bushels is $800 per contract, and two contracts gives $1,600 debited as variation margin.",
+      "citation": "Clearing organisation rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.speculating.031",
+      "format": "mc",
+      "prompt": "A trader's account shows equity of $14,500 against total initial margin of $11,000 and total maintenance of $8,200. The amount available for withdrawal is:",
+      "options": [
+        "$3,500",
+        "$6,300",
+        "$14,500",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Excess is measured against initial margin: $14,500 less $11,000 leaves $3,500. Maintenance governs whether a call is issued, not how much may be withdrawn.",
+      "citation": "Exchange margin rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.speculating.032",
+      "format": "mc",
+      "prompt": "A trader buys 3 soybean meal contracts at $342.10 and sells at $348.60 per ton. The result is:",
+      "options": [
+        "A profit of $1,950",
+        "A profit of $650",
+        "A loss of $1,950",
+        "A profit of $195"
+      ],
+      "answer": 0,
+      "explanation": "A $6.50 move on a 100 ton contract is $650 per contract, and three contracts gives $1,950.",
+      "citation": "CBOT contract specifications",
+      "difficulty": 3
+    }
+  ]
+}
