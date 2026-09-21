@@ -1,0 +1,299 @@
+@import 'tailwindcss';
+
+/* ════════════════════════════════════════════════════════════════════
+   PIT — five trading floors, one deck of cards.
+
+   Every pit redefines the same eight tokens. Nothing else in the app
+   names a colour, so adding a floor means adding one block here.
+   ════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Open Outcry — Chicago, manila cards on a chalked quote board. */
+  --floor: #1b2420;        /* the wall behind the board */
+  --floor-2: #141b18;      /* recessed areas, the tape channel */
+  --card: #e8dfc8;         /* manila trading card stock */
+  --card-2: #d9ceb2;       /* card alternate, ruled areas */
+  --ink: #221e17;          /* pencil on card */
+  --ink-2: #6a6152;        /* secondary pencil */
+  --up: #2f8f5b;           /* board green, an uptick */
+  --down: #c2342a;         /* trading-jacket oxblood, a downtick */
+  --brass: #c89b3c;        /* the rail, and LIMIT UP */
+  --chrome: #cfd8cf;       /* text on the floor */
+
+  --font-board: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --font-body: 'Archivo', system-ui, sans-serif;
+  --font-num: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --card-skew: -0.5deg;
+  --stamp-ease: cubic-bezier(0.2, 1.5, 0.4, 1);
+  --nav-h: calc(62px + env(safe-area-inset-bottom, 0px));
+  --tape-h: 30px;
+}
+
+[data-pit='terminal'] {
+  --floor: #080a08;
+  --floor-2: #000200;
+  --card: #0f1410;
+  --card-2: #16201a;
+  --ink: #ffb000;          /* amber phosphor */
+  --ink-2: #9c7314;
+  --up: #46d17a;
+  --down: #ff5e42;
+  --brass: #ffd479;
+  --chrome: #ffb000;
+  --font-board: 'Share Tech Mono', ui-monospace, monospace;
+  --font-body: 'Share Tech Mono', ui-monospace, monospace;
+  --card-skew: 0deg;
+}
+
+[data-pit='elevator'] {
+  --floor: #2a2113;
+  --floor-2: #1d1709;
+  --card: #f0e3c0;
+  --card-2: #e0cfa2;
+  --ink: #2e2411;
+  --ink-2: #7b6a42;
+  --up: #6b8f3a;
+  --down: #a8342b;
+  --brass: #d8a531;
+  --chrome: #e6d6ac;
+  --card-skew: -1deg;
+}
+
+[data-pit='vault'] {
+  --floor: #141210;
+  --floor-2: #0b0a09;
+  --card: #e6e1d6;         /* bone */
+  --card-2: #d3cdbe;
+  --ink: #1a1713;
+  --ink-2: #6d6558;
+  --up: #3f7d63;
+  --down: #9e2f2f;
+  --brass: #d4af52;
+  --chrome: #d4af52;
+  --font-board: 'Big Shoulders Display', serif;
+  --card-skew: 0deg;
+}
+
+[data-pit='crude'] {
+  --floor: #0d0d0f;
+  --floor-2: #060607;
+  --card: #1a1a1e;         /* the one pit with dark cards */
+  --card-2: #232329;
+  --ink: #ece9e3;
+  --ink-2: #8d8a85;
+  --up: #3fb98a;
+  --down: #e8443a;
+  --brass: #e8622c;
+  --chrome: #ece9e3;
+  --card-skew: -0.25deg;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--floor);
+  color: var(--chrome);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+input { font: inherit; color: inherit; }
+
+/* Tabular figures everywhere a number can change, so digits do not jitter. */
+.num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.board {
+  font-family: var(--font-board);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 2px;
+}
+
+/* ── The tape ─────────────────────────────────────────────────────────
+   A continuously scrolling ticker of recent results. It is the one piece
+   of unprompted motion in the app, and it earns that because a ticker
+   that does not move is not a ticker. Frozen under reduced motion.     */
+@keyframes tape-run {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.tape-run { animation: tape-run 38s linear infinite; }
+
+/* ── The fill stamp ───────────────────────────────────────────────────
+   Lands on the card when a question is answered. One orchestrated
+   moment per answer: it overshoots, settles, and stays.                */
+@keyframes stamp-land {
+  0% { opacity: 0; transform: scale(2.4) rotate(-22deg); }
+  60% { opacity: 1; transform: scale(0.94) rotate(-8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-11deg); }
+}
+.stamp { animation: stamp-land 0.42s var(--stamp-ease) both; }
+
+@keyframes card-deal {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) rotate(2deg); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) rotate(var(--card-skew)); }
+}
+.card-deal { animation: card-deal 0.26s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+
+@keyframes limit-flash {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+.limit-flash { animation: limit-flash 1.1s ease-in-out infinite; }
+
+@keyframes shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-5px, 0, 0); }
+  75% { transform: translate3d(5px, 0, 0); }
+}
+.shake { animation: shake 0.3s ease-in-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tape-run, .stamp, .card-deal, .limit-flash, .shake {
+    animation: none !important;
+  }
+  .stamp { opacity: 1; transform: rotate(-11deg); }
+  .card-deal { opacity: 1; transform: rotate(var(--card-skew)); }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* The terminal pit gets phosphor scanlines. Purely decorative, so it is
+   hidden from assistive technology and skipped under reduced motion.  */
+[data-pit='terminal'] .scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.22) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+.paper {
+  position: relative;
+  background: var(--card);
+  color: var(--ink);
+  /* A hard offset cut, not a soft SaaS shadow: paper lying on a dark floor. */
+  box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.45);
+}
+
+.rule { border-color: color-mix(in srgb, var(--ink) 18%, transparent); }
+
+/* Options on a pit card are ruled lines, the way a real card is printed. */
+.pick {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 12px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  transition: background 0.12s ease;
+}
+.pick:last-child { border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
+.pick:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.pick:disabled { cursor: default; }
+
+.pick-key {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-num);
+  font-size: 12px;
+  font-weight: 600;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 38%, transparent);
+}
+
+/* The fill stamp deliberately overhangs the card edge, the way a rubber stamp
+   does on paper. Clipping at the scroll container rather than the card keeps
+   that overhang while preventing a sideways scroll at phone width. */
+.scroll { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+.scroll::-webkit-scrollbar { width: 8px; }
+.scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--chrome) 22%, transparent);
+}
+
+/* ── Study guide prose ────────────────────────────────────────────────
+   The guide is long-form reading on card stock, so it gets a narrower
+   measure and looser leading than the rest of the app. Tables matter:
+   several sections teach by comparison, and a table that collapses into
+   a wall of text stops teaching.                                      */
+.prose-pit { color: var(--ink); font-size: 15px; line-height: 1.6; }
+.prose-pit h1 {
+  font-family: var(--font-board);
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 0.98;
+  margin: 0 0 14px;
+}
+.prose-pit h2 {
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1.05;
+  margin: 26px 0 8px;
+  padding-top: 12px;
+  border-top: 2px solid color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.prose-pit h3 { font-weight: 600; font-size: 17px; margin: 18px 0 6px; }
+.prose-pit p { margin: 0 0 12px; max-width: 68ch; }
+.prose-pit ul, .prose-pit ol { margin: 0 0 12px; padding-left: 20px; }
+.prose-pit li { margin-bottom: 5px; max-width: 66ch; }
+.prose-pit strong { font-weight: 600; }
+.prose-pit em { font-style: italic; }
+.prose-pit a { color: var(--ink); text-decoration: underline; }
+.prose-pit blockquote {
+  margin: 0 0 12px;
+  padding: 8px 0 8px 14px;
+  border-left: 4px solid var(--brass);
+  font-weight: 500;
+}
+.prose-pit blockquote p:last-child { margin-bottom: 0; }
+.prose-pit code {
+  font-family: var(--font-num);
+  font-size: 0.88em;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  padding: 1px 4px;
+}
+.prose-pit table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 14px;
+  font-size: 13.5px;
+}
+.prose-pit th, .prose-pit td {
+  border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-pit th {
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: 15px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.prose-pit hr {
+  border: 0;
+  border-top: 2px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  margin: 20px 0;
+}
