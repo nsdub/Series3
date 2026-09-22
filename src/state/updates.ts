@@ -65,10 +65,16 @@ export function applyUpdate(): void {
   const waiting = registration?.waiting
   if (!waiting) return
 
+  const controllerAtApply = navigator.serviceWorker.controller
   waiting.postMessage({ type: 'SKIP_WAITING' })
 
   window.setTimeout(() => {
-    if (registration?.waiting) window.location.reload()
+    // Reload unless the handover already did it for us. Checking the
+    // controller rather than the waiting worker matters: the worker can
+    // activate while the page is left running the assets it started with.
+    if (navigator.serviceWorker.controller === controllerAtApply) {
+      window.location.reload()
+    }
   }, HANDOVER_GRACE_MS)
 }
 
@@ -76,18 +82,29 @@ export function startUpdateWatch(): void {
   if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return
 
   /**
-   * Whether a worker was already in charge when the page loaded.
+   * Whether a worker is in charge of this page.
    *
    * On a first visit there is none, and clientsClaim makes the fresh worker
-   * take over straight away — which fires controllerchange for a page that is
-   * already running the newest assets. Reloading there would bounce every
-   * first-time visitor for nothing. Only an update is worth a reload.
+   * take over straight away — a controllerchange for a page already running
+   * the newest assets. Reloading there would bounce every first-time visitor
+   * for nothing.
+   *
+   * This has to be a running flag rather than a snapshot taken at startup. An
+   * earlier version captured it once, so a page that began uncontrolled stayed
+   * marked uncontrolled forever and swallowed every later update's
+   * controllerchange as though it were the first claim. The update installed,
+   * the worker activated, and the page never reloaded.
    */
-  const hadController = Boolean(navigator.serviceWorker.controller)
+  let controlled = Boolean(navigator.serviceWorker.controller)
 
   let reloading = false
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!hadController || reloading) return
+    if (!controlled) {
+      // First claim on a fresh install: already current, nothing to reload for.
+      controlled = true
+      return
+    }
+    if (reloading) return
     reloading = true
     window.location.reload()
   })
