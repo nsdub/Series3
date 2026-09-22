@@ -107,3 +107,61 @@ describe('Settings', () => {
     expect(screen.getByRole('button', { name: /Start the quiz/ })).toBeTruthy()
   })
 })
+
+describe('scroll containers', () => {
+  // Regression: ISSUE-014 — the list, the reader and the glossary shared one
+  // scroll container, so opening a section from halfway down the list dropped
+  // the reader into the middle of the article.
+  // Found by /qa on 2026-09-22
+  // Report: .gstack/qa-reports/qa-report-series3-2026-09-22.md
+  //
+  // jsdom has no layout, so scrollTop cannot be exercised directly. The
+  // mechanism can: a view must get its own DOM node rather than inherit the
+  // previous view's, because scrollTop lives on the node.
+  it('gives the reader a different scroll node from the section list', async () => {
+    const user = userEvent.setup()
+    renderApp()
+
+    await user.click(await screen.findByRole('button', { name: /^Learn$/ }))
+    await screen.findByRole('button', { name: /Segregation of Customer Funds/ })
+    const listNode = document.querySelector('.scroll')
+    expect(listNode).toBeTruthy()
+
+    await user.click(screen.getByRole('button', { name: /Segregation of Customer Funds/ }))
+    await screen.findByRole('button', { name: /Start the quiz/ })
+    const readerNode = document.querySelector('.scroll')
+
+    expect(readerNode).toBeTruthy()
+    expect(readerNode).not.toBe(listNode)
+  })
+
+  it('gives the glossary a different scroll node from the section list', async () => {
+    const user = userEvent.setup()
+    renderApp()
+
+    await user.click(await screen.findByRole('button', { name: /^Learn$/ }))
+    await screen.findByRole('button', { name: /Glossary/ })
+    const listNode = document.querySelector('.scroll')
+
+    await user.click(screen.getByRole('button', { name: /Glossary/ }))
+    await screen.findByRole('heading', { name: 'Glossary' })
+
+    expect(document.querySelector('.scroll')).not.toBe(listNode)
+  })
+
+  it('gives each section its own scroll node', async () => {
+    const user = userEvent.setup()
+    renderApp()
+
+    await user.click(await screen.findByRole('button', { name: /^Learn$/ }))
+    await user.click(await screen.findByRole('button', { name: /Segregation of Customer Funds/ }))
+    await screen.findByRole('button', { name: /Start the quiz/ })
+    const first = document.querySelector('.scroll')
+
+    await user.click(screen.getByRole('button', { name: /Sections/ }))
+    await user.click(await screen.findByRole('button', { name: /Arbitration, Reparations & Complaints/ }))
+    await screen.findByRole('button', { name: /Start the quiz/ })
+
+    expect(document.querySelector('.scroll')).not.toBe(first)
+  })
+})

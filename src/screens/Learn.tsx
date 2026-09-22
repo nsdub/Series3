@@ -20,7 +20,10 @@ export default function Learn() {
   )
   const [glossaryOpen, setGlossaryOpen] = useState(false)
   const [quizzing, setQuizzing] = useState(false)
-  const endRef = useRef<HTMLDivElement>(null)
+  // A callback ref rather than a plain one: the sentinel is a different DOM
+  // node every time the reader is rebuilt (returning from the quiz, say), and
+  // an effect keyed only on the slug went on observing the detached original.
+  const [endNode, setEndNode] = useState<HTMLDivElement | null>(null)
   const [reachedEnd, setReachedEnd] = useState(false)
   const [dwelled, setDwelled] = useState(false)
 
@@ -52,16 +55,16 @@ export default function Learn() {
   }, [openSlug, minimumDwellMs])
 
   useEffect(() => {
-    if (!openSlug) return
-    const sentinel = endRef.current
-    if (!sentinel) return
+    if (!openSlug || !endNode) return
+    // Without the API there is no automatic mark; the button below still works.
+    if (typeof IntersectionObserver === 'undefined') return
     const observer = new IntersectionObserver(
       (entries) => { if (entries.some((e) => e.isIntersecting)) setReachedEnd(true) },
       { threshold: 1 },
     )
-    observer.observe(sentinel)
+    observer.observe(endNode)
     return () => observer.disconnect()
-  }, [openSlug])
+  }, [openSlug, endNode])
 
   useEffect(() => {
     if (openSlug && reachedEnd && dwelled) markRead(openSlug)
@@ -111,7 +114,7 @@ export default function Learn() {
 
   if (open && quizzing) {
     return (
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden pt-1">
+      <div key="quiz" className="flex min-h-0 flex-1 flex-col overflow-hidden pt-1">
         <button
           type="button"
           onClick={() => setQuizzing(false)}
@@ -130,7 +133,7 @@ export default function Learn() {
 
   if (glossaryOpen) {
     return (
-      <div className="scroll flex-1 px-4 pb-8">
+      <div key="glossary" className="scroll flex-1 px-4 pb-8">
         <div className="mx-auto w-full max-w-[620px]">
           <button
             type="button"
@@ -163,7 +166,7 @@ export default function Learn() {
 
   if (open) {
     return (
-      <div className="scroll flex-1 px-4 pb-8">
+      <div key={`reader-${open.slug}`} className="scroll flex-1 px-4 pb-8">
         <div className="mx-auto w-full max-w-[620px]">
           <button type="button" onClick={() => setOpen(null)} className="pill mb-4 mt-1">
             <Icon name="back" size={14} /> Sections
@@ -171,7 +174,7 @@ export default function Learn() {
           <div className="card p-5">
             {/* Repository-authored markdown, bundled at build time. */}
             <div ref={proseRef} className="prose" dangerouslySetInnerHTML={{ __html: html }} />
-            <div ref={endRef} aria-hidden="true" className="h-px" />
+            <div ref={setEndNode} aria-hidden="true" className="h-px" />
             <div className="mt-8 border-t pt-6" style={{ borderColor: 'var(--line)' }}>
               <p className="display mb-1 text-[21px]">Check yourself</p>
               <p className="mb-4 text-[15px] text-[var(--text-2)]">
@@ -213,8 +216,16 @@ export default function Learn() {
     )
   }
 
+  /*
+    Each view carries its own key so React builds it a new scroll container.
+    Without them the list, the reader and the glossary shared one DOM node and
+    so shared its scrollTop: opening a section from halfway down the list
+    dropped the reader into the middle of the article, mid-sentence, with the
+    title and the back control already scrolled past. Twelve of the 23 sections
+    sit below the fold on a phone, so this was the normal case.
+  */
   return (
-    <div className="scroll flex-1 px-4 pb-8">
+    <div key="list" className="scroll flex-1 px-4 pb-8">
       <div className="mx-auto w-full max-w-[560px]">
         <div className="card mb-3 px-4 py-3.5">
           <div className="flex items-baseline justify-between">

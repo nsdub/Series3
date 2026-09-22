@@ -105,7 +105,7 @@ export default function Exam() {
 
   if (effectivePhase === 'idle') {
     return (
-      <div className="scroll flex-1 px-4 pb-8">
+      <div key="idle" className="scroll flex-1 px-4 pb-8">
         <div className="mx-auto w-full max-w-[560px]">
           <div className="card p-5">
             <h1 className="display text-[34px]">The real thing</h1>
@@ -180,8 +180,10 @@ export default function Exam() {
       .map((qid, i) => ({ qid, i, question: byId.get(qid) }))
       .filter(({ question, i }) => question && attempt.answers[i] !== question.answer)
 
+    // Keyed for the same reason as the Learn views: without it the review
+    // inherits the idle screen's scroll position and opens partway down.
     return (
-      <div className="scroll flex-1 px-4 pb-8">
+      <div key={`review-${attempt.id}`} className="scroll flex-1 px-4 pb-8">
         <div className="mx-auto w-full max-w-[560px]">
           <div className="card p-6 text-center">
             <div
@@ -250,7 +252,7 @@ export default function Exam() {
   const low = secondsLeft <= 600
 
   return (
-    <div className="flex flex-1 flex-col overflow-hidden">
+    <div key="running" className="flex min-h-0 flex-1 flex-col overflow-hidden">
       <div className="flex shrink-0 items-center gap-3 px-4 pt-[max(12px,env(safe-area-inset-top))] pb-3">
         <span
           className="num display text-[26px]"
