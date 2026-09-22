@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { wilsonLowerBound, topicMastery, projectedPartScore, topicSignal } from '../mastery'
+import {
+  ENOUGH_TO_JUDGE, partWorthColouring, projectedPartScore, topicMastery, topicSignal,
+  wilsonLowerBound,
+} from '../mastery'
 import { mergeState, emptyState, recordAnswer } from '../merge'
 import { scoreAttempt } from '../score'
 import { composeMockExam, sectionQuiz, selectNextQuestion, shuffle } from '../select'
@@ -415,5 +418,55 @@ describe('topicSignal', () => {
     for (let n = 1; n <= 30; n++) {
       expect(topicSignal({ seen: n, correct: n }).tone).not.toBe('bad')
     }
+  })
+})
+
+
+describe('partWorthColouring', () => {
+  // Regression: ISSUE-023 — one answer painted a part card red. The number
+  // is an average over every topic in the part, and an untouched topic
+  // contributes zero, so after one answer it is almost entirely absence of
+  // evidence being reported as failure. The topic rows below already
+  // withhold colour until three answers; this is the same rule one level up.
+  // Found by /qa on 2026-09-22
+  // Report: .gstack/qa-reports/qa-report-series3-2026-09-22.md
+  const BANK = makeBank()
+  const REG_TOPICS = TOPICS.filter((t) => t.part === 'regulations')
+
+  function stateWithAnswersIn(topicCount: number, perTopic: number): AppState {
+    let state = emptyState('2026-10-07')
+    for (const topic of REG_TOPICS.slice(0, topicCount)) {
+      for (const q of BANK.filter((b) => b.topic === topic.id).slice(0, perTopic)) {
+        state = recordAnswer(state, q.id, true)
+      }
+    }
+    return state
+  }
+
+  it('stays quiet on an untouched part', () => {
+    const mastery = topicMastery(emptyState('2026-10-07'), BANK)
+    expect(partWorthColouring(mastery, 'regulations')).toBe(false)
+  })
+
+  it('stays quiet after a single answer', () => {
+    const mastery = topicMastery(stateWithAnswersIn(1, 1), BANK)
+    expect(partWorthColouring(mastery, 'regulations')).toBe(false)
+  })
+
+  it('stays quiet while fewer than half the topics have been judged', () => {
+    const half = Math.floor(REG_TOPICS.length / 2)
+    const mastery = topicMastery(stateWithAnswersIn(half - 1, ENOUGH_TO_JUDGE), BANK)
+    expect(partWorthColouring(mastery, 'regulations')).toBe(false)
+  })
+
+  it('colours once half the topics have enough behind them', () => {
+    const needed = Math.ceil(REG_TOPICS.length / 2)
+    const mastery = topicMastery(stateWithAnswersIn(needed, ENOUGH_TO_JUDGE), BANK)
+    expect(partWorthColouring(mastery, 'regulations')).toBe(true)
+  })
+
+  it('does not count a topic with fewer than ENOUGH_TO_JUDGE answers', () => {
+    const mastery = topicMastery(stateWithAnswersIn(REG_TOPICS.length, ENOUGH_TO_JUDGE - 1), BANK)
+    expect(partWorthColouring(mastery, 'regulations')).toBe(false)
   })
 })

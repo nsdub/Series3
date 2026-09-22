@@ -90,7 +90,27 @@ export interface TopicSignal {
 }
 
 /** Below this many answers, a topic's accuracy is not worth colouring. */
-const ENOUGH_TO_JUDGE = 3
+export const ENOUGH_TO_JUDGE = 3
+
+/**
+ * Whether a part's projection has enough behind it to be coloured.
+ *
+ * The projection averages Wilson bounds across every topic in the part, and a
+ * topic with no data contributes zero. So after one answer the number is
+ * almost entirely absence of evidence — and it was being painted red, which
+ * reads as failure rather than as "ask me later". The topic rows below it
+ * already withhold colour until three answers exist; this is the same rule
+ * one level up. Half the topics having real data is the point at which the
+ * average is measuring the reader rather than the empty bank.
+ */
+export function partWorthColouring(
+  mastery: Map<TopicId, TopicMastery>,
+  part: Part,
+): boolean {
+  const topics = TOPICS_BY_PART[part]
+  const judged = topics.filter((t) => (mastery.get(t.id)?.seen ?? 0) >= ENOUGH_TO_JUDGE).length
+  return judged * 2 >= topics.length
+}
 
 /**
  * What to show a person about a topic.

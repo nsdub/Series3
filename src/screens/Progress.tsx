@@ -1,6 +1,8 @@
 import { useMemo } from 'react'
 import { useStore } from '../state/store'
-import { SIGNAL_COLOUR, projectedPartScore, topicMastery, topicSignal } from '../lib/mastery'
+import {
+  SIGNAL_COLOUR, partWorthColouring, projectedPartScore, topicMastery, topicSignal,
+} from '../lib/mastery'
 import { BLUEPRINT, PART_LABEL, STUDY_SLUGS, TOPICS_BY_PART } from '../lib/blueprint'
 import { dailyTarget, dayStreak, daysUntil, missedCount, volume } from '../lib/game'
 import type { Part } from '../lib/types'
@@ -38,7 +40,9 @@ export default function Progress() {
             const passing = pct >= BLUEPRINT.passPct
             const partSeen = TOPICS_BY_PART[part]
               .reduce((n, t) => n + (mastery.get(t.id)?.seen ?? 0), 0)
-            const tone = partSeen === 0
+            // Quiet until the projection is measuring the reader rather
+            // than the part of the bank they have not reached yet.
+            const tone = partSeen === 0 || !partWorthColouring(mastery, part)
               ? 'var(--text-3)'
               : passing ? 'var(--good)' : 'var(--bad)'
             return (
@@ -56,7 +60,11 @@ export default function Progress() {
                   />
                 </div>
                 <div className="mt-1.5 text-[12px] font-semibold text-[var(--text-2)]">
-                  {partSeen === 0 ? 'not started' : `projected · need ${BLUEPRINT.passPct}%`}
+                  {partSeen === 0
+                    ? 'not started'
+                    : partWorthColouring(mastery, part)
+                      ? `projected · need ${BLUEPRINT.passPct}%`
+                      : 'too early to call'}
                 </div>
               </div>
             )
@@ -95,7 +103,8 @@ export default function Progress() {
               {missed}
             </span>
             <span className="flex-1 text-[14px] leading-snug text-[var(--text-2)]">
-              questions you got wrong last time. Drill them from the{' '}
+              {missed === 1 ? 'question' : 'questions'} you got wrong last time. Drill{' '}
+              {missed === 1 ? 'it' : 'them'} from the{' '}
               <strong className="text-[var(--text)]">My misses</strong> filter.
             </span>
           </div>
