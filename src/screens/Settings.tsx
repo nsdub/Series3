@@ -9,6 +9,21 @@ export default function Settings({ onClose }: { onClose: () => void }) {
   const [entry, setEntry] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [confirmReset, setConfirmReset] = useState(false)
+  const [copied, setCopied] = useState(false)
+
+  async function copyCode() {
+    const code = state.syncCode
+    if (!code) return
+    try {
+      await navigator.clipboard.writeText(code)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // Clipboard access can be refused. The code is on screen either way,
+      // so there is nothing to recover from — just do not claim success.
+      setCopied(false)
+    }
+  }
 
   async function applyCode() {
     const normalised = normaliseSyncCode(entry)
@@ -39,8 +54,15 @@ export default function Settings({ onClose }: { onClose: () => void }) {
           <h2 className="display text-[21px]">Sync across devices</h2>
           {state.syncCode ? (
             <>
-              <div className="num my-3 rounded-2xl bg-[var(--surface-2)] px-4 py-3 text-center text-[24px] font-bold tracking-wide">
-                {state.syncCode}
+              <div className="my-3 flex items-center gap-2 rounded-2xl bg-[var(--surface-2)] px-4 py-3">
+                <span className="num flex-1 text-center text-[24px] font-bold tracking-wide">
+                  {state.syncCode}
+                </span>
+                {/* Fifteen characters is a lot to retype off a phone screen,
+                    and erasing progress forgets the code. */}
+                <button type="button" onClick={() => void copyCode()} className="pill shrink-0">
+                  {copied ? 'Copied' : 'Copy'}
+                </button>
               </div>
               <p className="mb-3 text-[14px] leading-snug text-[var(--text-2)]">
                 This code is yours. Enter it on your own second device — anyone else who has it
@@ -112,22 +134,30 @@ export default function Settings({ onClose }: { onClose: () => void }) {
 
         <section className="card mb-4 p-5">
           {confirmReset ? (
-            <div className="flex gap-3">
-              <button
-                type="button"
-                onClick={() => { resetProgress(); setConfirmReset(false) }}
-                className="btn btn-bad"
-              >
-                Erase
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirmReset(false)}
-                className="btn btn-quiet"
-              >
-                Keep
-              </button>
-            </div>
+            <>
+              <p className="mb-3 text-[14px] leading-snug text-[var(--text-2)]">
+                This clears every answer, attempt and reading mark on this device.
+                {state.syncCode
+                  ? ' It also forgets your sync code, so copy it first if you want to reconnect — your other device keeps its own copy of everything.'
+                  : ''}
+              </p>
+              <div className="flex gap-3">
+                <button
+                  type="button"
+                  onClick={() => { resetProgress(); setConfirmReset(false) }}
+                  className="btn btn-bad"
+                >
+                  Erase
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmReset(false)}
+                  className="btn btn-quiet"
+                >
+                  Keep
+                </button>
+              </div>
+            </>
           ) : (
             <button
               type="button"
