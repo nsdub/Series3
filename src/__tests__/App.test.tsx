@@ -52,12 +52,18 @@ function renderApp() {
  * Opens the reader on one study section, which is the state that used to break
  * the Settings gear.
  */
-async function openAStudySection(user: ReturnType<typeof userEvent.setup>) {
+async function openAStudySection(
+  user: ReturnType<typeof userEvent.setup>,
+  name: RegExp = /Segregation of Customer Funds/,
+) {
   await user.click(await screen.findByRole('button', { name: /^Learn$/ }))
-  const section = await screen.findByRole('button', { name: /Segregation of Customer Funds/ })
-  await user.click(section)
+  await user.click(await screen.findByRole('button', { name }))
   await screen.findByRole('button', { name: /Start the quiz/ })
 }
+
+// The mocked bank is one mk.margin question, so this is the only section
+// whose quiz has anything to serve.
+const QUIZZABLE = /Margin, Settlement, Delivery & Exercise/
 
 describe('Settings', () => {
   it('opens from the drill screen', async () => {
@@ -163,5 +169,58 @@ describe('scroll containers', () => {
     await screen.findByRole('button', { name: /Start the quiz/ })
 
     expect(document.querySelector('.scroll')).not.toBe(first)
+  })
+})
+
+/**
+ * jsdom's scrollTop setter is a no-op, since nothing has a layout box. A real
+ * accessor makes the positions the reader saves and restores observable.
+ */
+function stubScrollTop() {
+  const scrolled = new WeakMap<Element, number>()
+  Object.defineProperty(Element.prototype, 'scrollTop', {
+    configurable: true,
+    get(this: Element) { return scrolled.get(this) ?? 0 },
+    set(this: Element, value: number) { scrolled.set(this, value) },
+  })
+}
+
+describe('the study reader', () => {
+  // Regression: keying each view fixed a section opening mid-article
+  // (ISSUE-014) but cost the reader its place across the section quiz — and
+  // the quiz button is at the very bottom, so that is always where you leave
+  // from. Measured on one section: returning put you at 0 of 4796.
+  // Found by /qa on 2026-09-22
+  // Report: .gstack/qa-reports/qa-report-series3-2026-09-22.md
+  it('keeps its place across the section quiz', async () => {
+    stubScrollTop()
+    const user = userEvent.setup()
+    renderApp()
+    await openAStudySection(user, QUIZZABLE)
+
+    document.querySelector('.scroll')!.scrollTop = 4796
+
+    await user.click(screen.getByRole('button', { name: /Start the quiz/ }))
+    await screen.findByText(/Question 1 of/)
+    await user.click(screen.getByRole('button', { name: QUIZZABLE }))
+    await screen.findByRole('button', { name: /Start the quiz/ })
+
+    expect(document.querySelector('.scroll')!.scrollTop).toBe(4796)
+  })
+
+  it('starts at the title when the section is closed and opened again', async () => {
+    stubScrollTop()
+    const user = userEvent.setup()
+    renderApp()
+    await openAStudySection(user)
+
+    document.querySelector('.scroll')!.scrollTop = 4796
+
+    await user.click(screen.getByRole('button', { name: /Sections/ }))
+    await screen.findByRole('button', { name: /Segregation of Customer Funds/ })
+    await user.click(screen.getByRole('button', { name: /Segregation of Customer Funds/ }))
+    await screen.findByRole('button', { name: /Start the quiz/ })
+
+    expect(document.querySelector('.scroll')!.scrollTop).toBe(0)
   })
 })

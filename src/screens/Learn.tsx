@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import Icon from '../components/Icon'
 import { useBackDismiss } from '../lib/history'
 import SectionQuiz from '../components/SectionQuiz'
@@ -25,6 +25,20 @@ export default function Learn() {
   // an effect keyed only on the slug went on observing the detached original.
   const [endNode, setEndNode] = useState<HTMLDivElement | null>(null)
   const [reachedEnd, setReachedEnd] = useState(false)
+
+  /**
+   * Where the reader was when they left for the quiz.
+   *
+   * The reader and the quiz are keyed separately, so the reader is rebuilt on
+   * the way back and starts at the top — which on a five-thousand-pixel
+   * section means losing the place you were reading from, and the quiz button
+   * is at the very bottom, so that is always where you left from.
+   *
+   * Only the quiz round trip is remembered. Closing the section clears it, so
+   * opening a section still starts at its title.
+   */
+  const readerRef = useRef<HTMLDivElement>(null)
+  const quizReturn = useRef<{ slug: string; top: number } | null>(null)
   const [dwelled, setDwelled] = useState(false)
 
   const openSlug = open?.slug ?? null
@@ -70,6 +84,26 @@ export default function Learn() {
     if (openSlug && reachedEnd && dwelled) markRead(openSlug)
   }, [openSlug, reachedEnd, dwelled, markRead])
 
+  useLayoutEffect(() => {
+    if (!open || quizzing) return
+    const saved = quizReturn.current
+    quizReturn.current = null
+    if (!saved || saved.slug !== open.slug) return
+    if (readerRef.current) readerRef.current.scrollTop = saved.top
+  }, [open, quizzing])
+
+  function startQuiz() {
+    quizReturn.current = readerRef.current
+      ? { slug: open!.slug, top: readerRef.current.scrollTop }
+      : null
+    setQuizzing(true)
+  }
+
+  function closeSection() {
+    quizReturn.current = null
+    setOpen(null)
+  }
+
   const readCount = STUDY.filter((s) => state.readSections[s.slug]).length
   const proseRef = useRef<HTMLDivElement>(null)
 
@@ -108,7 +142,7 @@ export default function Learn() {
 
   // The device back button closes the reader and the glossary rather than
   // walking out of the app.
-  useBackDismiss(Boolean(open), () => setOpen(null))
+  useBackDismiss(Boolean(open), closeSection)
   useBackDismiss(quizzing, () => setQuizzing(false))
   useBackDismiss(glossaryOpen, () => setGlossaryOpen(false))
 
@@ -166,9 +200,9 @@ export default function Learn() {
 
   if (open) {
     return (
-      <div key={`reader-${open.slug}`} className="scroll flex-1 px-4 pb-8">
+      <div key={`reader-${open.slug}`} ref={readerRef} className="scroll flex-1 px-4 pb-8">
         <div className="mx-auto w-full max-w-[620px]">
-          <button type="button" onClick={() => setOpen(null)} className="pill mb-4 mt-1">
+          <button type="button" onClick={closeSection} className="pill mb-4 mt-1">
             <Icon name="back" size={14} /> Sections
           </button>
           <div className="card p-5">
@@ -180,11 +214,7 @@ export default function Learn() {
               <p className="mb-4 text-[15px] text-[var(--text-2)]">
                 Five questions on this section. They count toward your score and your misses.
               </p>
-              <button
-                type="button"
-                onClick={() => setQuizzing(true)}
-                className="btn btn-accent mb-5"
-              >
+              <button type="button" onClick={startQuiz} className="btn btn-accent mb-5">
                 Start the quiz
               </button>
             </div>
