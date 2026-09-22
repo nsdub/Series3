@@ -31,15 +31,7 @@ export default function App() {
 
   // A timed sitting hides the score band: it should feel like the test centre,
   // not like a game with a running total.
-  const inExam = screen === 'exam' && !settingsOpen
-
-  if (settingsOpen) {
-    return (
-      <div className="flex h-full flex-col overflow-hidden">
-        <Settings onClose={() => setSettingsOpen(false)} />
-      </div>
-    )
-  }
+  const inExam = screen === 'exam'
 
   return (
     <div className="flex h-full flex-col overflow-hidden">
@@ -71,6 +63,28 @@ export default function App() {
       ) : null}
 
       <Nav current={screen} onChange={goToScreen} />
+
+      {/*
+        Settings covers the app rather than replacing it.
+
+        Swapping the tree unmounted whatever was open underneath, and the
+        topmost of Learn's back-button guards unwound its history entry on the
+        way out. The resulting popstate arrived after this screen had pushed
+        its own entry, so it dismissed Settings the instant it opened: tapping
+        the gear while reading a section closed the section and opened
+        nothing.
+
+        Keeping the tree mounted also means closing Settings returns the reader
+        to the section they were in, rather than to the top of the list.
+      */}
+      {settingsOpen ? (
+        <div
+          className="fixed inset-0 z-50 flex flex-col overflow-hidden"
+          style={{ background: 'var(--bg)' }}
+        >
+          <Settings onClose={() => setSettingsOpen(false)} />
+        </div>
+      ) : null}
     </div>
   )
 }
