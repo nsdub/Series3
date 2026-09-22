@@ -23,6 +23,9 @@ export default function Exam() {
   const [attemptId, setAttemptId] = useState<string | null>(null)
   const [cursor, setCursor] = useState(0)
   const [secondsLeft, setSecondsLeft] = useState(BLUEPRINT.durationSeconds)
+  // Submitting and starting over are both one-way, and both used to be one
+  // tap. Submit sits in the header where a thumb lands.
+  const [confirming, setConfirming] = useState<'submit' | 'fresh' | null>(null)
 
   const attempt = attemptId ? state.attempts[attemptId] ?? null : null
   const byId = useMemo(() => new Map(bank.map((q) => [q.id, q])), [bank])
@@ -49,6 +52,7 @@ export default function Exam() {
     setPhase('idle')
     setAttemptId(null)
   })
+  useBackDismiss(confirming !== null, () => setConfirming(null))
 
   const finish = useCallback((current: ExamAttempt, remaining: number) => {
     saveAttempt({ ...current, finishedAt: Date.now(), secondsLeft: remaining })
@@ -78,6 +82,7 @@ export default function Exam() {
   }, [running, startedAt, finish])
 
   function start() {
+    setConfirming(null)
     const questions = composeMockExam(bank, BLUEPRINT.partCounts)
     const fresh: ExamAttempt = {
       id: `mock-${Date.now()}`,
@@ -96,6 +101,7 @@ export default function Exam() {
   }
 
   function resume(open: ExamAttempt) {
+    setConfirming(null)
     setAttemptId(open.id)
     setSecondsLeft(BLUEPRINT.durationSeconds - Math.floor((Date.now() - open.startedAt) / 1000))
     const firstUnanswered = open.answers.findIndex((a) => a === null)
@@ -126,7 +132,34 @@ export default function Exam() {
                   {resumable.answers.filter((a) => a !== null).length}/{resumable.qids.length} done ·{' '}
                   {formatClock(BLUEPRINT.durationSeconds - Math.floor((Date.now() - resumable.startedAt) / 1000))} left
                 </p>
-                <button type="button" onClick={start} className="btn btn-quiet mt-3">Start fresh</button>
+                {confirming === 'fresh' ? (
+                  <div className="mt-3 rounded-2xl bg-[var(--surface-2)] p-4">
+                    <p className="mb-3 text-[14px] leading-snug text-[var(--text-2)]">
+                      Starting over abandons the sitting above. It is never scored and
+                      you cannot come back to it.
+                    </p>
+                    <div className="flex gap-3">
+                      <button type="button" onClick={start} className="btn btn-bad">
+                        Start over
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirming(null)}
+                        className="btn btn-quiet"
+                      >
+                        Keep it
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setConfirming('fresh')}
+                    className="btn btn-quiet mt-3"
+                  >
+                    Start fresh
+                  </button>
+                )}
               </>
             ) : (
               <button type="button" onClick={start} className="btn btn-accent">Start</button>
@@ -254,8 +287,10 @@ export default function Exam() {
   const answeredCount = attempt.answers.filter((a) => a !== null).length
   const low = secondsLeft <= 600
 
+  const unanswered = attempt.qids.length - answeredCount
+
   return (
-    <div key="running" className="flex min-h-0 flex-1 flex-col overflow-hidden">
+    <div key="running" className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
       <div className="flex shrink-0 items-center gap-3 px-4 pt-[max(12px,env(safe-area-inset-top))] pb-3">
         <span
           className="num display text-[26px]"
@@ -268,7 +303,7 @@ export default function Exam() {
         </span>
         <button
           type="button"
-          onClick={() => finish(attempt, secondsLeft)}
+          onClick={() => setConfirming('submit')}
           className="pill ml-auto"
           style={{ background: 'var(--warm)', color: 'var(--bg)' }}
         >
@@ -294,6 +329,36 @@ export default function Exam() {
           />
         ) : null}
       </div>
+
+      {confirming === 'submit' ? (
+        <div className="sheet" role="dialog" aria-label="Submit this sitting">
+          <div className="mx-auto w-full max-w-[560px]">
+            <p className="display mb-1 text-[21px]">Submit and score it?</p>
+            <p className="mb-4 text-[15px] leading-snug text-[var(--text-2)]">
+              {unanswered > 0
+                ? `${unanswered} of ${attempt.qids.length} are still blank, and blank counts as wrong.`
+                : `All ${attempt.qids.length} answered.`}
+              {' '}This sitting ends here.
+            </p>
+            <div className="flex gap-3">
+              <button
+                type="button"
+                onClick={() => { setConfirming(null); finish(attempt, secondsLeft) }}
+                className="btn btn-bad"
+              >
+                Submit
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirming(null)}
+                className="btn btn-quiet"
+              >
+                Keep going
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       <div className="flex shrink-0 gap-3 px-4 pb-3">
         <button
