@@ -23,20 +23,25 @@
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.16);
 
+  /* Every one of these has to clear WCAG AA against all four surfaces above,
+     not just against --bg. --text-3 used to be #6f6a85, which reads 3.83:1 on
+     the page ground and 3.04:1 on --surface-3 — under the 4.5 threshold
+     everywhere it appeared, and it appears on the topic label above every
+     question, the citation under every explanation, the inactive navigation
+     labels and all 57 glossary definitions. The contrast suite now checks
+     every text token against every surface, which is what catches this. */
   --text: #f2f0f7;
-  --text-2: #a49fb8;
-  --text-3: #6f6a85;
+  --text-2: #b4afc6;
+  --text-3: #8f8aa8;
 
   /* One hue, two values, because the same colour cannot do both jobs.
-     --accent is the vivid tone used AS text or a border on the dark ground,
-     where it reaches 4.54:1. --accent-solid is darker, for filled surfaces
-     carrying white text, where the vivid tone only reaches 4.35:1 and fails
-     AA. Using one value for both is how the primary button ended up below
-     the threshold. */
-  --accent: #7c5cff;        /* accent on dark: text, borders, icons */
+     --accent is the vivid tone used AS text or a border on the dark ground.
+     --accent-solid is darker, for filled surfaces carrying white text, where
+     the vivid tone only reaches 4.35:1 and fails AA. Using one value for both
+     is how the primary button ended up below the threshold. */
+  --accent: #9581ff;        /* accent on dark: text, borders, icons */
   --accent-solid: #6a46e0;  /* filled surface under white text — 5.89:1 */
-  --accent-dim: #5a3fd6;
-  --accent-wash: rgba(124, 92, 255, 0.14);
+  --accent-wash: rgba(149, 129, 255, 0.14);
 
   --good: #3ddc97;
   --good-wash: rgba(61, 220, 151, 0.16);
@@ -185,7 +190,7 @@ input { font: inherit; color: inherit; }
 .option[data-state='wrong'] .option-key { background: var(--bad); color: #350713; }
 .option[data-state='picked'] {
   background: var(--accent-wash);
-  border-color: rgba(124, 92, 255, 0.5);
+  border-color: rgba(149, 129, 255, 0.5);
 }
 .option[data-state='picked'] .option-key { background: var(--accent-solid); color: #ffffff; }
 
@@ -205,7 +210,7 @@ input { font: inherit; color: inherit; }
 }
 .btn:active:not(:disabled) { transform: scale(0.985); }
 .btn:disabled { opacity: 0.35; cursor: default; }
-.btn-accent { background: var(--accent-solid); color: #ffffff; box-shadow: 0 6px 20px rgba(124, 92, 255, 0.28); }
+.btn-accent { background: var(--accent-solid); color: #ffffff; box-shadow: 0 6px 20px rgba(149, 129, 255, 0.28); }
 .btn-accent:hover:not(:disabled) { background: #7a54f0; }
 .btn-good { background: var(--good); color: #05291b; }
 .btn-bad { background: var(--bad); color: #350713; }
@@ -229,7 +234,7 @@ input { font: inherit; color: inherit; }
 .pill[aria-pressed='true'] {
   background: var(--accent-wash);
   color: var(--text);
-  border-color: rgba(124, 92, 255, 0.4);
+  border-color: rgba(149, 129, 255, 0.4);
 }
 
 /* ── The result sheet ─────────────────────────────────────────────────

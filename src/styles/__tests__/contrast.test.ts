@@ -150,6 +150,80 @@ describe('colour contrast', () => {
     expect(contrast([0, 0, 0], [255, 255, 255])).toBeCloseTo(21, 0)
   })
 
+  /**
+   * Every colour the interface sets type in, against every ground it can land
+   * on.
+   *
+   * The pair-based scan above only sees a foreground and a background written
+   * together — in one inline style block, or in one CSS rule. A token used as
+   * `color` against whatever surface happens to be underneath is invisible to
+   * it, which is how --text-3 shipped at 3.83:1 on the page ground and 3.04:1
+   * on a raised card while the suite stayed green.
+   */
+  const TEXT_TOKENS = ['--text', '--text-2', '--text-3', '--accent', '--good', '--bad', '--warm']
+  const SURFACE_TOKENS = ['--bg', '--surface-1', '--surface-2', '--surface-3']
+
+  it('has a text token and a surface token listed for every one defined', () => {
+    const defined = Object.keys(TOKENS)
+    const missingText = defined.filter(
+      (t) => /^--(text|accent|good|bad|warm)(-[0-9]+)?$/.test(t)
+        && !TEXT_TOKENS.includes(t)
+        && t !== '--accent-solid',
+    )
+    const missingSurface = defined.filter(
+      (t) => /^--(bg|surface-[0-9]+)$/.test(t) && !SURFACE_TOKENS.includes(t),
+    )
+    // A new token has to be classified deliberately, or it escapes the sweep.
+    expect({ missingText, missingSurface }).toEqual({ missingText: [], missingSurface: [] })
+  })
+
+  it('keeps every text colour above AA on every surface it can sit on', () => {
+    const failures: string[] = []
+    for (const text of TEXT_TOKENS) {
+      const fg = resolve(`var(${text})`)
+      expect(fg, `${text} is not defined`).toBeTruthy()
+      for (const surface of SURFACE_TOKENS) {
+        const bg = resolve(`var(${surface})`)!
+        const ratio = contrast(fg!, bg)
+        if (ratio < AA) {
+          failures.push(`${text} on ${surface} — ${Math.round(ratio * 100) / 100}:1`)
+        }
+      }
+    }
+    expect(failures).toEqual([])
+  })
+
+  /**
+   * Accent type on the accent wash — the update banner's only control.
+   *
+   * The wash is translucent, so what the eye reads is the wash composited
+   * over whatever is beneath. The banner is a direct child of the app shell,
+   * and the other two uses of the wash (a picked option, a pressed pill) set
+   * their type in --text rather than --accent, so the grounds that matter for
+   * accent-on-wash are the page and a card.
+   */
+  const WASH_GROUNDS = ['--bg', '--surface-1']
+
+  it('keeps accent text legible on the accent wash it is used over', () => {
+    const wash = /--accent-wash:\s*rgba\(([^)]*)\)/.exec(CSS)
+    expect(wash).toBeTruthy()
+    const [r, g, b, a] = wash![1]!.split(',').map((n) => Number(n.trim())) as
+      [number, number, number, number]
+
+    for (const surface of WASH_GROUNDS) {
+      const under = resolve(`var(${surface})`)!
+      const composited: RGB = [
+        r * a + under[0] * (1 - a),
+        g * a + under[1] * (1 - a),
+        b * a + under[2] * (1 - a),
+      ]
+      expect(
+        contrast(resolve('var(--accent)')!, composited),
+        `--accent on --accent-wash over ${surface}`,
+      ).toBeGreaterThanOrEqual(AA)
+    }
+  })
+
   it('keeps the accent usable in both roles', () => {
     const accent = resolve('var(--accent)')!
     const solid = resolve('var(--accent-solid)')!
