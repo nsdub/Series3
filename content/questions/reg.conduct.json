@@ -1,0 +1,675 @@
+{
+  "topic": "reg.conduct",
+  "part": "regulations",
+  "questions": [
+    {
+      "id": "reg.conduct.001",
+      "format": "mc",
+      "prompt": "An associated person places an order for the firm's own account immediately ahead of a large customer order, expecting the customer order to move the price. This is:",
+      "options": [
+        "Front-running",
+        "Bucketing",
+        "Churning",
+        "Accommodation trading"
+      ],
+      "answer": 0,
+      "explanation": "Front-running is trading ahead of a customer order to profit from the price impact that order is expected to have. It is a direct violation of NFA Compliance Rule 2-2.",
+      "citation": "NFA Compliance Rule 2-2(e); CEA Section 4b",
+      "difficulty": 1
+    },
+    {
+      "id": "reg.conduct.002",
+      "format": "mc",
+      "prompt": "A firm accepts a customer order and, rather than executing it on the exchange, takes the other side itself without proper execution. This is:",
+      "options": [
+        "Bucketing",
+        "Cross trading",
+        "Spreading",
+        "Netting"
+      ],
+      "answer": 0,
+      "explanation": "Bucketing is taking the other side of a customer order without executing it competitively on the market. The customer is denied the price the open market would have produced.",
+      "citation": "NFA Compliance Rule 2-2(d); CEA Section 4b",
+      "difficulty": 1
+    },
+    {
+      "id": "reg.conduct.003",
+      "format": "mc",
+      "prompt": "Which three elements together establish churning?",
+      "options": [
+        "Control over the account, excessive trading given the customer's objectives, and intent to generate commissions",
+        "High volume, customer losses, and a discretionary agreement",
+        "Frequent trading, margin calls, and customer complaints",
+        "Unsolicited orders, large positions, and short holding periods"
+      ],
+      "answer": 0,
+      "explanation": "All three elements are required: control, excessiveness measured against the customer's stated objectives, and the intent to generate commissions. Trading volume alone does not establish churning.",
+      "citation": "NFA Compliance Rule 2-2; CEA Section 4b",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.004",
+      "format": "tf",
+      "prompt": "NFA Compliance Rule 2-4 requires Members to observe high standards of commercial honour and just and equitable principles of trade.",
+      "answer": 0,
+      "explanation": "True. Rule 2-4 is a deliberately open-ended standard reaching conduct that is not literally fraudulent but is inconsistent with honourable business practice. It functions as the catch-all where no specific rule squarely applies.",
+      "citation": "NFA Compliance Rule 2-4",
+      "difficulty": 1
+    },
+    {
+      "id": "reg.conduct.005",
+      "format": "mc",
+      "prompt": "NFA Compliance Rule 2-9 imposes on Members a duty to:",
+      "options": [
+        "Diligently supervise employees and agents in all commodity futures activities",
+        "Guarantee customer accounts against loss",
+        "File all promotional material with NFA",
+        "Register every employee as an associated person"
+      ],
+      "answer": 0,
+      "explanation": "Rule 2-9 requires diligent supervision. The obligation is affirmative: a firm can be liable for failing to supervise even where it did not commit the underlying violation.",
+      "citation": "NFA Compliance Rule 2-9",
+      "difficulty": 1
+    },
+    {
+      "id": "reg.conduct.006",
+      "format": "tf",
+      "prompt": "A firm can be disciplined for failure to supervise even where it did not itself commit the underlying violation.",
+      "answer": 0,
+      "explanation": "True. Failure to supervise is an independent violation. 'I did not know' is the failure rather than the defence, because the rule requires a system capable of detecting the problem.",
+      "citation": "NFA Compliance Rule 2-9",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.007",
+      "format": "mc",
+      "prompt": "The maximum fine NFA may impose per violation is:",
+      "options": [
+        "$500,000",
+        "$100,000",
+        "$250,000",
+        "$1,000,000"
+      ],
+      "answer": 0,
+      "explanation": "NFA's sanctions include expulsion, suspension, bar from association, censure, and fines of up to $500,000 per violation.",
+      "citation": "NFA Compliance Rule 3-14",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.008",
+      "format": "mc",
+      "prompt": "Which NFA body issues disciplinary complaints?",
+      "options": [
+        "The Business Conduct Committee",
+        "The Appeals Committee",
+        "The Board of Directors",
+        "The Membership Committee"
+      ],
+      "answer": 0,
+      "explanation": "The Business Conduct Committee issues complaints. Matters are then heard by a Hearing Panel, with appeal to NFA's Appeals Committee, and thereafter to the CFTC and a US Court of Appeals.",
+      "citation": "NFA Compliance Rules Part 3",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.009",
+      "format": "mc",
+      "prompt": "An NFA disciplinary decision may ultimately be appealed to:",
+      "options": [
+        "The CFTC and then a US Court of Appeals",
+        "A US District Court only",
+        "The Supreme Court directly",
+        "An NFA arbitration panel"
+      ],
+      "answer": 0,
+      "explanation": "The route runs Hearing Panel, NFA Appeals Committee, the CFTC, then a US Court of Appeals. Arbitration is a customer dispute forum and is not part of the disciplinary appellate chain.",
+      "citation": "NFA Compliance Rules Part 3; CEA Section 17(h)",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.010",
+      "format": "mc",
+      "prompt": "An AP tells a prospect: 'This trade cannot lose — I will personally cover any loss.' This violates the prohibition on:",
+      "options": [
+        "Guaranteeing a customer against loss",
+        "Bucketing",
+        "Front-running",
+        "Wash trading"
+      ],
+      "answer": 0,
+      "explanation": "Guaranteeing against loss or promising specific profits is prohibited. It misrepresents the fundamental nature of futures trading, in which losses can exceed the deposit.",
+      "citation": "NFA Compliance Rules 2-2 and 2-29; CEA Section 4b",
+      "difficulty": 1
+    },
+    {
+      "id": "reg.conduct.011",
+      "format": "mc",
+      "prompt": "Trades entered with no change in beneficial ownership, designed to create the appearance of volume, are:",
+      "options": [
+        "Wash trades",
+        "Bunched orders",
+        "Spread trades",
+        "Give-ups"
+      ],
+      "answer": 0,
+      "explanation": "A wash trade produces no genuine change in beneficial ownership and exists to create misleading volume or price appearance. It is prohibited as a non-competitive, deceptive practice.",
+      "citation": "CEA Section 4c(a); NFA Compliance Rule 2-2",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.012",
+      "format": "mc",
+      "prompt": "Non-competitive trades arranged privately to give a party a particular price are known as:",
+      "options": [
+        "Accommodation trades",
+        "Block trades",
+        "Exchange for physical transactions",
+        "Cross trades"
+      ],
+      "answer": 0,
+      "explanation": "Accommodation trading is arranging a non-competitive trade to accommodate another party at a chosen price, bypassing the open market. It is prohibited.",
+      "citation": "CEA Section 4c(a); NFA Compliance Rule 2-2",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.013",
+      "format": "tf",
+      "prompt": "An AP may state that NFA has approved the firm's trading programme if the firm is an NFA Member in good standing.",
+      "answer": 1,
+      "explanation": "False. Membership is not approval. Representing that NFA or the CFTC has approved a firm, its material, or the merits of a transaction is prohibited — no regulator approves merits.",
+      "citation": "NFA Compliance Rule 2-29(b); CEA Section 4b",
+      "difficulty": 1
+    },
+    {
+      "id": "reg.conduct.014",
+      "format": "mc",
+      "prompt": "An AP wishes to share in the profits and losses of a customer's account. This is:",
+      "options": [
+        "Permitted only with written authorisation and a proportionate capital contribution",
+        "Prohibited in all circumstances",
+        "Permitted if the customer is an eligible contract participant",
+        "Permitted if disclosed on the monthly statement"
+      ],
+      "answer": 0,
+      "explanation": "Profit sharing requires written authorisation and a capital contribution proportionate to the share taken. Sharing without contributing capital creates an incentive misaligned with the customer's interest.",
+      "citation": "NFA Compliance Rule 2-4; industry conduct standards",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.015",
+      "format": "mc",
+      "prompt": "A firm's supervisory system under Rule 2-9 should include:",
+      "options": [
+        "Written procedures, a designated supervisor, and review of accounts and promotional material",
+        "A guarantee fund for customer losses",
+        "Daily CFTC reporting of all trades",
+        "Annual re-examination of all associated persons"
+      ],
+      "answer": 0,
+      "explanation": "A compliant system needs written procedures, a designated supervisor, review of customer and discretionary accounts, review of promotional material, and a means of detecting problems.",
+      "citation": "NFA Compliance Rule 2-9; NFA Interpretive Notices",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.016",
+      "format": "mc",
+      "prompt": "Heightened supervisory requirements may be imposed on a firm because:",
+      "options": [
+        "Its personnel have a disciplinary history",
+        "It trades more than a specified volume",
+        "It has fewer than ten employees",
+        "It carries only hedge accounts"
+      ],
+      "answer": 0,
+      "explanation": "Firms whose personnel have a disciplinary history may be subjected to heightened supervision, which can include taped telephone lines and mandatory filing of all promotional material.",
+      "citation": "NFA Compliance Rule 2-9; NFA Interpretive Notices",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.017",
+      "format": "tf",
+      "prompt": "Making a false statement in a record required under the Act violates NFA Compliance Rule 2-2 even if no customer suffers a loss.",
+      "answer": 0,
+      "explanation": "True. Rule 2-2 prohibits making a false report or statement or causing a false record to be made. The violation is complete on the falsity; customer loss is not an element.",
+      "citation": "NFA Compliance Rule 2-2(c)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.018",
+      "format": "mc",
+      "prompt": "Which is the best description of the relationship between NFA discipline and customer compensation?",
+      "options": [
+        "Discipline sanctions the registrant; arbitration and reparations compensate the customer",
+        "An NFA fine is paid to the complaining customer",
+        "A customer must be disciplined before arbitration may proceed",
+        "Arbitration awards are a form of NFA sanction"
+      ],
+      "answer": 0,
+      "explanation": "They are separate tracks. NFA's Business Conduct Committee and the CFTC's enforcement division discipline registrants; arbitration and reparations compensate customers. A fine does not go to the customer.",
+      "citation": "NFA Compliance Rules Part 3; NFA Code of Arbitration",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.019",
+      "format": "mc",
+      "prompt": "An AP deliberately omits telling a customer that the recommended strategy has unlimited loss potential. This is:",
+      "options": [
+        "Deception by wilful omission of a material fact",
+        "Permissible if the customer did not ask",
+        "Permissible if the risk disclosure statement was delivered",
+        "A supervisory failure only, not a conduct violation"
+      ],
+      "answer": 0,
+      "explanation": "Rule 2-2 prohibits deceiving by wilful omission of a material fact. Delivery of the generic risk disclosure statement does not license a specific material omission in a recommendation.",
+      "citation": "NFA Compliance Rule 2-2(b)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.020",
+      "format": "mc",
+      "prompt": "NFA's ethics training requirement specifies:",
+      "options": [
+        "That Members provide training appropriate to their business, without a fixed hour count",
+        "Exactly four hours every two years",
+        "Eight hours annually for every associated person",
+        "A one-time course at registration only"
+      ],
+      "answer": 0,
+      "explanation": "NFA does not mandate a fixed number of hours or a fixed interval. The Member determines what is appropriate to its business and personnel, and NFA assesses that judgement on examination. The absence of an hour requirement is itself commonly tested.",
+      "citation": "NFA Interpretive Notice on Ethics Training",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.021",
+      "format": "tf",
+      "prompt": "Attempting to defraud a customer violates Rule 2-2 even if the attempt fails.",
+      "answer": 0,
+      "explanation": "True. Rule 2-2 reaches attempts as well as completed conduct — no Member or Associate shall cheat, defraud, or deceive, or attempt to do so.",
+      "citation": "NFA Compliance Rule 2-2(a)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.022",
+      "format": "mc",
+      "prompt": "Which practice involves a Member taking the opposite side of a customer's order for its own benefit without the customer's knowledge or proper execution?",
+      "options": [
+        "Trading against a customer order",
+        "Give-up",
+        "Exchange for physical",
+        "Spread execution"
+      ],
+      "answer": 0,
+      "explanation": "Trading against a customer order is prohibited. A give-up and an exchange for physical are legitimate mechanisms with their own rules, and spread execution is an ordinary strategy.",
+      "citation": "CEA Section 4c(a); NFA Compliance Rule 2-2",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.023",
+      "format": "mc",
+      "prompt": "A customer's account is traded 200 times in a month, generating large commissions, while the customer's stated objective is long-term hedging of a grain inventory. The best characterisation is:",
+      "options": [
+        "Possible churning, given control, excessiveness relative to objectives, and commission generation",
+        "Legitimate active hedging",
+        "A supervisory recordkeeping issue only",
+        "Permissible because the customer received confirmations"
+      ],
+      "answer": 0,
+      "explanation": "Excessiveness is measured against the customer's stated objectives. Two hundred trades a month against a long-term hedging objective, where the firm controls the trading and earns commissions, presents each churning element.",
+      "citation": "NFA Compliance Rule 2-2; CEA Section 4b",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.024",
+      "format": "mc",
+      "prompt": "An NFA Hearing Panel may impose which of the following?",
+      "options": [
+        "Expulsion, suspension, bar from association, censure, and fines",
+        "Criminal imprisonment",
+        "Revocation of a customer's trading privileges",
+        "An order requiring an exchange to delist a contract"
+      ],
+      "answer": 0,
+      "explanation": "NFA's sanctions are membership-based: expulsion, suspension, bar, censure, and monetary fines. Criminal penalties are imposed by courts, and delisting is an exchange or CFTC matter.",
+      "citation": "NFA Compliance Rule 3-14",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.025",
+      "format": "tf",
+      "prompt": "Rule 2-4's just and equitable principles standard can be violated by conduct that does not amount to fraud.",
+      "answer": 0,
+      "explanation": "True. That is precisely its function. Rule 2-4 reaches conduct inconsistent with honourable business practice even where no specific prohibition or fraud finding applies.",
+      "citation": "NFA Compliance Rule 2-4",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.026",
+      "format": "mc",
+      "prompt": "A branch manager receives three customer complaints about the same AP within a month and files them without investigating. This most likely violates:",
+      "options": [
+        "Rule 2-9, the supervision requirement",
+        "Rule 2-29, promotional material",
+        "Rule 2-8, discretionary accounts",
+        "Regulation 1.55, risk disclosure"
+      ],
+      "answer": 0,
+      "explanation": "A supervisory system must include a means of detecting problems and acting on them. Filing a pattern of complaints without investigation is a failure to supervise diligently.",
+      "citation": "NFA Compliance Rule 2-9",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.027",
+      "format": "mc",
+      "prompt": "Which statement about the CFTC's enforcement authority is accurate?",
+      "options": [
+        "It may seek injunctions, civil monetary penalties, and trading prohibitions",
+        "It may impose criminal sentences directly",
+        "It may act only after NFA has completed its own proceeding",
+        "It has no authority over registrants who are NFA Members"
+      ],
+      "answer": 0,
+      "explanation": "The CFTC may bring administrative and civil actions seeking injunctions, civil monetary penalties, restitution, registration sanctions, and trading prohibitions. Criminal prosecution is referred to the Department of Justice.",
+      "citation": "CEA Sections 6(c) and 6c",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.028",
+      "format": "mc",
+      "prompt": "The prohibition on manipulating or attempting to manipulate market prices applies:",
+      "options": [
+        "Regardless of whether any position limit was breached",
+        "Only where a position limit was exceeded",
+        "Only to registered persons",
+        "Only in the spot month"
+      ],
+      "answer": 0,
+      "explanation": "Manipulation and attempted manipulation are violations of the Act independent of position limits. A trader within every limit can still manipulate, and a trader over a limit has not necessarily manipulated.",
+      "citation": "CEA Sections 6(c) and 9(a)(2)",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.029",
+      "format": "mc",
+      "prompt": "An AP recommends a strategy knowing the customer cannot afford the risk, but provides full and accurate risk disclosure and the customer insists. The AP:",
+      "options": [
+        "May accept the order, because futures imposes disclosure rather than suitability obligations",
+        "Must refuse the order",
+        "Must obtain NFA approval",
+        "Must convert the account to a hedge account"
+      ],
+      "answer": 0,
+      "explanation": "There is no suitability rule in futures in the securities sense. Having gathered Rule 2-30 information and provided appropriate disclosure, the Member may accept the business. What it may never do is misrepresent the risk.",
+      "citation": "NFA Compliance Rule 2-30",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.030",
+      "format": "mc",
+      "prompt": "Which is the most accurate statement about NFA's authority over a Member that resigns during an investigation?",
+      "options": [
+        "NFA retains jurisdiction over conduct occurring while the firm was a Member",
+        "Resignation terminates NFA's jurisdiction immediately",
+        "NFA must refer the matter to the CFTC on resignation",
+        "Jurisdiction continues only if a customer complaint is pending"
+      ],
+      "answer": 0,
+      "explanation": "Jurisdiction attaches to conduct occurring during membership. Resigning does not extinguish NFA's authority to pursue a matter arising from that period.",
+      "citation": "NFA Compliance Rules Part 3; NFA Bylaws",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.031",
+      "format": "mc",
+      "prompt": "An associated person wishes to share in the profits and losses of a customer's account. NFA Compliance Rule 2-3 permits this only if:",
+      "options": [
+        "The customer authorises it in writing and the Associate's share is proportionate to the capital contributed",
+        "The customer agrees verbally and the arrangement is documented afterwards",
+        "The Associate discloses it on the monthly statement",
+        "The branch office manager approves it"
+      ],
+      "answer": 0,
+      "explanation": "Rule 2-3 requires written customer authorisation and a share proportionate to the capital the Associate actually contributed. Sharing in gains without putting capital at risk creates an incentive pointed away from the customer.",
+      "citation": "NFA Compliance Rule 2-3",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.032",
+      "format": "tf",
+      "prompt": "Failing to cooperate with an NFA investigation is itself a violation, separate from whatever was being investigated.",
+      "answer": 0,
+      "explanation": "True. Rule 2-5 requires prompt cooperation with NFA investigations, examinations and proceedings. A firm can be disciplined for stonewalling even where the original allegation is never proved.",
+      "citation": "NFA Compliance Rule 2-5",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.033",
+      "format": "mc",
+      "prompt": "NFA Compliance Rule 2-5 requires Members and Associates to:",
+      "options": [
+        "Cooperate promptly with NFA investigations and produce requested records and testimony",
+        "Report competitors' violations to NFA",
+        "Submit all promotional material for review",
+        "Maintain a compliance officer at every branch"
+      ],
+      "answer": 0,
+      "explanation": "Rule 2-5 is the cooperation obligation: produce records, give testimony, and do so promptly. It is what makes NFA's examination programme workable.",
+      "citation": "NFA Compliance Rule 2-5",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.034",
+      "format": "mc",
+      "prompt": "A Member wishes to employ an individual who has been suspended by NFA. Under Rule 2-6 the Member:",
+      "options": [
+        "May not knowingly employ or do commodity futures business with that person during the suspension",
+        "May employ the person in a clerical role only",
+        "May employ the person with written NFA consent obtained afterwards",
+        "May employ the person if the suspension arose at a different firm"
+      ],
+      "answer": 0,
+      "explanation": "Rule 2-6 bars a Member from knowingly carrying on commodity futures business with, or employing, a person expelled or suspended by NFA for the duration of the sanction. A bar would mean little if the barred person could simply move firms.",
+      "citation": "NFA Compliance Rule 2-6",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.035",
+      "format": "mc",
+      "prompt": "Under NFA Compliance Rule 2-7, each branch office must have:",
+      "options": [
+        "A designated branch office manager who is registered and has passed the required proficiency examination",
+        "At least two associated persons",
+        "A separate adjusted net capital calculation",
+        "Its own guarantee agreement with an FCM"
+      ],
+      "answer": 0,
+      "explanation": "Rule 2-7 requires a designated branch office manager, registered and proficiency-tested. The branch manager is the point through which the Rule 2-9 supervisory obligation runs at that location.",
+      "citation": "NFA Compliance Rule 2-7",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.036",
+      "format": "tf",
+      "prompt": "A Member may state that NFA membership indicates NFA's endorsement of the Member's trading programme.",
+      "answer": 1,
+      "explanation": "False. Rule 2-22 prohibits representing that NFA, the CFTC or any other regulator has approved or endorsed a Member, its programme, or any transaction, and prohibits implying that registration or membership amounts to such approval.",
+      "citation": "NFA Compliance Rule 2-22",
+      "difficulty": 1
+    },
+    {
+      "id": "reg.conduct.037",
+      "format": "mc",
+      "prompt": "Which rule prohibits representing that the CFTC has approved a Member's trading programme?",
+      "options": [
+        "Rule 2-22, prohibited representations",
+        "Rule 2-4, just and equitable principles",
+        "Rule 2-9, supervision",
+        "Rule 2-5, cooperation in investigations"
+      ],
+      "answer": 0,
+      "explanation": "Rule 2-22 covers prohibited representations, including any claim or implication of regulatory approval or endorsement. No regulator passes on the merits of anything.",
+      "citation": "NFA Compliance Rule 2-22",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.038",
+      "format": "mc",
+      "prompt": "NFA Compliance Rule 2-38 requires each Member to:",
+      "options": [
+        "Maintain a written business continuity and disaster recovery plan and give NFA emergency contact information",
+        "Carry insurance against customer losses",
+        "Maintain a second office in a different city",
+        "File a quarterly operations report"
+      ],
+      "answer": 0,
+      "explanation": "Rule 2-38 requires a written, current business continuity and disaster recovery plan addressing how the firm would resume operations and how customers would reach their funds and positions, plus emergency contact details for NFA.",
+      "citation": "NFA Compliance Rule 2-38",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.039",
+      "format": "tf",
+      "prompt": "A Member's business continuity plan must address how customers would access their funds and positions if the firm's operations were disrupted.",
+      "answer": 0,
+      "explanation": "True. Rule 2-38 requires the plan to address continuation or prompt resumption of operations and customer access to funds and positions — not merely the firm's own data recovery.",
+      "citation": "NFA Compliance Rule 2-38",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.040",
+      "format": "mc",
+      "prompt": "An Associate contributes no capital but takes 20% of a customer's trading profits with the customer's written consent. This is:",
+      "options": [
+        "A violation, because the share must be proportionate to capital contributed",
+        "Permitted, because the customer consented in writing",
+        "Permitted if disclosed to the branch manager",
+        "Permitted if the Associate also bears 20% of losses"
+      ],
+      "answer": 0,
+      "explanation": "Rule 2-3 requires both written authorisation and proportionality to capital contributed. Written consent alone does not cure a share that is disproportionate to the Associate's own money at risk.",
+      "citation": "NFA Compliance Rule 2-3",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.041",
+      "format": "mc",
+      "prompt": "Which NFA rule is the catch-all the exam expects where conduct is dishonourable but no specific prohibition squarely applies?",
+      "options": [
+        "Rule 2-4",
+        "Rule 2-2",
+        "Rule 2-22",
+        "Rule 2-38"
+      ],
+      "answer": 0,
+      "explanation": "Rule 2-4's just and equitable principles of trade standard is deliberately open-ended and reaches conduct inconsistent with honourable business practice even where no specific rule or fraud finding applies.",
+      "citation": "NFA Compliance Rule 2-4",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.042",
+      "format": "mc",
+      "prompt": "NFA discovers that a Member ignored repeated document requests during an examination but finds the underlying complaint unproven. The Member:",
+      "options": [
+        "May still be disciplined, because failure to cooperate is an independent violation",
+        "Faces no action, since the complaint failed",
+        "Must be referred to the CFTC instead",
+        "May be fined only if a customer suffered loss"
+      ],
+      "answer": 0,
+      "explanation": "Rule 2-5 stands on its own. The obligation to cooperate does not depend on the outcome of the matter being investigated.",
+      "citation": "NFA Compliance Rule 2-5",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.043",
+      "format": "mc",
+      "prompt": "NFA issues a warning letter to a Member. This is:",
+      "options": [
+        "Not a disciplinary action, and carries no penalty",
+        "A formal disciplinary action short of a fine",
+        "A suspension pending a hearing",
+        "A referral to the CFTC"
+      ],
+      "answer": 0,
+      "explanation": "A warning letter records that conduct was noticed where a formal complaint is not warranted. It is not a disciplinary action and imposes no penalty. No more than one may be issued for the same course of conduct.",
+      "citation": "NFA Compliance Rules Part 3",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.044",
+      "format": "tf",
+      "prompt": "NFA may issue more than one warning letter for the same course of conduct.",
+      "answer": 1,
+      "explanation": "False. No more than one warning letter may be issued for the same course of conduct. Repeated conduct is dealt with through the formal disciplinary process rather than repeated warnings.",
+      "citation": "NFA Compliance Rules Part 3",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.045",
+      "format": "mc",
+      "prompt": "A Member Responsibility Action is best described as:",
+      "options": [
+        "An emergency action taken before a hearing, where the Member's conduct poses an immediate threat",
+        "The formal complaint that begins a disciplinary proceeding",
+        "A penalty imposed after a Hearing Panel decision",
+        "A warning letter sent to a Member's principals"
+      ],
+      "answer": 0,
+      "explanation": "An MRA is emergency relief: NFA can suspend or restrict a Member at once where the conduct threatens customer funds, the market, or NFA's ability to investigate. It precedes rather than follows a hearing.",
+      "citation": "NFA Compliance Rules Part 3",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.046",
+      "format": "mc",
+      "prompt": "A Member subject to a Member Responsibility Action is entitled to:",
+      "options": [
+        "A prompt post-action hearing on request",
+        "An automatic stay of the action pending appeal",
+        "A warning letter first",
+        "Referral of the matter to CFTC reparations"
+      ],
+      "answer": 0,
+      "explanation": "Because an MRA is taken before any hearing, the Member may request a prompt hearing afterwards. Act first because the threat is immediate, hear afterwards because due process is still owed.",
+      "citation": "NFA Compliance Rules Part 3",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.047",
+      "format": "mc",
+      "prompt": "Which correctly orders NFA's formal disciplinary process?",
+      "options": [
+        "Business Conduct Committee complaint, Hearing Panel, Appeals Committee, CFTC, US Court of Appeals",
+        "Warning letter, Member Responsibility Action, Hearing Panel, CFTC",
+        "Hearing Panel, Business Conduct Committee, Appeals Committee, US District Court",
+        "Member Responsibility Action, warning letter, arbitration, CFTC"
+      ],
+      "answer": 0,
+      "explanation": "The Business Conduct Committee issues the complaint, a Hearing Panel decides it, NFA's Appeals Committee hears an appeal, and review then runs to the CFTC and a US Court of Appeals. Warning letters and MRAs sit outside that chain.",
+      "citation": "NFA Compliance Rules Part 3",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.048",
+      "format": "mc",
+      "prompt": "Which of the following is among the penalties an NFA disciplinary panel may impose?",
+      "options": [
+        "A cease and desist order",
+        "Imprisonment",
+        "Revocation of the customer's trading privileges",
+        "An order directing an exchange to delist a contract"
+      ],
+      "answer": 0,
+      "explanation": "Rule 3-14 penalties include expulsion, suspension, a bar from association, censure, a cease and desist order, and fines up to $500,000 per violation. Criminal penalties come from courts, not NFA.",
+      "citation": "NFA Compliance Rule 3-14",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.049",
+      "format": "tf",
+      "prompt": "A Member facing an NFA disciplinary complaint may submit an offer to settle the matter.",
+      "answer": 0,
+      "explanation": "True. Offers to settle are part of the disciplinary process. A settlement resolves the complaint without a full hearing, and the panel decides whether to accept it.",
+      "citation": "NFA Compliance Rules Part 3",
+      "difficulty": 3
+    }
+  ]
+}

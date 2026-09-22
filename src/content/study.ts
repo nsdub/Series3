@@ -1,0 +1,53 @@
+import type { Part, TopicId } from '../lib/types'
+
+/**
+ * The study guide, deliberately kept out of `content/index`.
+ *
+ * The question bank must be present the moment the app opens, because the drill
+ * is the default screen. The guide need not be: it is 23 markdown sections, and
+ * rendering it pulls in a markdown parser. The Learn screen is lazily imported,
+ * so this module and `marked` land in a chunk that is fetched only when someone
+ * actually opens the guide, rather than delaying the first card for everyone.
+ */
+const studyModules = import.meta.glob<string>('../../content/study/*.md', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+})
+
+export interface StudySection {
+  slug: string
+  title: string
+  part: Part
+  topics: TopicId[]
+  body: string
+}
+
+/** Minimal front-matter reader. The study files are ours, so the format is fixed. */
+function parseSection(path: string, raw: string): StudySection {
+  const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(raw)
+  const slugFromPath = path.split('/').pop()!.replace(/\.md$/, '')
+  if (!match) {
+    return { slug: slugFromPath, title: slugFromPath, part: 'market', topics: [], body: raw }
+  }
+
+  const [, frontMatter, body] = match
+  const field = (key: string): string => {
+    const m = new RegExp(`^${key}:\\s*(.*)$`, 'm').exec(frontMatter!)
+    return m?.[1]?.trim() ?? ''
+  }
+  const topicsRaw = field('topics').replace(/^\[|\]$/g, '')
+  return {
+    slug: field('slug') || slugFromPath,
+    title: field('title') || slugFromPath,
+    part: (field('part') === 'regulations' ? 'regulations' : 'market') as Part,
+    topics: topicsRaw ? topicsRaw.split(',').map((t) => t.trim()).filter(Boolean) : [],
+    body: (body ?? '').trim(),
+  }
+}
+
+export const STUDY: StudySection[] = Object.entries(studyModules)
+  .map(([path, raw]) => parseSection(path, raw))
+  .sort((a, b) => a.title.localeCompare(b.title))
+
+export const STUDY_BY_SLUG = new Map(STUDY.map((s) => [s.slug, s]))

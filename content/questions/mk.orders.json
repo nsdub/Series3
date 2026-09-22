@@ -1,0 +1,756 @@
+{
+  "topic": "mk.orders",
+  "part": "market",
+  "questions": [
+    {
+      "id": "mk.orders.001",
+      "format": "mc",
+      "prompt": "A market order guarantees:",
+      "options": [
+        "Execution, but not price",
+        "Price, but not execution",
+        "Both execution and price",
+        "Neither execution nor price"
+      ],
+      "answer": 0,
+      "explanation": "A market order is executed immediately at the best available price. It guarantees that the trade happens, never at what price.",
+      "citation": "Exchange order types",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.002",
+      "format": "mc",
+      "prompt": "A limit order guarantees:",
+      "options": [
+        "Price, but not execution",
+        "Execution, but not price",
+        "Both",
+        "Neither"
+      ],
+      "answer": 0,
+      "explanation": "A limit order executes at the stated price or better, so the price is bounded. If the market never reaches the limit, there is no fill.",
+      "citation": "Exchange order types",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.003",
+      "format": "mc",
+      "prompt": "A buy limit order is placed:",
+      "options": [
+        "Below the current market",
+        "Above the current market",
+        "At the current market",
+        "Only after the close"
+      ],
+      "answer": 0,
+      "explanation": "A buy limit sets a maximum price the buyer will pay, so it rests below the market waiting for the price to come down.",
+      "citation": "Exchange order types",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.004",
+      "format": "mc",
+      "prompt": "A sell limit order is placed:",
+      "options": [
+        "Above the current market",
+        "Below the current market",
+        "At the current market",
+        "At the settlement price"
+      ],
+      "answer": 0,
+      "explanation": "A sell limit sets a minimum price the seller will accept, so it rests above the market.",
+      "citation": "Exchange order types",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.005",
+      "format": "mc",
+      "prompt": "A buy stop order is placed:",
+      "options": [
+        "Above the current market",
+        "Below the current market",
+        "At the current market",
+        "At yesterday's settlement"
+      ],
+      "answer": 0,
+      "explanation": "A buy stop rests above the market. It protects a short position and can also enter a long on an upside breakout.",
+      "citation": "Exchange order types",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.006",
+      "format": "mc",
+      "prompt": "A sell stop order is placed:",
+      "options": [
+        "Below the current market",
+        "Above the current market",
+        "At the current market",
+        "Only in the delivery month"
+      ],
+      "answer": 0,
+      "explanation": "A sell stop rests below the market and is used to protect a long position.",
+      "citation": "Exchange order types",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.007",
+      "format": "mc",
+      "prompt": "When triggered, a stop order becomes:",
+      "options": [
+        "A market order",
+        "A limit order at the stop price",
+        "A market-if-touched order",
+        "A day order"
+      ],
+      "answer": 0,
+      "explanation": "The stop becomes a market order on being elected, which is exactly why the fill may be far from the stop price in a fast or gapping market.",
+      "citation": "Exchange order types",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.008",
+      "format": "mc",
+      "prompt": "A buy market-if-touched order is placed:",
+      "options": [
+        "Below the current market",
+        "Above the current market",
+        "At the current market",
+        "At the day's high"
+      ],
+      "answer": 0,
+      "explanation": "MIT is the mirror image of a stop. A buy MIT rests below the market and becomes a market order when touched, used to enter at a better price.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.009",
+      "format": "mc",
+      "prompt": "A sell market-if-touched order is placed:",
+      "options": [
+        "Above the current market",
+        "Below the current market",
+        "At the current market",
+        "Only at the open"
+      ],
+      "answer": 0,
+      "explanation": "A sell MIT rests above the market. Contrast the sell stop, which rests below — the two are placed on opposite sides and serve opposite purposes.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.010",
+      "format": "mc",
+      "prompt": "Which correctly lists the placement of all four order types relative to the market?",
+      "options": [
+        "Buy stop above, sell stop below, buy MIT below, sell MIT above",
+        "Buy stop below, sell stop above, buy MIT above, sell MIT below",
+        "All four are placed above the market",
+        "Buy stop above, sell stop above, buy MIT below, sell MIT below"
+      ],
+      "answer": 0,
+      "explanation": "Buy stop above, sell stop below, buy MIT below, sell MIT above. Holding these four placements straight is worth more marks than any other single fact in this section.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.011",
+      "format": "mc",
+      "prompt": "A stop-limit order, once triggered, becomes:",
+      "options": [
+        "A limit order, which protects price but may not fill",
+        "A market order",
+        "An MIT order",
+        "A cancelled order"
+      ],
+      "answer": 0,
+      "explanation": "The stop-limit triggers like a stop but becomes a limit order. It protects against a bad fill at the cost of possibly getting no fill at all.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.012",
+      "format": "tf",
+      "prompt": "Unless otherwise specified, a futures order is a day order.",
+      "answer": 0,
+      "explanation": "True. Day is the default duration; the order expires at the end of the session. GTC must be specified to keep an order working beyond it.",
+      "citation": "Exchange order types",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.013",
+      "format": "mc",
+      "prompt": "A fill-or-kill order:",
+      "options": [
+        "Must be filled immediately and completely, or it is cancelled",
+        "May be filled in parts over the session",
+        "Is held until the close",
+        "Converts to a limit order if unfilled"
+      ],
+      "answer": 0,
+      "explanation": "FOK demands immediate and complete execution. Anything less results in cancellation.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.014",
+      "format": "mc",
+      "prompt": "An all-or-none order differs from fill-or-kill in that AON:",
+      "options": [
+        "Requires the full quantity but may wait for it",
+        "Requires immediate execution",
+        "Permits partial fills",
+        "Expires at the open"
+      ],
+      "answer": 0,
+      "explanation": "Both require the entire quantity, but FOK demands it immediately while AON may rest and wait for the full size to become available.",
+      "citation": "Exchange order types",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.orders.015",
+      "format": "mc",
+      "prompt": "A one-cancels-the-other order:",
+      "options": [
+        "Links two orders so that executing one cancels the other",
+        "Splits a large order into two smaller ones",
+        "Cancels both orders at the close",
+        "Requires both orders to fill together"
+      ],
+      "answer": 0,
+      "explanation": "OCO pairs two orders, typically a profit target and a protective stop, so that filling one removes the other.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.016",
+      "format": "mc",
+      "prompt": "A spread order specifies:",
+      "options": [
+        "The price difference between the two legs rather than absolute prices",
+        "The absolute price of each leg",
+        "Only the near leg's price",
+        "The margin to be posted"
+      ],
+      "answer": 0,
+      "explanation": "A spread order is entered at a price difference and executes both legs together, which eliminates the legging risk of entering two outright orders separately.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.017",
+      "format": "mc",
+      "prompt": "A trader long December corn at $4.50 wants to limit losses. The appropriate order is:",
+      "options": [
+        "A sell stop below the market",
+        "A sell limit above the market",
+        "A buy stop above the market",
+        "A buy MIT below the market"
+      ],
+      "answer": 0,
+      "explanation": "Protecting a long means selling if the price falls, which is a sell stop placed below the market.",
+      "citation": "Exchange order types",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.018",
+      "format": "mc",
+      "prompt": "A trader short crude at $80 wants to limit losses. The appropriate order is:",
+      "options": [
+        "A buy stop above the market",
+        "A buy limit below the market",
+        "A sell stop below the market",
+        "A sell MIT above the market"
+      ],
+      "answer": 0,
+      "explanation": "Protecting a short means buying if the price rises, which is a buy stop above the market.",
+      "citation": "Exchange order types",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.019",
+      "format": "mc",
+      "prompt": "A trader wants to buy on a pullback at a specific price and is willing to risk not being filled. The best order is:",
+      "options": [
+        "A buy limit below the market",
+        "A buy stop above the market",
+        "A market order",
+        "A buy MIT above the market"
+      ],
+      "answer": 0,
+      "explanation": "A buy limit below the market fills at the specified price or better. The trader accepts the risk of no fill in exchange for price certainty.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.020",
+      "format": "tf",
+      "prompt": "Cancelling and replacing an order preserves its original position in the queue.",
+      "answer": 1,
+      "explanation": "False. A cancel-replace modifies the order and the original loses its place in the queue, which can matter at a heavily worked price level.",
+      "citation": "Exchange order handling",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.orders.021",
+      "format": "mc",
+      "prompt": "Support in technical analysis is:",
+      "options": [
+        "A price area where buying has historically emerged",
+        "The lowest price ever traded",
+        "The settlement price",
+        "A level set by the exchange"
+      ],
+      "answer": 0,
+      "explanation": "Support marks a level where demand has previously appeared. Broken resistance conventionally becomes support, and vice versa.",
+      "citation": "Technical analysis conventions",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.022",
+      "format": "mc",
+      "prompt": "A head and shoulders formation is conventionally read as:",
+      "options": [
+        "A reversal signal when the neckline is broken",
+        "A continuation signal",
+        "A sign of increasing open interest",
+        "A seasonal pattern"
+      ],
+      "answer": 0,
+      "explanation": "Three peaks with the middle highest, joined by a neckline. A break below the neckline is the conventional reversal signal, and the pattern inverts for bottoms.",
+      "citation": "Technical analysis conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.023",
+      "format": "mc",
+      "prompt": "Point-and-figure charts differ from bar charts in that they:",
+      "options": [
+        "Ignore time entirely and plot only price reversals",
+        "Show volume on the horizontal axis",
+        "Plot only closing prices",
+        "Require open interest data"
+      ],
+      "answer": 0,
+      "explanation": "Point-and-figure has no time axis. It records price movement in defined increments and only marks a new column when a reversal of specified size occurs.",
+      "citation": "Technical analysis conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.024",
+      "format": "mc",
+      "prompt": "A moving average is best described as:",
+      "options": [
+        "A trend-following indicator that lags price by construction",
+        "A leading indicator of reversals",
+        "A measure of open interest",
+        "A fundamental supply metric"
+      ],
+      "answer": 0,
+      "explanation": "Averaging past prices necessarily lags. A short average crossing above a long average is a conventional buy signal, but it confirms rather than anticipates.",
+      "citation": "Technical analysis conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.025",
+      "format": "mc",
+      "prompt": "Technical analysis rests on the premise that:",
+      "options": [
+        "All known information is already reflected in price",
+        "Supply and demand fundamentals determine value",
+        "Government reports drive markets",
+        "Open interest determines price"
+      ],
+      "answer": 0,
+      "explanation": "The technical premise is that price already discounts everything known, so studying price and volume is sufficient. Fundamental analysis takes the opposite approach.",
+      "citation": "Technical analysis conventions",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.026",
+      "format": "mc",
+      "prompt": "Carryover in fundamental grain analysis refers to:",
+      "options": [
+        "Stocks remaining at the end of a marketing year",
+        "The cost of storing grain",
+        "The basis at harvest",
+        "Unfilled export orders"
+      ],
+      "answer": 0,
+      "explanation": "Carryover, or ending stocks, is what remains at the end of the marketing year. A large carryover is bearish because it adds to next year's available supply.",
+      "citation": "Fundamental analysis conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.027",
+      "format": "mc",
+      "prompt": "A low stocks-to-use ratio implies:",
+      "options": [
+        "Prices are sensitive to any supply disruption",
+        "Abundant supply and stable prices",
+        "Large carryover",
+        "Weak demand"
+      ],
+      "answer": 0,
+      "explanation": "A low ratio means little inventory cushion relative to consumption, so any disruption to supply has an outsized price effect.",
+      "citation": "Fundamental analysis conventions",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.orders.028",
+      "format": "mc",
+      "prompt": "The WASDE report is published by:",
+      "options": [
+        "The USDA",
+        "The CFTC",
+        "The Energy Information Administration",
+        "The Federal Reserve"
+      ],
+      "answer": 0,
+      "explanation": "World Agricultural Supply and Demand Estimates is a USDA publication and is a significant mover of agricultural markets on release.",
+      "citation": "USDA reporting",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.029",
+      "format": "mc",
+      "prompt": "An expectation that interest rates will rise is:",
+      "options": [
+        "Bearish for interest rate futures, because prices and yields move opposite",
+        "Bullish for interest rate futures",
+        "Neutral for interest rate futures",
+        "Relevant only to the cash market"
+      ],
+      "answer": 0,
+      "explanation": "Bond prices fall when yields rise. A trader expecting higher rates sells interest rate futures.",
+      "citation": "Fixed income conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.030",
+      "format": "tf",
+      "prompt": "A gap occurs when a session's entire range lies away from the previous session's range.",
+      "answer": 0,
+      "explanation": "True. Gaps are read as signs of strong sentiment shift and are also the concrete mechanism by which a stop order can fill far from its stop price.",
+      "citation": "Technical analysis conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.031",
+      "format": "mc",
+      "prompt": "A market-on-close order is executed:",
+      "options": [
+        "During the closing period",
+        "At the prior settlement price",
+        "At the opening",
+        "At the midpoint of the day's range"
+      ],
+      "answer": 0,
+      "explanation": "MOC is executed during the exchange's designated closing period, at whatever prices prevail there.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.032",
+      "format": "mc",
+      "prompt": "A good-till-cancelled order:",
+      "options": [
+        "Remains working until filled or cancelled",
+        "Expires at the end of the session",
+        "Expires at the end of the week",
+        "Must be renewed each morning"
+      ],
+      "answer": 0,
+      "explanation": "GTC, also called an open order, persists across sessions until executed or cancelled by the customer.",
+      "citation": "Exchange order types",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.033",
+      "format": "mc",
+      "prompt": "Rising price with rising volume and rising open interest is the strongest confirmation because:",
+      "options": [
+        "It implies new money entering rather than shorts covering",
+        "It means the exchange has raised limits",
+        "It indicates commercial hedging",
+        "It signals an imminent reversal"
+      ],
+      "answer": 0,
+      "explanation": "New positions on both sides sustain a move. Short covering, by contrast, is finite — once the shorts are out, the buying stops.",
+      "citation": "Technical analysis conventions",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.orders.034",
+      "format": "mc",
+      "prompt": "A trader wants to enter a long position only if the market breaks above resistance at $5.20. The appropriate order is:",
+      "options": [
+        "A buy stop at $5.20",
+        "A buy limit at $5.20",
+        "A buy MIT at $5.20",
+        "A market order"
+      ],
+      "answer": 0,
+      "explanation": "A buy stop above the market enters the long on the breakout. A buy limit at that price would be irrelevant, since the market is currently below it.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.035",
+      "format": "mc",
+      "prompt": "In a limit-locked market, a resting sell stop:",
+      "options": [
+        "May not be executed at all",
+        "Is guaranteed a fill at the stop price",
+        "Converts automatically to a limit order",
+        "Is cancelled by the exchange"
+      ],
+      "answer": 0,
+      "explanation": "If no trading occurs, no order executes. This is the concrete mechanism behind the risk disclosure warning that stops may not limit losses.",
+      "citation": "Exchange rules; CFTC Regulation 1.55",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.036",
+      "format": "mc",
+      "prompt": "Which order type would a trader use to take profits on a long position at a target price?",
+      "options": [
+        "A sell limit above the market",
+        "A sell stop below the market",
+        "A buy limit below the market",
+        "A buy stop above the market"
+      ],
+      "answer": 0,
+      "explanation": "Taking profit on a long means selling higher, which is a sell limit placed above the market.",
+      "citation": "Exchange order types",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.037",
+      "format": "tf",
+      "prompt": "A trendline in an uptrend is drawn connecting successive lows.",
+      "answer": 0,
+      "explanation": "True. Uptrend lines connect rising lows beneath the price; downtrend lines connect falling highs above it.",
+      "citation": "Technical analysis conventions",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.038",
+      "format": "mc",
+      "prompt": "A double top is:",
+      "options": [
+        "Two failures to break through the same resistance level",
+        "Two consecutive limit-up sessions",
+        "A gap followed by a reversal",
+        "A pattern requiring rising open interest"
+      ],
+      "answer": 0,
+      "explanation": "A double top marks two rejections at the same level and is read as a reversal signal when the intervening low is broken.",
+      "citation": "Technical analysis conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.039",
+      "format": "mc",
+      "prompt": "The EIA publishes which market-moving data?",
+      "options": [
+        "Weekly energy inventories",
+        "Cattle on feed",
+        "Prospective plantings",
+        "Employment figures"
+      ],
+      "answer": 0,
+      "explanation": "The Energy Information Administration publishes weekly petroleum and natural gas inventories. The agricultural reports are USDA publications.",
+      "citation": "EIA reporting",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.040",
+      "format": "mc",
+      "prompt": "Which is a fundamental rather than a technical consideration?",
+      "options": [
+        "Ending stocks of a crop",
+        "A break of the 50-day moving average",
+        "A head and shoulders neckline",
+        "A gap on the daily chart"
+      ],
+      "answer": 0,
+      "explanation": "Ending stocks is a supply-and-demand measure, hence fundamental. The other three are all derived purely from price behaviour.",
+      "citation": "Analysis conventions",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.041",
+      "format": "mc",
+      "prompt": "A trader enters a sell stop at $4.20 while the market is at $4.35. The market gaps from $4.25 down to $4.05 on the open. The likely fill is:",
+      "options": [
+        "Around $4.05, well below the stop price",
+        "Exactly $4.20",
+        "$4.25",
+        "No fill occurs"
+      ],
+      "answer": 0,
+      "explanation": "The stop is elected when the market trades through it, and the resulting market order fills at the prevailing price — around $4.05 after the gap. This is why a stop does not guarantee its price.",
+      "citation": "Exchange order types",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.orders.042",
+      "format": "mc",
+      "prompt": "A market-on-open order is executed:",
+      "options": [
+        "During the opening period",
+        "At the previous close",
+        "At the first limit price",
+        "At the day's low"
+      ],
+      "answer": 0,
+      "explanation": "MOO is executed during the exchange's designated opening period at whatever prices prevail there.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.043",
+      "format": "mc",
+      "prompt": "Which statement about resistance is conventionally accurate?",
+      "options": [
+        "Once broken, resistance tends to become support",
+        "Resistance always holds",
+        "Resistance is set by the exchange",
+        "Resistance applies only in downtrends"
+      ],
+      "answer": 0,
+      "explanation": "The conventional reading is that a broken resistance level becomes support on a subsequent pullback, and a broken support becomes resistance.",
+      "citation": "Technical analysis conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.044",
+      "format": "mc",
+      "prompt": "The main reason to enter a spread as a spread order rather than two outright orders is:",
+      "options": [
+        "To avoid legging risk — the market moving between the two executions",
+        "To reduce commissions to zero",
+        "To qualify for hedge margin",
+        "To avoid position limits"
+      ],
+      "answer": 0,
+      "explanation": "Entering the legs separately exposes the trader to adverse movement between executions. A spread order executes both legs together at the specified difference.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.045",
+      "format": "mc",
+      "prompt": "A customer instructs 'sell 5 December wheat at $6.40 or better.' This is:",
+      "options": [
+        "A sell limit order",
+        "A sell stop order",
+        "A market order",
+        "A sell MIT order"
+      ],
+      "answer": 0,
+      "explanation": "The phrase 'or better' identifies a limit order. For a sell, better means higher, so the order rests above the market at $6.40.",
+      "citation": "Exchange order types",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.046",
+      "format": "mc",
+      "prompt": "A yield curve on which short-term rates exceed long-term rates is:",
+      "options": [
+        "Inverted",
+        "Positive",
+        "Flat",
+        "Normal"
+      ],
+      "answer": 0,
+      "explanation": "An inverted curve has short rates above long rates. It typically follows a central bank tightening the short end, and is conventionally read as a signal of expected slowing.",
+      "citation": "Interest rate analysis conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.047",
+      "format": "mc",
+      "prompt": "A positive, or normal, yield curve shows:",
+      "options": [
+        "Long-term rates above short-term rates",
+        "Short-term rates above long-term rates",
+        "Equal rates at every maturity",
+        "Rates falling as maturity lengthens"
+      ],
+      "answer": 0,
+      "explanation": "A positive curve slopes upward: lenders demand more to commit funds for longer. It is the usual shape, which is why it is also called normal.",
+      "citation": "Interest rate analysis conventions",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.048",
+      "format": "mc",
+      "prompt": "Which policy lever acts most directly on the short end of the yield curve?",
+      "options": [
+        "Monetary policy",
+        "Tax policy",
+        "Agricultural support policy",
+        "Trade policy"
+      ],
+      "answer": 0,
+      "explanation": "A central bank sets short-term rates, so monetary policy moves the short end most directly, which is what flattens or inverts a curve. Tax policy works through after-tax returns, most visibly in the municipal market.",
+      "citation": "Interest rate analysis conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.049",
+      "format": "mc",
+      "prompt": "A congestion area on a price chart is:",
+      "options": [
+        "A band in which price has moved sideways for an extended period, with no clear trend",
+        "A gap between two sessions' ranges",
+        "The point where a trendline is broken",
+        "A period of unusually high volume"
+      ],
+      "answer": 0,
+      "explanation": "A congestion area is sideways movement without trend. Its edges act as support and resistance, and a decisive break out of one is read as the start of a move.",
+      "citation": "Technical analysis conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.050",
+      "format": "tf",
+      "prompt": "Demand for a staple food is typically inelastic, so a small supply shock can produce a large price move.",
+      "answer": 0,
+      "explanation": "True. Inelastic demand means quantity consumed responds only slightly to price, so the price must move a long way to clear a small change in supply. That is why agricultural futures are volatile relative to the size of the supply change behind them.",
+      "citation": "Fundamental analysis conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.051",
+      "format": "mc",
+      "prompt": "A crop year is:",
+      "options": [
+        "The marketing year for an agricultural commodity, running from one harvest to the next",
+        "The calendar year in which a crop is planted",
+        "The period during which a contract may be delivered",
+        "The twelve months following a USDA acreage report"
+      ],
+      "answer": 0,
+      "explanation": "The crop year runs harvest to harvest rather than January to January. Old-crop and new-crop contract months sit either side of that boundary, so comparing prices across it compares two different supply situations.",
+      "citation": "Fundamental analysis conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.052",
+      "format": "mc",
+      "prompt": "On an electronic market, cancelling and replacing a resting order:",
+      "options": [
+        "Loses the queue position the original order had earned under price-time priority",
+        "Preserves the original time stamp",
+        "Is not permitted once the order is working",
+        "Converts the order to a market order"
+      ],
+      "answer": 0,
+      "explanation": "Electronic books match on strict price-time priority, so a replaced order joins the queue at the back. That is the practical cost of amending a working order.",
+      "citation": "Exchange order handling",
+      "difficulty": 3
+    }
+  ]
+}

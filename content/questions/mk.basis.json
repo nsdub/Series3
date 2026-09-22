@@ -1,0 +1,774 @@
+{
+  "topic": "mk.basis",
+  "part": "market",
+  "questions": [
+    {
+      "id": "mk.basis.001",
+      "format": "mc",
+      "prompt": "Basis is defined as:",
+      "options": [
+        "Cash price minus futures price",
+        "Futures price minus cash price",
+        "The difference between two futures months",
+        "The cost of carry"
+      ],
+      "answer": 0,
+      "explanation": "Basis equals cash minus futures. Getting this convention right is the foundation of every calculation in the topic; reversing it inverts every answer.",
+      "citation": "Standard futures market convention",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.002",
+      "format": "mc",
+      "prompt": "Cash corn is $4.30 and December futures are $4.55. The basis is:",
+      "options": [
+        "25 under",
+        "25 over",
+        "$8.85",
+        "Zero"
+      ],
+      "answer": 0,
+      "explanation": "$4.30 minus $4.55 equals negative $0.25, quoted as 25 under.",
+      "citation": "Standard futures market convention",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.003",
+      "format": "mc",
+      "prompt": "Cash soybeans are $13.20 and futures are $13.05. The basis is:",
+      "options": [
+        "15 over",
+        "15 under",
+        "$26.25",
+        "Zero"
+      ],
+      "answer": 0,
+      "explanation": "$13.20 minus $13.05 equals positive $0.15, quoted as 15 over.",
+      "citation": "Standard futures market convention",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.004",
+      "format": "mc",
+      "prompt": "The basis moves from minus $0.30 to minus $0.10. The basis has:",
+      "options": [
+        "Strengthened",
+        "Weakened",
+        "Remained unchanged",
+        "Inverted"
+      ],
+      "answer": 0,
+      "explanation": "Strengthening means becoming more positive, or less negative. Minus $0.30 to minus $0.10 is a move of $0.20 in the positive direction.",
+      "citation": "Standard futures market convention",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.005",
+      "format": "mc",
+      "prompt": "The basis moves from minus $0.10 to minus $0.35. The basis has:",
+      "options": [
+        "Weakened",
+        "Strengthened",
+        "Converged",
+        "Inverted"
+      ],
+      "answer": 0,
+      "explanation": "Weakening means becoming more negative, or less positive. Minus $0.10 to minus $0.35 is a move of $0.25 in the negative direction.",
+      "citation": "Standard futures market convention",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.006",
+      "format": "tf",
+      "prompt": "A short hedger benefits from a strengthening basis.",
+      "answer": 0,
+      "explanation": "True. The short hedger is long cash and short futures. A strengthening basis means cash gained relative to futures, so the leg they are long outperformed the leg they are short.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.007",
+      "format": "tf",
+      "prompt": "A long hedger benefits from a strengthening basis.",
+      "answer": 1,
+      "explanation": "False. The long hedger is short cash and long futures, the mirror of the short hedger, and therefore benefits from a weakening basis.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.008",
+      "format": "mc",
+      "prompt": "A hedge converts price risk into:",
+      "options": [
+        "Basis risk",
+        "Credit risk",
+        "Liquidity risk",
+        "No risk at all"
+      ],
+      "answer": 0,
+      "explanation": "The hedge removes exposure to the absolute level of price and replaces it with exposure to the relationship between cash and futures — basis risk, which is smaller and more predictable but not zero.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.009",
+      "format": "mc",
+      "prompt": "The net selling price for a short hedge equals:",
+      "options": [
+        "The futures price when the hedge was placed plus the ending basis",
+        "The futures price when the hedge was placed minus the ending basis",
+        "The cash price at the start plus the beginning basis",
+        "The average of the beginning and ending futures prices"
+      ],
+      "answer": 0,
+      "explanation": "The hedger locks in the futures price at initiation and then receives whatever basis prevails at the end. This is precisely why the residual exposure is basis risk.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.010",
+      "format": "mc",
+      "prompt": "In August a processor buys December meal futures at $330. In November cash meal is $342 and December futures are $338. The net purchase price is:",
+      "options": [
+        "$334",
+        "$342",
+        "$330",
+        "$338"
+      ],
+      "answer": 0,
+      "explanation": "Ending basis is $342 minus $338, or plus $4. Net purchase price equals the initial futures price plus ending basis: $330 plus $4 equals $334. Checking the long way, the processor pays $342 cash and gains $8 on futures, netting $334.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.011",
+      "format": "mc",
+      "prompt": "In June a farmer sells December corn at $4.50. In October cash corn is $4.00 and December futures are $4.10. The net selling price is:",
+      "options": [
+        "$4.40",
+        "$4.50",
+        "$4.00",
+        "$4.10"
+      ],
+      "answer": 0,
+      "explanation": "Ending basis is $4.00 minus $4.10, or minus $0.10. Net selling price equals $4.50 plus negative $0.10, which is $4.40. Checking the long way, the farmer sells cash at $4.00 and gains $0.40 on futures.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.012",
+      "format": "mc",
+      "prompt": "In a normal carrying-charge market, the basis is:",
+      "options": [
+        "Negative, because futures trade above cash",
+        "Positive, because cash trades above futures",
+        "Zero",
+        "Undefined"
+      ],
+      "answer": 0,
+      "explanation": "In a normal market deferred futures trade above cash to reflect storage, insurance, and interest. Cash minus futures is therefore negative.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.013",
+      "format": "mc",
+      "prompt": "In an inverted market, the basis is:",
+      "options": [
+        "Positive, because cash trades above futures",
+        "Negative, because futures trade above cash",
+        "Always zero",
+        "Equal to full carry"
+      ],
+      "answer": 0,
+      "explanation": "An inverted market signals immediate scarcity, so cash commands a premium over futures and the basis is positive.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.014",
+      "format": "tf",
+      "prompt": "As delivery approaches, cash and futures prices converge and the basis approaches zero.",
+      "answer": 0,
+      "explanation": "True. At delivery the contract resolves into the physical commodity, so the two must converge. A residual reflects transport and quality differences at the delivery point.",
+      "citation": "Market structure principles",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.015",
+      "format": "mc",
+      "prompt": "A short hedge is placed at a futures price of $5.20 with a beginning basis of 30 under. The hedge is lifted at a basis of 15 under. Compared with the expected outcome, the hedger has:",
+      "options": [
+        "Gained $0.15 per unit from the basis strengthening",
+        "Lost $0.15 per unit",
+        "Broken even",
+        "Gained $0.45 per unit"
+      ],
+      "answer": 0,
+      "explanation": "The basis moved from minus $0.30 to minus $0.15, a strengthening of $0.15. The short hedger benefits from that move by exactly that amount.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.016",
+      "format": "mc",
+      "prompt": "An elevator holds 50,000 bushels of corn and sells 10 December contracts at $4.60. Cash is $4.35 at the time. The beginning basis is:",
+      "options": [
+        "25 under",
+        "25 over",
+        "$4.60",
+        "Zero"
+      ],
+      "answer": 0,
+      "explanation": "$4.35 minus $4.60 equals minus $0.25, quoted as 25 under.",
+      "citation": "Standard futures market convention",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.017",
+      "format": "mc",
+      "prompt": "Local basis is driven primarily by:",
+      "options": [
+        "Local supply and demand, transport costs, and storage availability",
+        "The federal funds rate",
+        "Exchange position limits",
+        "The number of speculators in the market"
+      ],
+      "answer": 0,
+      "explanation": "Basis reflects local conditions. A local glut weakens basis; local scarcity strengthens it. National futures prices do not capture those local factors.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.018",
+      "format": "mc",
+      "prompt": "A $10,000,000 equity portfolio with a beta of 1.2 is hedged with an E-mini S&P contract at an index level of 4,000 and a $50 multiplier. The hedge requires:",
+      "options": [
+        "Selling 60 contracts",
+        "Buying 60 contracts",
+        "Selling 50 contracts",
+        "Selling 72 contracts"
+      ],
+      "answer": 0,
+      "explanation": "Contract value is 4,000 times $50, or $200,000. $10,000,000 divided by $200,000 is 50, multiplied by the beta of 1.2 gives 60. A portfolio holder fearing a decline sells.",
+      "citation": "Hedging theory",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.basis.019",
+      "format": "mc",
+      "prompt": "A hedge ratio of 1 is appropriate for:",
+      "options": [
+        "A direct hedge where the cash commodity matches the futures contract",
+        "A cross hedge",
+        "An interest rate hedge using duration",
+        "An equity portfolio hedge"
+      ],
+      "answer": 0,
+      "explanation": "A direct hedge in the same commodity uses a one-to-one ratio. Cross hedges, duration-based hedges, and beta-adjusted equity hedges all require a ratio reflecting the relationship between the positions.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.020",
+      "format": "mc",
+      "prompt": "A jet fuel consumer hedges with heating oil futures. This is:",
+      "options": [
+        "A cross hedge, which adds correlation risk to basis risk",
+        "A direct hedge",
+        "An intercommodity spread",
+        "Not a hedge at all"
+      ],
+      "answer": 0,
+      "explanation": "Hedging one commodity with futures on a different but correlated commodity is a cross hedge. The hedge ratio must reflect the relationship, and correlation risk sits on top of ordinary basis risk.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.021",
+      "format": "mc",
+      "prompt": "A farmer hedges an unplanted crop. This is:",
+      "options": [
+        "Anticipatory hedging, which is legitimate bona fide hedging",
+        "Speculation, since no cash position exists",
+        "Prohibited under CFTC rules",
+        "A cross hedge"
+      ],
+      "answer": 0,
+      "explanation": "Anticipatory hedging covers an exposure that does not yet exist but is genuinely expected. It qualifies as bona fide hedging for position-limit purposes provided the anticipated cash position is real.",
+      "citation": "CFTC Regulation 1.3(z)",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.022",
+      "format": "mc",
+      "prompt": "Cash wheat is $6.10 and March futures are $6.42. Two months later cash is $6.25 and March futures are $6.45. The basis has:",
+      "options": [
+        "Strengthened by $0.12",
+        "Weakened by $0.12",
+        "Strengthened by $0.15",
+        "Weakened by $0.03"
+      ],
+      "answer": 0,
+      "explanation": "Beginning basis is $6.10 minus $6.42, or minus $0.32. Ending basis is $6.25 minus $6.45, or minus $0.20. Moving from minus $0.32 to minus $0.20 is a strengthening of $0.12. Note that cash rose $0.15 and futures rose only $0.03 — the basis change is the difference between those two moves.",
+      "citation": "Standard futures market convention",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.basis.023",
+      "format": "mc",
+      "prompt": "A short hedger placed a hedge when futures were $8.00 and lifts it when the ending basis is 12 under. The net selling price is:",
+      "options": [
+        "$7.88",
+        "$8.12",
+        "$8.00",
+        "$7.76"
+      ],
+      "answer": 0,
+      "explanation": "Net selling price equals the initial futures price plus the ending basis: $8.00 plus minus $0.12 equals $7.88.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.024",
+      "format": "mc",
+      "prompt": "A long hedger bought futures at $2.90 and lifts the hedge when the ending basis is 8 over. The net purchase price is:",
+      "options": [
+        "$2.98",
+        "$2.82",
+        "$2.90",
+        "$3.06"
+      ],
+      "answer": 0,
+      "explanation": "Net purchase price equals the initial futures price plus the ending basis: $2.90 plus $0.08 equals $2.98.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.025",
+      "format": "tf",
+      "prompt": "A perfect hedge, in which the basis does not change, locks in exactly the futures price at which the hedge was placed.",
+      "answer": 0,
+      "explanation": "True. If the basis at lifting equals the basis at placement, the futures gain or loss exactly offsets the cash move relative to that initial futures level. Basis change is the only source of variance.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.026",
+      "format": "mc",
+      "prompt": "An oil refiner buying crude in three months fears a price rise. The refiner should:",
+      "options": [
+        "Buy crude futures — a long hedge",
+        "Sell crude futures — a short hedge",
+        "Sell crude call options",
+        "Take no futures position"
+      ],
+      "answer": 0,
+      "explanation": "A buyer fearing a rise takes a long hedge. The rule that resolves every such question: hedge the position you do not yet have. You will buy later, so buy futures now.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.027",
+      "format": "mc",
+      "prompt": "Full carry means:",
+      "options": [
+        "The deferred premium equals the full cost of storage, insurance, and interest",
+        "The basis is zero",
+        "The market is inverted",
+        "Open interest has peaked"
+      ],
+      "answer": 0,
+      "explanation": "Full carry is the cap on the deferred premium. Beyond it, buying cash and selling deferred while storing becomes profitable, and that arbitrage prevents the premium from persisting above full carry.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.028",
+      "format": "mc",
+      "prompt": "Why can the deferred premium not durably exceed full carry?",
+      "options": [
+        "Arbitrage — buying cash, storing, and selling deferred — becomes profitable",
+        "The exchange imposes a cap",
+        "Position limits prevent it",
+        "Margin requirements rise to prohibit it"
+      ],
+      "answer": 0,
+      "explanation": "The cash-and-carry arbitrage is self-correcting. As the premium approaches full carry, arbitrageurs buy cash and sell deferred, pushing the relationship back.",
+      "citation": "Market structure principles",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.basis.029",
+      "format": "mc",
+      "prompt": "A grain elevator is long 100,000 bushels of cash wheat and short 20 wheat futures contracts. This position is:",
+      "options": [
+        "A short hedge, fully hedged at 5,000 bushels per contract",
+        "A long hedge",
+        "Over-hedged",
+        "Under-hedged"
+      ],
+      "answer": 0,
+      "explanation": "Twenty contracts at 5,000 bushels equals 100,000 bushels, matching the cash position exactly. Holding cash and selling futures is a short hedge.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.030",
+      "format": "mc",
+      "prompt": "An elevator long 100,000 bushels sells 30 contracts. The position is:",
+      "options": [
+        "Over-hedged by 50,000 bushels, which is speculation on the excess",
+        "Fully hedged",
+        "Under-hedged",
+        "A cross hedge"
+      ],
+      "answer": 0,
+      "explanation": "Thirty contracts covers 150,000 bushels against a 100,000 bushel cash position. The 50,000 bushel excess is a speculative short and is not entitled to hedge treatment.",
+      "citation": "Hedging theory; CFTC Regulation 1.3(z)",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.basis.031",
+      "format": "tf",
+      "prompt": "Selective hedging — lifting a hedge based on a market view — reintroduces speculation.",
+      "answer": 0,
+      "explanation": "True. A hedge that is placed and lifted according to a price opinion is a directional bet on the timing. The pure hedge maintains the offset regardless of view.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.032",
+      "format": "mc",
+      "prompt": "Cash cattle are $1.78 per pound and futures are $1.82. The basis is:",
+      "options": [
+        "4 cents under",
+        "4 cents over",
+        "$1.80",
+        "Zero"
+      ],
+      "answer": 0,
+      "explanation": "$1.78 minus $1.82 equals minus $0.04, quoted as 4 cents under.",
+      "citation": "Standard futures market convention",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.033",
+      "format": "mc",
+      "prompt": "A hedger's futures gain is $0.40 per bushel and the cash sale is $4.00. The net selling price is:",
+      "options": [
+        "$4.40",
+        "$3.60",
+        "$4.00",
+        "$0.40"
+      ],
+      "answer": 0,
+      "explanation": "The cash proceeds plus the futures gain gives the effective price: $4.00 plus $0.40 equals $4.40.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.034",
+      "format": "mc",
+      "prompt": "A short hedger's futures position loses $0.30 while the cash price rises $0.35. The net effect relative to the initial futures price is:",
+      "options": [
+        "A gain of $0.05, reflecting a strengthening basis",
+        "A loss of $0.05",
+        "A gain of $0.65",
+        "A loss of $0.30"
+      ],
+      "answer": 0,
+      "explanation": "Cash rose more than futures, which means the basis strengthened by $0.05, and a short hedger benefits from that by exactly that amount.",
+      "citation": "Hedging theory",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.basis.035",
+      "format": "mc",
+      "prompt": "Which of the following most reduces basis risk for a hedger?",
+      "options": [
+        "Using a contract whose delivery point is near the hedger's cash location",
+        "Using a more distant delivery month",
+        "Hedging a larger proportion of the cash position",
+        "Using options rather than futures"
+      ],
+      "answer": 0,
+      "explanation": "Basis reflects local conditions, including transport to the delivery point. The closer the delivery location to the hedger's own market, the smaller and more stable the basis.",
+      "citation": "Hedging theory",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.basis.036",
+      "format": "mc",
+      "prompt": "A hedger who wants downside protection while keeping the upside should:",
+      "options": [
+        "Buy a put rather than sell futures",
+        "Sell futures",
+        "Sell a call",
+        "Buy futures"
+      ],
+      "answer": 0,
+      "explanation": "A futures hedge works in both directions and gives up the favourable move. A long put sets a floor while leaving the upside open, at the cost of the premium.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.037",
+      "format": "mc",
+      "prompt": "Cash soybean oil is $0.4820 per pound and futures are $0.4905. On a 60,000 pound contract, the basis in dollars per contract is:",
+      "options": [
+        "$510 under",
+        "$510 over",
+        "$85 under",
+        "$8.50 under"
+      ],
+      "answer": 0,
+      "explanation": "The basis is $0.4820 minus $0.4905, or minus $0.0085 per pound. On 60,000 pounds that is $510 under.",
+      "citation": "Standard futures market convention",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.basis.038",
+      "format": "tf",
+      "prompt": "The formula for net purchase price in a long hedge is the same as the formula for net selling price in a short hedge.",
+      "answer": 0,
+      "explanation": "True. Both equal the futures price at placement plus the ending basis. The hedger locks in futures and takes the basis, whichever direction the hedge runs.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.039",
+      "format": "mc",
+      "prompt": "A copper fabricator will buy 250,000 pounds of copper in four months. To hedge with 25,000 pound contracts, the fabricator should:",
+      "options": [
+        "Buy 10 contracts",
+        "Sell 10 contracts",
+        "Buy 25 contracts",
+        "Sell 25 contracts"
+      ],
+      "answer": 0,
+      "explanation": "250,000 divided by 25,000 gives 10 contracts. A future buyer fearing a price rise takes a long hedge and buys.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.040",
+      "format": "mc",
+      "prompt": "A hedge is placed when the basis is 20 under and lifted when the basis is 20 under. The hedger has:",
+      "options": [
+        "Achieved an effective price equal to the initial futures price plus minus $0.20",
+        "Gained $0.40",
+        "Lost $0.20",
+        "Achieved exactly the cash price"
+      ],
+      "answer": 0,
+      "explanation": "With no basis change, the effective price is the initial futures price plus the unchanged basis. The hedge performed exactly as designed.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.041",
+      "format": "mc",
+      "prompt": "Which statement about 'narrowing' and 'widening' basis is most reliable?",
+      "options": [
+        "Work from whether the basis is becoming more positive or more negative",
+        "Narrowing always means the hedger gains",
+        "Widening always means the basis is negative",
+        "The terms are interchangeable with strengthening and weakening in every market"
+      ],
+      "answer": 0,
+      "explanation": "Narrowing and widening refer to the absolute gap and reverse in an inverted market. More positive and more negative are unambiguous in every market shape.",
+      "citation": "Standard futures market convention",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.basis.042",
+      "format": "mc",
+      "prompt": "A short hedge locks in a futures price of $12.00. The basis at lifting is 45 over. The net selling price is:",
+      "options": [
+        "$12.45",
+        "$11.55",
+        "$12.00",
+        "$12.90"
+      ],
+      "answer": 0,
+      "explanation": "$12.00 plus $0.45 equals $12.45. A positive ending basis works in the short hedger's favour.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.043",
+      "format": "mc",
+      "prompt": "A hedger wishes to hold a position larger than the speculative position limit. To do so the hedger must:",
+      "answer": 0,
+      "explanation": "A bona fide hedger may exceed speculative position limits, but the exemption is not automatic: the hedger must be able to demonstrate the offsetting cash position. Splitting across brokers does not help, because positions are aggregated across accounts under common ownership or control.",
+      "citation": "CEA Section 4a(c); CFTC Part 150",
+      "difficulty": 2,
+      "options": [
+        "Demonstrate the underlying cash position and obtain a hedge exemption",
+        "Post double the normal margin",
+        "Split the position across two brokers",
+        "Obtain the exchange's permission to exceed the limit for one session"
+      ]
+    },
+    {
+      "id": "mk.basis.044",
+      "format": "mc",
+      "prompt": "The number of contracts for a direct hedge is computed as:",
+      "options": [
+        "Cash quantity divided by contract size, times the hedge ratio",
+        "Cash value divided by margin",
+        "Contract size divided by cash quantity",
+        "Cash quantity times the futures price"
+      ],
+      "answer": 0,
+      "explanation": "Divide the cash quantity by the contract size and apply the hedge ratio, which is 1 for a direct hedge. Round to the nearest whole contract unless told otherwise.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.045",
+      "format": "mc",
+      "prompt": "A baker will buy 80,000 bushels of wheat. Using 5,000 bushel contracts, the hedge requires:",
+      "options": [
+        "Buying 16 contracts",
+        "Selling 16 contracts",
+        "Buying 8 contracts",
+        "Buying 160 contracts"
+      ],
+      "answer": 0,
+      "explanation": "80,000 divided by 5,000 is 16 contracts. A future buyer takes a long hedge.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.046",
+      "format": "mc",
+      "prompt": "A hedger sells futures at $3.80 and the basis weakens from 10 under to 25 under. The hedger's effective price, relative to a stable basis, is:",
+      "options": [
+        "$0.15 worse",
+        "$0.15 better",
+        "Unchanged",
+        "$0.35 worse"
+      ],
+      "answer": 0,
+      "explanation": "The short hedger is hurt by a weakening basis. Moving from minus $0.10 to minus $0.25 is a weakening of $0.15, which costs the short hedger that amount.",
+      "citation": "Hedging theory",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.basis.047",
+      "format": "mc",
+      "prompt": "Which participant would most likely place a short hedge?",
+      "options": [
+        "A gold mining company",
+        "A jewellery manufacturer",
+        "An electronics maker buying copper",
+        "A bakery buying wheat"
+      ],
+      "answer": 0,
+      "explanation": "A producer owning or expecting to own the commodity and fearing a price decline sells futures. The other three are all future buyers and would take long hedges.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.048",
+      "format": "mc",
+      "prompt": "In a strongly inverted market, a short hedger's basis is likely to:",
+      "options": [
+        "Be positive, which improves the net selling price",
+        "Be negative, which reduces the net selling price",
+        "Be zero in all cases",
+        "Have no effect on the outcome"
+      ],
+      "answer": 0,
+      "explanation": "Inversion means cash trades above futures, giving a positive basis. Since net selling price equals the initial futures price plus ending basis, a positive basis improves the result.",
+      "citation": "Market structure principles",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.basis.049",
+      "format": "mc",
+      "prompt": "The two disciplines most likely to prevent errors in hedge calculations under exam time pressure are:",
+      "options": [
+        "Fixing the direction before computing size, and reconciling the formula answer against the leg-by-leg answer",
+        "Memorising tick values and rounding down",
+        "Always using the nearby month and ignoring basis",
+        "Converting everything to dollars per contract first"
+      ],
+      "answer": 0,
+      "explanation": "Reversing the direction is the most expensive available error, so state it first. Computing the result both by formula and leg by leg catches arithmetic slips, because the two methods must agree.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.050",
+      "format": "mc",
+      "prompt": "A cattle feeder will sell 120,000 pounds of live cattle. Using 40,000 pound contracts, the hedge requires:",
+      "options": [
+        "Selling 3 contracts",
+        "Buying 3 contracts",
+        "Selling 12 contracts",
+        "Selling 30 contracts"
+      ],
+      "answer": 0,
+      "explanation": "120,000 divided by 40,000 gives 3 contracts, and a future seller takes a short hedge.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.051",
+      "format": "tf",
+      "prompt": "Basis risk is generally smaller and more predictable than outright price risk.",
+      "answer": 0,
+      "explanation": "True. That asymmetry is the whole rationale for hedging: exchange a large, volatile exposure for a smaller, more stable one.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.052",
+      "format": "mc",
+      "prompt": "Cash crude is $77.20 and futures are $78.05. The basis is:",
+      "options": [
+        "85 cents under",
+        "85 cents over",
+        "$155.25",
+        "Zero"
+      ],
+      "answer": 0,
+      "explanation": "$77.20 minus $78.05 equals minus $0.85, quoted as 85 cents under.",
+      "citation": "Standard futures market convention",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.053",
+      "format": "mc",
+      "prompt": "An interest-rate hedge ratio is typically based on:",
+      "options": [
+        "The ratio of the dollar values of a basis point for the cash position and the futures contract",
+        "The beta of the bond portfolio",
+        "The ratio of face values alone",
+        "The coupon rate difference"
+      ],
+      "answer": 0,
+      "explanation": "Matching dollar value of a basis point aligns the interest-rate sensitivity of the futures position to that of the cash position. Face value alone ignores duration differences.",
+      "citation": "Hedging theory",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.basis.054",
+      "format": "mc",
+      "prompt": "A hedger places a short hedge when futures are $5.00 and the basis is 20 under, and lifts when futures are $4.20 and cash is $4.10. The net selling price is:",
+      "options": [
+        "$4.90",
+        "$4.10",
+        "$5.00",
+        "$4.80"
+      ],
+      "answer": 0,
+      "explanation": "Ending basis is $4.10 minus $4.20, or minus $0.10. Net selling price equals $5.00 plus minus $0.10, giving $4.90. Checking: cash sale of $4.10 plus a futures gain of $0.80 equals $4.90.",
+      "citation": "Hedging theory",
+      "difficulty": 3
+    }
+  ]
+}

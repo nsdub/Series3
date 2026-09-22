@@ -1,0 +1,230 @@
+{
+  "NFA": {
+    "term": "National Futures Association",
+    "meaning": "The industry-funded self-regulatory organisation that registers futures professionals, audits members, and runs arbitration, acting on the CFTC's behalf."
+  },
+  "CFTC": {
+    "term": "Commodity Futures Trading Commission",
+    "meaning": "The federal regulator of futures and options on futures. Five Commissioners, no more than three from one party."
+  },
+  "CEA": {
+    "term": "Commodity Exchange Act",
+    "meaning": "The federal statute governing futures trading, which the CFTC administers."
+  },
+  "FCM": {
+    "term": "Futures Commission Merchant",
+    "meaning": "A firm that solicits or accepts orders and accepts customer money to margin them. Minimum adjusted net capital $1,000,000."
+  },
+  "IB": {
+    "term": "Introducing Broker",
+    "meaning": "A firm that solicits or accepts orders but does not hold customer funds. Independent IBs need $45,000 adjusted net capital; guaranteed IBs need none."
+  },
+  "CPO": {
+    "term": "Commodity Pool Operator",
+    "meaning": "Operates a collective investment vehicle that trades commodity interests, and solicits funds for it."
+  },
+  "CTA": {
+    "term": "Commodity Trading Advisor",
+    "meaning": "Advises others on commodity interests for compensation. Exempt below 15 clients if not holding out to the public."
+  },
+  "AP": {
+    "term": "Associated Person",
+    "meaning": "An individual who solicits orders, customers or funds for an FCM, IB, CPO or CTA, or who supervises anyone who does."
+  },
+  "FB": {
+    "term": "Floor Broker",
+    "meaning": "Executes orders for others on an exchange floor."
+  },
+  "FT": {
+    "term": "Floor Trader",
+    "meaning": "Trades for its own account on an exchange floor."
+  },
+  "RFED": {
+    "term": "Retail Foreign Exchange Dealer",
+    "meaning": "Acts as counterparty to retail foreign exchange transactions."
+  },
+  "SD": {
+    "term": "Swap Dealer",
+    "meaning": "A post-Dodd-Frank registration category for firms dealing in swaps."
+  },
+  "MSP": {
+    "term": "Major Swap Participant",
+    "meaning": "A post-Dodd-Frank category for firms holding substantial swap positions without being dealers."
+  },
+  "DCM": {
+    "term": "Designated Contract Market",
+    "meaning": "An exchange authorised by the CFTC to list futures contracts."
+  },
+  "DCO": {
+    "term": "Derivatives Clearing Organization",
+    "meaning": "The clearinghouse: it becomes buyer to every seller and seller to every buyer, and guarantees performance."
+  },
+  "FINRA": {
+    "term": "Financial Industry Regulatory Authority",
+    "meaning": "The securities self-regulatory organisation, which administers the Series 3 on NFA's behalf."
+  },
+  "SEC": {
+    "term": "Securities and Exchange Commission",
+    "meaning": "The federal securities regulator. It does not regulate commodity futures."
+  },
+  "SIPC": {
+    "term": "Securities Investor Protection Corporation",
+    "meaning": "Insures securities customers against broker failure. There is no futures equivalent."
+  },
+  "BSA": {
+    "term": "Bank Secrecy Act",
+    "meaning": "The statute behind anti-money-laundering obligations, extended to FCMs and IBs by the USA PATRIOT Act."
+  },
+  "AML": {
+    "term": "Anti-Money Laundering",
+    "meaning": "The programme every FCM and IB must maintain: policies, a compliance officer, training, and an independent audit."
+  },
+  "SAR": {
+    "term": "Suspicious Activity Report",
+    "meaning": "Filed for transactions of $5,000 or more that appear to involve illegal funds. Due within 30 days, and its filing is confidential."
+  },
+  "CTR": {
+    "term": "Currency Transaction Report",
+    "meaning": "Filed for currency transactions over $10,000."
+  },
+  "CIP": {
+    "term": "Customer Identification Program",
+    "meaning": "The requirement to obtain and verify a customer's name, date of birth, address and identification number."
+  },
+  "OFAC": {
+    "term": "Office of Foreign Assets Control",
+    "meaning": "Publishes the Specially Designated Nationals list, which customers must be screened against."
+  },
+  "FinCEN": {
+    "term": "Financial Crimes Enforcement Network",
+    "meaning": "The Treasury bureau that administers Bank Secrecy Act reporting."
+  },
+  "ECP": {
+    "term": "Eligible Contract Participant",
+    "meaning": "A sophisticated party defined by the CEA, to whom several customer-protection rules apply differently."
+  },
+  "QEP": {
+    "term": "Qualified Eligible Person",
+    "meaning": "The sophisticated-investor category that makes Regulation 4.7 relief available to a CPO or CTA."
+  },
+  "LSOC": {
+    "term": "Legally Segregated, Operationally Commingled",
+    "meaning": "The Part 22 framework for holding cleared swaps customer collateral."
+  },
+  "ANC": {
+    "term": "Adjusted Net Capital",
+    "meaning": "The regulatory capital measure applied to FCMs and IBs."
+  },
+  "NAV": {
+    "term": "Net Asset Value",
+    "meaning": "A pool's assets less liabilities, reported to participants in the account statement."
+  },
+  "GAAP": {
+    "term": "Generally Accepted Accounting Principles",
+    "meaning": "The accounting basis required for pool financial statements."
+  },
+  "COT": {
+    "term": "Commitments of Traders",
+    "meaning": "The CFTC's weekly report splitting open interest into commercial and non-commercial positions. Its purpose is surveillance."
+  },
+  "USDA": {
+    "term": "United States Department of Agriculture",
+    "meaning": "Publishes the crop and livestock reports that move agricultural futures."
+  },
+  "WASDE": {
+    "term": "World Agricultural Supply and Demand Estimates",
+    "meaning": "The USDA's monthly supply and demand report."
+  },
+  "EIA": {
+    "term": "Energy Information Administration",
+    "meaning": "Publishes the weekly energy inventory data that moves crude and natural gas."
+  },
+  "CME": {
+    "term": "Chicago Mercantile Exchange",
+    "meaning": "A designated contract market, now part of CME Group."
+  },
+  "CBOT": {
+    "term": "Chicago Board of Trade",
+    "meaning": "The grain and Treasury futures exchange, part of CME Group."
+  },
+  "COMEX": {
+    "term": "Commodity Exchange",
+    "meaning": "The metals exchange, part of CME Group."
+  },
+  "NYMEX": {
+    "term": "New York Mercantile Exchange",
+    "meaning": "The energy exchange, part of CME Group."
+  },
+  "ICE": {
+    "term": "Intercontinental Exchange",
+    "meaning": "A designated contract market listing energy, softs and financial futures."
+  },
+  "ORS": {
+    "term": "Online Registration System",
+    "meaning": "NFA's system for filing registration applications."
+  },
+  "BASIC": {
+    "term": "Background Affiliation Status Information Center",
+    "meaning": "NFA's public lookup for a firm's or individual's registration and disciplinary history."
+  },
+  "CRD": {
+    "term": "Central Registration Depository",
+    "meaning": "FINRA's registration database for the securities industry."
+  },
+  "EDGAR": {
+    "term": "Electronic Data Gathering, Analysis and Retrieval",
+    "meaning": "The SEC's filing system. It has nothing to do with CFTC registration."
+  },
+  "MIT": {
+    "term": "Market-If-Touched",
+    "meaning": "Becomes a market order when the price is touched. A buy MIT rests below the market, a sell MIT above — the mirror of a stop."
+  },
+  "GTC": {
+    "term": "Good-Till-Cancelled",
+    "meaning": "An open order that works across sessions until filled or cancelled. The default is a day order."
+  },
+  "FOK": {
+    "term": "Fill Or Kill",
+    "meaning": "Must be filled immediately and completely, or it is cancelled."
+  },
+  "AON": {
+    "term": "All Or None",
+    "meaning": "Requires the entire quantity, but may wait for it. Contrast fill or kill, which demands it immediately."
+  },
+  "OCO": {
+    "term": "One Cancels the Other",
+    "meaning": "Two linked orders: executing one cancels the other."
+  },
+  "MOC": {
+    "term": "Market On Close",
+    "meaning": "Executed during the exchange's closing period."
+  },
+  "MOO": {
+    "term": "Market On Open",
+    "meaning": "Executed during the exchange's opening period."
+  },
+  "FX": {
+    "term": "Foreign Exchange",
+    "meaning": "Currency trading. Currency futures are quoted in US dollars per unit of the foreign currency."
+  },
+  "CFR": {
+    "term": "Code of Federal Regulations",
+    "meaning": "Where federal rules are codified. CFTC regulations sit in Title 17; anti-money-laundering rules sit in Title 31."
+  },
+  "USC": {
+    "term": "United States Code",
+    "meaning": "Where federal statutes are codified, as opposed to the regulations agencies write under them."
+  },
+  "EFP": {
+    "term": "Exchange for Physical",
+    "meaning": "A privately agreed swap of offsetting cash and futures positions between two parties, reported to the exchange rather than matched on the order book. Also called an ex-pit transaction."
+  },
+  "SOFR": {
+    "term": "Secured Overnight Financing Rate",
+    "meaning": "The US benchmark overnight rate that replaced LIBOR. Three-month SOFR futures are the short-term interest rate contract the outline names."
+  },
+  "MRA": {
+    "term": "Member Responsibility Action",
+    "meaning": "An emergency NFA action taken before any hearing, where a Member's conduct threatens customer funds, the market, or NFA's ability to investigate. The Member may request a prompt hearing afterwards."
+  }
+}

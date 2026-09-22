@@ -1,0 +1,576 @@
+{
+  "topic": "mk.spreads",
+  "part": "market",
+  "questions": [
+    {
+      "id": "mk.spreads.001",
+      "format": "mc",
+      "prompt": "A spread is:",
+      "options": [
+        "The simultaneous purchase of one contract and sale of another related contract",
+        "Two long positions in different commodities",
+        "A hedge against a cash position",
+        "An option strategy only"
+      ],
+      "answer": 0,
+      "explanation": "A spread buys one contract and sells another related one, so the trader is exposed to the difference between them rather than to the absolute price level.",
+      "citation": "Market structure principles",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.spreads.002",
+      "format": "mc",
+      "prompt": "The general rule governing every spread is:",
+      "options": [
+        "The spreader profits when the long leg gains relative to the short leg",
+        "The spreader profits when both legs rise",
+        "The spreader profits when volatility falls",
+        "The spreader profits when the nearby rises"
+      ],
+      "answer": 0,
+      "explanation": "This single sentence resolves every spread question in any market shape, without memorising bull and bear tables. The trader wants to own the leg that strengthens.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.003",
+      "format": "mc",
+      "prompt": "An intramarket spread involves:",
+      "options": [
+        "The same commodity on the same exchange in different months",
+        "The same commodity on different exchanges",
+        "Different commodities in the same month",
+        "A commodity and its processed products"
+      ],
+      "answer": 0,
+      "explanation": "An intramarket, calendar, or time spread trades two months of the same contract on the same exchange.",
+      "citation": "Market structure principles",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.spreads.004",
+      "format": "mc",
+      "prompt": "Buying Chicago wheat and selling Kansas City wheat is:",
+      "options": [
+        "An intermarket spread",
+        "An intramarket spread",
+        "An intercommodity spread",
+        "A crush spread"
+      ],
+      "answer": 0,
+      "explanation": "Same commodity, different exchanges, makes this an intermarket spread.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.005",
+      "format": "mc",
+      "prompt": "Buying corn and selling wheat in the same month is:",
+      "options": [
+        "An intercommodity spread",
+        "An intramarket spread",
+        "An intermarket spread",
+        "A crack spread"
+      ],
+      "answer": 0,
+      "explanation": "Different but related commodities in the same month is an intercommodity spread.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.006",
+      "format": "mc",
+      "prompt": "The crush spread involves:",
+      "options": [
+        "Soybeans versus soybean meal and soybean oil",
+        "Crude oil versus petrol and heating oil",
+        "Natural gas versus electricity",
+        "Corn versus ethanol"
+      ],
+      "answer": 0,
+      "explanation": "The crush spread captures the soybean processor's margin: buy beans, sell the products. The reverse crush is the opposite position.",
+      "citation": "Market structure principles",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.spreads.007",
+      "format": "mc",
+      "prompt": "The crack spread represents:",
+      "options": [
+        "The refiner's margin between crude oil and refined products",
+        "The soybean processor's margin",
+        "The electricity generator's margin",
+        "The difference between two crude grades"
+      ],
+      "answer": 0,
+      "explanation": "The crack spread trades crude against refined products such as petrol and heating oil, capturing the refining margin.",
+      "citation": "Market structure principles",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.spreads.008",
+      "format": "mc",
+      "prompt": "The spark spread represents:",
+      "options": [
+        "The margin between natural gas and electricity",
+        "The margin between crude and petrol",
+        "The difference between two delivery months of natural gas",
+        "The cost of storing natural gas"
+      ],
+      "answer": 0,
+      "explanation": "The spark spread is the power generator's margin: the value of electricity produced less the cost of the natural gas used to produce it.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.009",
+      "format": "mc",
+      "prompt": "In a normal carrying-charge market, a bull spread means:",
+      "options": [
+        "Buying the nearby and selling the deferred",
+        "Selling the nearby and buying the deferred",
+        "Buying both months",
+        "Selling both months"
+      ],
+      "answer": 0,
+      "explanation": "The bull spreader wants the nearby to gain on the deferred, which happens when demand for immediate supply strengthens. So buy nearby, sell deferred.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.010",
+      "format": "mc",
+      "prompt": "In a normal carrying-charge market, a bear spread means:",
+      "options": [
+        "Selling the nearby and buying the deferred",
+        "Buying the nearby and selling the deferred",
+        "Selling both months",
+        "Buying the deferred only"
+      ],
+      "answer": 0,
+      "explanation": "The bear spreader wants the deferred to gain on the nearby, so they own the deferred and are short the nearby.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.011",
+      "format": "mc",
+      "prompt": "Why is a calendar spread in a normal market asymmetric?",
+      "options": [
+        "The deferred premium is capped at full carry, but the nearby can rise without limit",
+        "The exchange sets different limits for each month",
+        "Margin differs between months",
+        "Open interest is always higher in the nearby"
+      ],
+      "answer": 0,
+      "explanation": "Arbitrage caps the deferred premium at full carry. There is no equivalent cap on how far the nearby can rise if immediate supply becomes scarce, so the spread has limited room one way and open-ended room the other.",
+      "citation": "Market structure principles",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.spreads.012",
+      "format": "mc",
+      "prompt": "July corn is $4.40 and December corn is $4.60. The spread is:",
+      "options": [
+        "20 cents, December over",
+        "20 cents, July over",
+        "$9.00",
+        "Zero"
+      ],
+      "answer": 0,
+      "explanation": "December trades 20 cents above July, so the spread is quoted as 20 cents December over — a normal carrying-charge relationship.",
+      "citation": "Standard futures market convention",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.spreads.013",
+      "format": "mc",
+      "prompt": "A trader is long July corn and short December corn. The spread moves from 20 cents December over to 12 cents December over. On one spread this is:",
+      "options": [
+        "A profit of $400",
+        "A loss of $400",
+        "A profit of $1,000",
+        "A loss of $1,000"
+      ],
+      "answer": 0,
+      "explanation": "The trader is a bull spreader and the spread narrowed 8 cents in their favour. On a 5,000 bushel contract that is $0.08 times 5,000, or $400.",
+      "citation": "Standard futures market convention",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.014",
+      "format": "tf",
+      "prompt": "Spread margins are lower than outright margins because the two legs partly offset.",
+      "answer": 0,
+      "explanation": "True. The legs move together to a degree, so the net exposure is smaller and the margin requirement reflects that.",
+      "citation": "Exchange margin rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.spreads.015",
+      "format": "tf",
+      "prompt": "The risk disclosure statement states that spread positions are necessarily less risky than outright positions.",
+      "answer": 1,
+      "explanation": "False. The statement says spreads are NOT necessarily less risky. Lower margin does not mean low risk, and an inverted market can move a spread violently.",
+      "citation": "CFTC Regulation 1.55",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.016",
+      "format": "mc",
+      "prompt": "Legging risk is:",
+      "options": [
+        "The market moving between the execution of the two legs",
+        "The risk that one leg reaches its position limit",
+        "The risk of delivery on the near leg",
+        "The risk that margin increases"
+      ],
+      "answer": 0,
+      "explanation": "Entering the legs separately exposes the trader to adverse movement in between. A spread order executes both legs together at a specified difference, removing that risk.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.017",
+      "format": "mc",
+      "prompt": "In an inverted market, the conventional normal-market bull and bear spread definitions:",
+      "options": [
+        "Should be set aside in favour of the general rule about the long leg gaining",
+        "Apply unchanged",
+        "Reverse exactly",
+        "Do not apply because spreads are prohibited"
+      ],
+      "answer": 0,
+      "explanation": "There is no arbitrage bound on how far an inversion can extend, because a commodity cannot be stored backwards in time. Reasoning from the general rule is reliable; reasoning from the normal-market convention is not.",
+      "citation": "Market structure principles",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.spreads.018",
+      "format": "mc",
+      "prompt": "A trader long March wheat at $6.30 and short May wheat at $6.48 sees March rise to $6.44 and May rise to $6.55. The spread result is:",
+      "options": [
+        "A profit of $350 per spread",
+        "A loss of $350 per spread",
+        "A profit of $700 per spread",
+        "Break-even"
+      ],
+      "answer": 0,
+      "explanation": "The spread went from 18 cents May over to 11 cents May over, narrowing 7 cents in the bull spreader's favour. Seven cents on 5,000 bushels is $350. Leg by leg: long March gained $0.14, short May lost $0.07, netting $0.07.",
+      "citation": "Standard futures market convention",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.spreads.019",
+      "format": "mc",
+      "prompt": "A reverse crush spread involves:",
+      "options": [
+        "Selling soybeans and buying meal and oil",
+        "Buying soybeans and selling meal and oil",
+        "Buying crude and selling products",
+        "Selling natural gas and buying electricity"
+      ],
+      "answer": 0,
+      "explanation": "The normal crush buys beans and sells products, mirroring the processor. The reverse crush takes the opposite side.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.020",
+      "format": "mc",
+      "prompt": "A spreader trades the relationship rather than the direction. This means:",
+      "options": [
+        "The absolute price level matters less than the difference between the two legs",
+        "The trader is always market-neutral with no risk",
+        "Only one leg needs to be monitored",
+        "Margin is never required"
+      ],
+      "answer": 0,
+      "explanation": "The spread's value depends on the difference between the legs. Both legs can rise or fall together with little effect, provided the relationship holds.",
+      "citation": "Market structure principles",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.spreads.021",
+      "format": "mc",
+      "prompt": "Which best describes a full-carry market?",
+      "options": [
+        "The deferred premium equals the full cost of storage, insurance, and interest",
+        "The nearby trades at a premium to the deferred",
+        "All months trade at the same price",
+        "The basis is zero"
+      ],
+      "answer": 0,
+      "explanation": "Full carry is the upper bound on the deferred premium. Beyond it, buying cash and selling deferred while storing becomes profitable.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.022",
+      "format": "tf",
+      "prompt": "A bull spreader in a normal market wants the spread to narrow.",
+      "answer": 0,
+      "explanation": "True. The bull spreader is long the nearby and short the deferred, so they profit when the deferred premium shrinks — that is, when the spread narrows.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.023",
+      "format": "mc",
+      "prompt": "A trader short July crude and long December crude sees the December premium widen from $1.20 to $1.80. The result is:",
+      "options": [
+        "A profit of $600 per spread",
+        "A loss of $600 per spread",
+        "A profit of $60 per spread",
+        "Break-even"
+      ],
+      "answer": 0,
+      "explanation": "The trader is long the deferred, which gained on the nearby. The $0.60 widening on 1,000 barrels is $600 profit.",
+      "citation": "Standard futures market convention",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.spreads.024",
+      "format": "mc",
+      "prompt": "Which of the following is a processing spread?",
+      "options": [
+        "The crack spread",
+        "A July-December corn spread",
+        "A Chicago-Kansas City wheat spread",
+        "A corn-wheat spread"
+      ],
+      "answer": 0,
+      "explanation": "The crack spread trades an input against its processed outputs and therefore captures a processing margin. The others are calendar, intermarket, and intercommodity spreads respectively.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.025",
+      "format": "mc",
+      "prompt": "When computing a spread result, the leg-by-leg method and the spread-difference method:",
+      "options": [
+        "Must always agree; disagreement means a leg has the wrong sign",
+        "Often differ by the carrying charge",
+        "Are alternatives that can legitimately differ",
+        "Apply only to intramarket spreads"
+      ],
+      "answer": 0,
+      "explanation": "Both measure the same thing. Reconciling them is the fastest way to catch a sign error under exam time pressure, which is the most common spread mistake.",
+      "citation": "Standard futures market convention",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.026",
+      "format": "mc",
+      "prompt": "A trader expects immediate supply to tighten while deferred supply remains ample. The appropriate calendar spread is:",
+      "options": [
+        "Buy the nearby, sell the deferred",
+        "Sell the nearby, buy the deferred",
+        "Buy both months",
+        "Sell both months"
+      ],
+      "answer": 0,
+      "explanation": "Immediate tightness lifts the nearby relative to the deferred, so the trader wants to own the nearby leg. That is the bull spread.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.027",
+      "format": "tf",
+      "prompt": "An intercommodity spread involves the same commodity traded on two different exchanges.",
+      "answer": 1,
+      "explanation": "False. That describes an intermarket spread. An intercommodity spread involves different but related commodities, such as corn against wheat.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.028",
+      "format": "mc",
+      "prompt": "Why can an inverted market's nearby premium exceed any arbitrage bound?",
+      "options": [
+        "A commodity cannot be stored backwards in time, so no arbitrage caps the inversion",
+        "Exchanges suspend limits during inversions",
+        "Position limits do not apply in inverted markets",
+        "Margin requirements fall in inverted markets"
+      ],
+      "answer": 0,
+      "explanation": "In a normal market, storing cash and selling deferred caps the premium. There is no equivalent trade to cap an inversion, because you cannot move supply from the future into the present.",
+      "citation": "Market structure principles",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.spreads.029",
+      "format": "mc",
+      "prompt": "The gross processing margin that the crush spread is designed to capture is:",
+      "options": [
+        "The combined value of meal and oil less the cost of the soybeans",
+        "The cost of the soybeans less the combined value of meal and oil",
+        "The difference between old-crop and new-crop soybeans",
+        "The storage cost of soybeans between two delivery months"
+      ],
+      "answer": 0,
+      "explanation": "The soybean processor buys beans and sells meal and oil, so its margin is the combined product value less the bean cost. The crush spread gives a futures position in that relationship. Note that the labels 'buying' and 'selling' the crush are used inconsistently across sources, so reason from the economics — which leg is the input and which the output — rather than from the name.",
+      "citation": "Market structure principles",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.spreads.030",
+      "format": "mc",
+      "prompt": "Spread quotations are conventionally expressed as:",
+      "options": [
+        "A price difference, with an indication of which month is over",
+        "The absolute price of the near leg",
+        "A percentage of contract value",
+        "The total dollar value of both legs"
+      ],
+      "answer": 0,
+      "explanation": "Spreads are quoted as the difference and which leg carries the premium, such as '20 cents December over'.",
+      "citation": "Standard futures market convention",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.spreads.031",
+      "format": "mc",
+      "prompt": "A trader long September gold and short December gold sees the December premium fall from $14.00 to $9.00 per ounce. On one spread the result is:",
+      "options": [
+        "A profit of $500",
+        "A loss of $500",
+        "A profit of $50",
+        "A loss of $1,400"
+      ],
+      "answer": 0,
+      "explanation": "The trader is long the nearby, and the spread narrowed by $5.00 per ounce in their favour. On 100 ounces that is $500.",
+      "citation": "Standard futures market convention",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.spreads.032",
+      "format": "mc",
+      "prompt": "Which statement about spread risk is accurate?",
+      "options": [
+        "Spreads carry real risk and can lose substantially, particularly in inverted markets",
+        "Spreads cannot lose money",
+        "Spread losses are capped at the initial margin",
+        "Spreads are exempt from margin calls"
+      ],
+      "answer": 0,
+      "explanation": "Lower margin reflects partial offset, not the absence of risk. An inversion can move a spread far and fast, and the risk disclosure statement warns against assuming spreads are safe.",
+      "citation": "CFTC Regulation 1.55",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.033",
+      "format": "mc",
+      "prompt": "A calendar spread's value in a normal market is principally determined by:",
+      "options": [
+        "The cost of carry between the two months",
+        "The absolute price level",
+        "Open interest in the deferred month",
+        "The exchange's margin schedule"
+      ],
+      "answer": 0,
+      "explanation": "In a normal market the deferred premium reflects storage, insurance, and interest between the two dates. Changes in those costs, or in the scarcity of immediate supply, move the spread.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.034",
+      "format": "mc",
+      "prompt": "A trader wants exposure to the refining margin without taking outright crude or product risk. The trader should:",
+      "options": [
+        "Trade the crack spread",
+        "Buy crude outright",
+        "Sell heating oil outright",
+        "Trade a calendar spread in crude"
+      ],
+      "answer": 0,
+      "explanation": "The crack spread isolates the relationship between crude and its products, which is precisely the refining margin.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.035",
+      "format": "mc",
+      "prompt": "A spread order to 'buy July, sell December, at 15 cents December over' will execute:",
+      "options": [
+        "When both legs can be filled at a 15 cent difference",
+        "When July reaches 15 cents",
+        "Only at the close",
+        "When December reaches 15 cents"
+      ],
+      "answer": 0,
+      "explanation": "A spread order specifies the difference, not absolute prices. It executes when the two legs can be filled at that differential.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.036",
+      "format": "tf",
+      "prompt": "In a normal market the deferred month trades above the nearby.",
+      "answer": 0,
+      "explanation": "True. A normal or carrying-charge market prices the deferred above the nearby to reflect the cost of storage, insurance, and interest.",
+      "citation": "Market structure principles",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.spreads.037",
+      "format": "mc",
+      "prompt": "A trader short May soybeans and long November soybeans is:",
+      "options": [
+        "A bear spreader in a normal market",
+        "A bull spreader in a normal market",
+        "Fully hedged",
+        "Trading an intercommodity spread"
+      ],
+      "answer": 0,
+      "explanation": "Short the nearby and long the deferred is a bear spread, profiting when the deferred gains on the nearby.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.038",
+      "format": "mc",
+      "prompt": "Two legs of a spread move as follows: the long leg gains $0.10 and the short leg gains $0.04. The net result per unit is:",
+      "options": [
+        "A gain of $0.06",
+        "A gain of $0.14",
+        "A loss of $0.06",
+        "Break-even"
+      ],
+      "answer": 0,
+      "explanation": "The long leg gained $0.10 and the short leg cost $0.04, netting $0.06. The spreader profits because the long leg gained relative to the short leg.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.039",
+      "format": "mc",
+      "prompt": "Which factor would most likely cause a normal market to invert?",
+      "options": [
+        "A sudden shortage of immediately available supply",
+        "An increase in storage costs",
+        "A rise in interest rates",
+        "An increase in deferred-month open interest"
+      ],
+      "answer": 0,
+      "explanation": "Inversion signals that the market is paying a premium for the commodity now. Higher storage costs and interest rates would widen the normal carry, not invert it.",
+      "citation": "Market structure principles",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.spreads.040",
+      "format": "mc",
+      "prompt": "A trader long 5 July-December corn spreads sees the spread move 6 cents in their favour. The total result is:",
+      "options": [
+        "$1,500",
+        "$300",
+        "$3,000",
+        "$150"
+      ],
+      "answer": 0,
+      "explanation": "Six cents on a 5,000 bushel contract is $300 per spread, and five spreads gives $1,500.",
+      "citation": "Standard futures market convention",
+      "difficulty": 2
+    }
+  ]
+}

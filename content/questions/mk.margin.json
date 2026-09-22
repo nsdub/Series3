@@ -1,0 +1,846 @@
+{
+  "topic": "mk.margin",
+  "part": "market",
+  "questions": [
+    {
+      "id": "mk.margin.001",
+      "format": "mc",
+      "prompt": "Futures margin is best described as:",
+      "options": [
+        "A performance bond",
+        "A down payment on the commodity",
+        "A loan from the broker",
+        "An insurance premium"
+      ],
+      "answer": 0,
+      "explanation": "Futures margin secures performance of the contract. Nothing is borrowed, so no interest is charged, and the customer retains ownership of the funds.",
+      "citation": "CEA Section 4d; exchange margin rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.margin.002",
+      "format": "mc",
+      "prompt": "A customer's equity falls below the maintenance margin level. The margin call requires the customer to deposit enough to restore equity to:",
+      "options": [
+        "The initial margin level",
+        "The maintenance margin level",
+        "Half the initial margin level",
+        "Twice the maintenance level"
+      ],
+      "answer": 0,
+      "explanation": "The call restores equity to full initial margin, not merely back to maintenance. This is the single most tested margin mechanic on the exam.",
+      "citation": "Exchange margin rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.margin.003",
+      "format": "mc",
+      "prompt": "Initial margin is $3,000 and maintenance is $2,200. A customer deposits $3,000 and the position loses $900. The margin call is for:",
+      "options": [
+        "$900",
+        "$100",
+        "$800",
+        "There is no call"
+      ],
+      "answer": 0,
+      "explanation": "Equity is $2,100, below the $2,200 maintenance level, so a call is issued. The deposit required restores equity to the initial $3,000, which means $900. Depositing $100 to reach maintenance is not sufficient.",
+      "citation": "Exchange margin rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.004",
+      "format": "mc",
+      "prompt": "Initial margin is $3,000 and maintenance is $2,200. A customer deposits $3,000 and the position loses $700. The customer must deposit:",
+      "options": [
+        "Nothing, since equity remains above maintenance",
+        "$700",
+        "$500",
+        "$200"
+      ],
+      "answer": 0,
+      "explanation": "Equity of $2,300 is above the $2,200 maintenance level, so no call is issued. A loss alone does not trigger a call; only falling below maintenance does.",
+      "citation": "Exchange margin rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.005",
+      "format": "tf",
+      "prompt": "Interest is charged on the amount of futures margin a customer has posted.",
+      "answer": 1,
+      "explanation": "False. Margin is a performance bond, not borrowed money. No interest is charged and the funds remain the customer's property.",
+      "citation": "CEA Section 4d",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.margin.006",
+      "format": "mc",
+      "prompt": "A customer's account holds $3,400 in equity against an initial margin requirement of $3,000. The customer may withdraw:",
+      "options": [
+        "$400",
+        "$3,400",
+        "Nothing until the position is closed",
+        "$1,200"
+      ],
+      "answer": 0,
+      "explanation": "Funds above the initial margin requirement are excess and may be withdrawn. Equity of $3,400 against a $3,000 requirement leaves $400 available.",
+      "citation": "Exchange margin rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.007",
+      "format": "mc",
+      "prompt": "Maintenance margin is always:",
+      "options": [
+        "Lower than initial margin",
+        "Higher than initial margin",
+        "Equal to initial margin",
+        "Set by the CFTC"
+      ],
+      "answer": 0,
+      "explanation": "Maintenance sits below initial, creating a band within which ordinary price movement does not trigger a call. Margin levels are set by exchanges and clearing organisations, not the CFTC.",
+      "citation": "Exchange margin rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.margin.008",
+      "format": "tf",
+      "prompt": "Hedge margins are lower than speculative margins.",
+      "answer": 0,
+      "explanation": "True. The hedger's futures position offsets a cash position, so the economic risk being secured is smaller and the requirement is correspondingly lower.",
+      "citation": "Exchange margin rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.margin.009",
+      "format": "mc",
+      "prompt": "Variation margin is:",
+      "options": [
+        "The cash that moves daily as positions are marked to market",
+        "The minimum equity that must be maintained",
+        "The deposit required to open a position",
+        "A fee charged by the clearinghouse"
+      ],
+      "answer": 0,
+      "explanation": "Marking to market credits gains and debits losses each day, and variation margin is the cash that moves as a result. It is what limits clearinghouse exposure to a single day's move.",
+      "citation": "Clearing organisation rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.010",
+      "format": "mc",
+      "prompt": "A market is limit up. This means:",
+      "options": [
+        "Trading may occur at or below the limit price but not above it",
+        "Trading is halted for the remainder of the session",
+        "Only sellers may enter orders",
+        "The exchange has suspended the contract"
+      ],
+      "answer": 0,
+      "explanation": "Limit up caps the price at the maximum permitted advance. Trading may still occur at or below that price; it simply cannot print above it.",
+      "citation": "Exchange rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.011",
+      "format": "mc",
+      "prompt": "A locked-limit market means:",
+      "options": [
+        "The price is at the limit with unfilled orders on one side and no trading occurring",
+        "The exchange has closed early",
+        "Margin has been doubled",
+        "Only spread orders may be entered"
+      ],
+      "answer": 0,
+      "explanation": "When the market is at the limit and orders remain unfilled on one side, no trading takes place. A trader cannot exit, which is the concrete reason stop orders may fail to limit losses.",
+      "citation": "Exchange rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.012",
+      "format": "mc",
+      "prompt": "Exercise of a call option on a futures contract gives the holder:",
+      "options": [
+        "A long futures position at the strike price",
+        "A short futures position at the strike price",
+        "The physical commodity",
+        "A cash payment equal to intrinsic value"
+      ],
+      "answer": 0,
+      "explanation": "The underlying is a futures contract, so exercise produces a futures position. A call holder receives a long future at the strike; the writer receives the corresponding short.",
+      "citation": "Exchange options rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.margin.013",
+      "format": "mc",
+      "prompt": "Exercise of a put option on a futures contract gives the writer:",
+      "options": [
+        "A long futures position at the strike price",
+        "A short futures position at the strike price",
+        "The physical commodity",
+        "The premium back"
+      ],
+      "answer": 0,
+      "explanation": "The put holder receives a short future; the assigned writer takes the other side and receives a long future at the strike.",
+      "citation": "Exchange options rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.014",
+      "format": "tf",
+      "prompt": "The buyer of an option on a futures contract must post margin.",
+      "answer": 1,
+      "explanation": "False. The buyer pays the premium in full and posts no margin, because maximum loss is the premium already paid. The writer posts margin because the obligation is open-ended.",
+      "citation": "Exchange options rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.margin.015",
+      "format": "mc",
+      "prompt": "A covered call writer — short a call against a long futures position — has:",
+      "options": [
+        "A reduced margin requirement compared with an uncovered writer",
+        "No margin requirement at all",
+        "A higher margin requirement",
+        "The same requirement as an option buyer"
+      ],
+      "answer": 0,
+      "explanation": "The long futures position offsets the risk of the short call, so the margin requirement is reduced relative to writing the call uncovered.",
+      "citation": "Exchange margin rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.016",
+      "format": "mc",
+      "prompt": "The settlement price is:",
+      "options": [
+        "An exchange determination from trading at the close, used for marking to market",
+        "Always the last trade of the session",
+        "The midpoint of the day's range",
+        "The price at which the most volume traded"
+      ],
+      "answer": 0,
+      "explanation": "The settlement price is determined by the exchange from closing-period trading. It is not simply the last print, and a thin or erratic close can produce a settlement different from the final trade.",
+      "citation": "Exchange rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.017",
+      "format": "mc",
+      "prompt": "The settlement price is used for all of the following EXCEPT:",
+      "options": [
+        "Determining which long receives a delivery notice",
+        "Marking positions to market",
+        "Calculating margin requirements",
+        "Setting the following session's price limits"
+      ],
+      "answer": 0,
+      "explanation": "Delivery assignment is conventionally by oldest long position, not by price. The other three all derive from the settlement price.",
+      "citation": "Exchange rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.margin.018",
+      "format": "mc",
+      "prompt": "Initial margin is $4,500 and maintenance is $3,300. A customer deposits $4,500 and the position loses $1,400. The call is for:",
+      "options": [
+        "$1,400",
+        "$200",
+        "$1,200",
+        "There is no call"
+      ],
+      "answer": 0,
+      "explanation": "Equity is $3,100, below the $3,300 maintenance level, so a call is issued for the amount restoring equity to the initial $4,500 — that is, $1,400.",
+      "citation": "Exchange margin rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.019",
+      "format": "mc",
+      "prompt": "Typical futures margin as a percentage of contract value is approximately:",
+      "options": [
+        "2% to 10%",
+        "25% to 50%",
+        "50%",
+        "100%"
+      ],
+      "answer": 0,
+      "explanation": "Margin of roughly 2% to 10% of contract value is the source of futures leverage. The 50% figure belongs to Regulation T securities margin.",
+      "citation": "Exchange margin rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.margin.020",
+      "format": "tf",
+      "prompt": "A customer who fails to meet a margin call may have positions liquidated, and remains liable for any resulting debit balance.",
+      "answer": 0,
+      "explanation": "True. The FCM may liquidate to protect itself, and the customer remains liable for any shortfall. The risk disclosure statement warns of exactly this.",
+      "citation": "CFTC Regulation 1.55; customer agreement terms",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.margin.021",
+      "format": "mc",
+      "prompt": "Positions are marked to market:",
+      "options": [
+        "Daily, against the settlement price",
+        "Weekly, against the Friday close",
+        "Monthly, on the statement date",
+        "Only when a margin call is issued"
+      ],
+      "answer": 0,
+      "explanation": "Daily marking against the settlement price is what keeps clearinghouse exposure to one session's move and is a defining feature of exchange-traded futures.",
+      "citation": "Clearing organisation rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.margin.022",
+      "format": "mc",
+      "prompt": "Why does the risk disclosure statement warn that stop-loss orders may not limit losses?",
+      "options": [
+        "A triggered stop becomes a market order and may not fill near the stop price in a gapping or limit-locked market",
+        "Stop orders are not accepted by all exchanges",
+        "Stop orders expire at the end of each session",
+        "Brokers may decline to enter stop orders"
+      ],
+      "answer": 0,
+      "explanation": "The stop triggers and becomes a market order. If the market has gapped or is locked limit, there may be no execution anywhere near the stop price, or none at all.",
+      "citation": "CFTC Regulation 1.55; exchange order rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.023",
+      "format": "mc",
+      "prompt": "Assignment of an exercised option among writers is allocated:",
+      "options": [
+        "By the clearing organisation, typically at random or oldest-first",
+        "By the exchange floor committee",
+        "By the writer's own broker at its discretion",
+        "To the writer with the largest position"
+      ],
+      "answer": 0,
+      "explanation": "The clearing organisation allocates assignment among writers, by random selection or oldest-position methods depending on its rules.",
+      "citation": "Clearing organisation rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.margin.024",
+      "format": "mc",
+      "prompt": "A customer deposits $10,000 and buys 2 contracts with initial margin of $3,500 each and maintenance of $2,600 each. The position loses $4,000. The customer must deposit:",
+      "options": [
+        "Nothing, since equity exceeds total maintenance",
+        "$1,000",
+        "$4,000",
+        "$800"
+      ],
+      "answer": 0,
+      "explanation": "Equity is $6,000. Total maintenance for two contracts is $5,200. Equity exceeds maintenance, so no call is issued despite the loss.",
+      "citation": "Exchange margin rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.margin.025",
+      "format": "mc",
+      "prompt": "A customer deposits $7,000 and buys 2 contracts with initial margin of $3,500 each and maintenance of $2,600 each. The position loses $2,000. The call is for:",
+      "options": [
+        "$2,000",
+        "$1,200",
+        "$800",
+        "There is no call"
+      ],
+      "answer": 0,
+      "explanation": "Equity is $5,000 against total maintenance of $5,200, so a call is issued. Total initial margin is $7,000, so the deposit required to restore initial is $2,000.",
+      "citation": "Exchange margin rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.margin.026",
+      "format": "tf",
+      "prompt": "Daily price limits apply to every futures contract.",
+      "answer": 1,
+      "explanation": "False. Many contracts have daily limits, but not all do, and several widen or remove limits as delivery approaches so that convergence with cash can occur freely.",
+      "citation": "Exchange contract specifications",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.027",
+      "format": "mc",
+      "prompt": "Options on futures are generally:",
+      "options": [
+        "American style, exercisable any time before expiry",
+        "European style, exercisable only at expiry",
+        "Exercisable only on the first business day of the month",
+        "Exercisable only by commercial participants"
+      ],
+      "answer": 0,
+      "explanation": "Options on futures are generally American style, with some exceptions. This matters because a writer can be assigned at any time, not only at expiry.",
+      "citation": "Exchange options rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.028",
+      "format": "mc",
+      "prompt": "Exercise by exception means:",
+      "options": [
+        "An option in the money by more than a threshold at expiry is exercised automatically",
+        "The holder may exercise after expiry with exchange permission",
+        "The writer may refuse assignment",
+        "Exercise is barred during the delivery period"
+      ],
+      "answer": 0,
+      "explanation": "Automatic exercise applies to options sufficiently in the money at expiry. A holder who does not want the resulting futures position must file instructions not to exercise.",
+      "citation": "Clearing organisation rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.margin.029",
+      "format": "mc",
+      "prompt": "Securities margin differs from futures margin in that securities margin:",
+      "options": [
+        "Is a partial payment on a broker-financed purchase, on which interest is charged",
+        "Is returned daily as positions are marked",
+        "Is set by the clearing organisation",
+        "Applies only to short positions"
+      ],
+      "answer": 0,
+      "explanation": "Securities margin finances a purchase and carries interest. Futures margin is a good-faith performance bond that remains the customer's property and carries no interest.",
+      "citation": "Regulation T; CEA Section 4d",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.030",
+      "format": "mc",
+      "prompt": "The primary purpose of the daily mark-to-market process is to:",
+      "options": [
+        "Prevent losses from accumulating beyond one day's movement",
+        "Calculate commissions",
+        "Determine delivery assignment",
+        "Set the following day's position limits"
+      ],
+      "answer": 0,
+      "explanation": "Daily settlement of gains and losses means the clearinghouse is never exposed to more than a single session's price move, which is the structural basis of its guarantee.",
+      "citation": "Clearing organisation rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.031",
+      "format": "tf",
+      "prompt": "A writer of an uncovered call option has unlimited risk and must post margin.",
+      "answer": 0,
+      "explanation": "True. The futures price can rise without bound, so the short call's loss is open-ended. Margin is required precisely because the obligation is unlimited.",
+      "citation": "Exchange margin rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.margin.032",
+      "format": "mc",
+      "prompt": "In a delivery, the invoice amount is based on:",
+      "options": [
+        "The settlement price, adjusted for grade and location differentials",
+        "The price at which the long originally bought",
+        "The average price over the delivery period",
+        "The spot cash price on delivery day"
+      ],
+      "answer": 0,
+      "explanation": "Delivery is invoiced from the settlement price, with premiums and discounts applied for the grade and location actually delivered.",
+      "citation": "Exchange delivery rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.margin.033",
+      "format": "mc",
+      "prompt": "Which statement about margin calls is accurate?",
+      "options": [
+        "They must be met promptly and in cash",
+        "They may be met by depositing additional contracts",
+        "They may be deferred for five business days",
+        "They are waived for hedge accounts"
+      ],
+      "answer": 0,
+      "explanation": "Calls must be met promptly and in cash. Failure permits liquidation, and hedge accounts receive lower margin but are not exempt from calls.",
+      "citation": "Exchange margin rules; customer agreement terms",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.margin.034",
+      "format": "mc",
+      "prompt": "A trader is long 1 corn contract at $4.50. The settlement price that day is $4.42. The account is debited:",
+      "options": [
+        "$400",
+        "$40",
+        "$4,000",
+        "$800"
+      ],
+      "answer": 0,
+      "explanation": "An $0.08 move against a long on 5,000 bushels is $400, debited that day as variation margin.",
+      "citation": "Clearing organisation rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.035",
+      "format": "mc",
+      "prompt": "Price limits are computed from:",
+      "options": [
+        "The previous session's settlement price",
+        "The current session's opening price",
+        "The contract's all-time high",
+        "The average of the last five settlements"
+      ],
+      "answer": 0,
+      "explanation": "The limit is a maximum move from the prior settlement, which is why the settlement price determination matters for the following session's trading range.",
+      "citation": "Exchange rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.036",
+      "format": "mc",
+      "prompt": "A trader long a $4.50 corn call exercises when December corn is $4.85. The trader receives:",
+      "options": [
+        "A long December futures position at $4.50",
+        "A cash payment of $0.35 per bushel",
+        "5,000 bushels of corn",
+        "A short December futures position at $4.85"
+      ],
+      "answer": 0,
+      "explanation": "Exercise delivers a long futures position at the strike. The trader can then offset that futures position, realising the $0.35 difference, but the immediate result is the futures position itself.",
+      "citation": "Exchange options rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.037",
+      "format": "tf",
+      "prompt": "An FCM may liquidate a customer's position without waiting a fixed period after a margin call goes unmet.",
+      "answer": 0,
+      "explanation": "True. No statutory waiting period applies. The FCM may act to protect itself, and the customer agreement typically confirms that right.",
+      "citation": "Customer agreement terms; CFTC Regulation 1.55",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.038",
+      "format": "mc",
+      "prompt": "The clearinghouse collects variation margin:",
+      "options": [
+        "From clearing members whose positions lost value and pays it to those that gained",
+        "Only at contract expiry",
+        "Only when a member defaults",
+        "From all members equally"
+      ],
+      "answer": 0,
+      "explanation": "Variation margin is a zero-sum daily transfer: losers pay, winners receive, and the clearinghouse intermediates the flow.",
+      "citation": "Clearing organisation rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.039",
+      "format": "mc",
+      "prompt": "A trader holds a short put that is assigned. The trader now has:",
+      "options": [
+        "A long futures position at the strike",
+        "A short futures position at the strike",
+        "No position, since the premium was retained",
+        "A long put position"
+      ],
+      "answer": 0,
+      "explanation": "The put holder delivers a short futures position; the assigned writer takes the other side and ends up long futures at the strike.",
+      "citation": "Exchange options rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.040",
+      "format": "mc",
+      "prompt": "Initial margin is $2,500 and maintenance is $1,800. Equity is currently $1,750. The customer must deposit:",
+      "options": [
+        "$750",
+        "$50",
+        "$700",
+        "$1,800"
+      ],
+      "answer": 0,
+      "explanation": "Equity is below maintenance, so a call is issued for the amount that restores equity to the initial level: $2,500 minus $1,750 equals $750.",
+      "citation": "Exchange margin rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.041",
+      "format": "tf",
+      "prompt": "A customer whose equity exceeds initial margin may withdraw the excess.",
+      "answer": 0,
+      "explanation": "True. Equity above the initial requirement is excess and is available to the customer.",
+      "citation": "Exchange margin rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.margin.042",
+      "format": "mc",
+      "prompt": "Which of the following determines futures margin levels?",
+      "options": [
+        "Exchanges and clearing organisations",
+        "The CFTC",
+        "The Federal Reserve under Regulation T",
+        "NFA"
+      ],
+      "answer": 0,
+      "explanation": "Exchanges and clearing organisations set futures margin. Regulation T governs securities margin and does not apply to futures.",
+      "citation": "Exchange margin rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.043",
+      "format": "mc",
+      "prompt": "A trader is short 2 crude oil contracts at $80.00. Settlement is $80.45. The account is:",
+      "options": [
+        "Debited $900",
+        "Credited $900",
+        "Debited $450",
+        "Credited $450"
+      ],
+      "answer": 0,
+      "explanation": "A $0.45 rise is against a short. On 1,000 barrels that is $450 per contract, so $900 across two contracts, debited as variation margin.",
+      "citation": "Clearing organisation rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.margin.044",
+      "format": "mc",
+      "prompt": "Convergence of cash and futures prices as delivery approaches occurs because:",
+      "options": [
+        "At delivery the futures contract and the cash commodity are the same thing",
+        "Exchanges mandate equal prices",
+        "Speculators are required to close positions",
+        "Margin requirements rise in the delivery month"
+      ],
+      "answer": 0,
+      "explanation": "At delivery the contract resolves into the physical commodity, so the two prices must converge. A residual difference reflects transport and quality factors at the delivery point.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.045",
+      "format": "mc",
+      "prompt": "An option writer's margin requirement generally:",
+      "options": [
+        "Varies with the option's moneyness and the underlying's volatility",
+        "Is fixed at the premium received",
+        "Is the same as the buyer's, which is zero",
+        "Equals the full contract value"
+      ],
+      "answer": 0,
+      "explanation": "Writer margin is risk-based, rising as the option moves toward and into the money and as volatility increases. It is not a fixed figure.",
+      "citation": "Exchange margin rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.margin.046",
+      "format": "tf",
+      "prompt": "Price limits protect a trader by guaranteeing an exit at or near the limit price.",
+      "answer": 1,
+      "explanation": "False. A limit-locked market provides no exit at all. Limits bound the price move, not the trader's ability to transact, which is why they make stop orders unreliable.",
+      "citation": "Exchange rules; CFTC Regulation 1.55",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.047",
+      "format": "mc",
+      "prompt": "A trader long 3 gold contracts at $1,840 sees settlement at $1,852. The account is:",
+      "options": [
+        "Credited $3,600",
+        "Debited $3,600",
+        "Credited $1,200",
+        "Credited $360"
+      ],
+      "answer": 0,
+      "explanation": "A $12 rise on 100 ounces is $1,200 per contract, and three contracts gives $3,600 credited to a long.",
+      "citation": "Clearing organisation rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.margin.048",
+      "format": "mc",
+      "prompt": "Which best describes why an FCM may deposit its own funds into customer segregation?",
+      "options": [
+        "As a residual interest buffer, which is permitted and prudent",
+        "To meet its own margin obligations",
+        "To earn interest on customer balances",
+        "It may not do so under any circumstances"
+      ],
+      "answer": 0,
+      "explanation": "Firm funds may enter segregation as a buffer against intraday deficiencies. The prohibition runs one way: customer funds may not leave.",
+      "citation": "CFTC Regulation 1.23",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.margin.049",
+      "format": "mc",
+      "prompt": "A long futures position is marked to market at a loss. The cash to cover that loss:",
+      "options": [
+        "Is debited from the account the same day as variation margin",
+        "Is due only when the position is closed",
+        "Accrues as a receivable until month end",
+        "Is netted against the initial margin at expiry"
+      ],
+      "answer": 0,
+      "explanation": "Marking to market settles in cash daily. Losses are debited that day, which is what prevents exposure from accumulating.",
+      "citation": "Clearing organisation rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.margin.050",
+      "format": "mc",
+      "prompt": "An option is deep in the money at expiry and the holder does not want a futures position. The holder should:",
+      "options": [
+        "File instructions not to exercise before the deadline",
+        "Do nothing, since only in-the-money options above a threshold are exercised",
+        "Sell the futures contract immediately",
+        "Request that the writer decline assignment"
+      ],
+      "answer": 0,
+      "explanation": "Under exercise by exception, an option in the money by more than the threshold is exercised automatically. Avoiding that outcome requires affirmative instructions not to exercise.",
+      "citation": "Clearing organisation rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.margin.051",
+      "format": "mc",
+      "prompt": "Initial margin is $6,000 and maintenance is $4,400 per contract. A customer with 1 contract has equity of $4,400. The customer must:",
+      "options": [
+        "Deposit nothing, since equity equals maintenance",
+        "Deposit $1,600",
+        "Deposit $1,600 or be liquidated immediately",
+        "Deposit $4,400"
+      ],
+      "answer": 0,
+      "explanation": "A call is triggered when equity falls below maintenance. Equity exactly at maintenance does not trigger one.",
+      "citation": "Exchange margin rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.margin.052",
+      "format": "mc",
+      "prompt": "The short's notice of intention to deliver is submitted to:",
+      "options": [
+        "The clearing organisation, which assigns it to a long",
+        "The exchange floor committee",
+        "A specific long chosen by the short",
+        "The CFTC"
+      ],
+      "answer": 0,
+      "explanation": "The short submits the notice to the clearing organisation, which then assigns it. The short does not select the recipient.",
+      "citation": "Exchange delivery rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.053",
+      "format": "tf",
+      "prompt": "An option buyer's maximum loss is the premium paid, regardless of how far the underlying moves.",
+      "answer": 0,
+      "explanation": "True. That capped loss is why no margin is required from the buyer. The writer's exposure is open-ended, which is why the writer must post margin.",
+      "citation": "Exchange options rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.margin.054",
+      "format": "mc",
+      "prompt": "Which is true of a limit down market?",
+      "options": [
+        "Trading may occur at or above the limit price but not below it",
+        "Trading may occur at or below the limit price",
+        "All orders are cancelled",
+        "Only market orders are accepted"
+      ],
+      "answer": 0,
+      "explanation": "Limit down sets a floor for the session. Trades can print at or above it; they cannot print below.",
+      "citation": "Exchange rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.055",
+      "format": "mc",
+      "prompt": "The delivery period for a physically delivered contract is:",
+      "options": [
+        "A defined window within which the short may deliver",
+        "A single day set by the exchange",
+        "Chosen by the long",
+        "The entire life of the contract"
+      ],
+      "answer": 0,
+      "explanation": "Delivery occurs within a defined period, and the short chooses the day within it as part of the seller's option.",
+      "citation": "Exchange delivery rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.056",
+      "format": "mc",
+      "prompt": "A customer holds equity of $12,000 with total initial margin of $9,000 and total maintenance of $6,600 across several positions. The customer:",
+      "options": [
+        "May withdraw $3,000",
+        "May withdraw $5,400",
+        "Must deposit $2,400",
+        "May withdraw nothing"
+      ],
+      "answer": 0,
+      "explanation": "Excess is measured against initial margin, not maintenance. Equity of $12,000 less the $9,000 initial requirement leaves $3,000 available for withdrawal.",
+      "citation": "Exchange margin rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.margin.057",
+      "format": "mc",
+      "prompt": "Why are margin requirements typically increased during periods of high volatility?",
+      "options": [
+        "Because a larger daily move is possible, increasing one-day exposure",
+        "Because trading volume falls",
+        "Because the CFTC mandates it",
+        "Because delivery becomes more likely"
+      ],
+      "answer": 0,
+      "explanation": "Margin is sized to cover a plausible one-day move. When volatility rises, that plausible move is larger, so the requirement rises with it.",
+      "citation": "Exchange margin rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.058",
+      "format": "mc",
+      "prompt": "A trader short 1 silver contract at $24.80 sees settlement at $24.55. The account is:",
+      "options": [
+        "Credited $1,250",
+        "Debited $1,250",
+        "Credited $125",
+        "Credited $250"
+      ],
+      "answer": 0,
+      "explanation": "A $0.25 fall favours the short. On 5,000 ounces that is $1,250 credited.",
+      "citation": "Clearing organisation rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.margin.059",
+      "format": "mc",
+      "prompt": "A circuit breaker differs from a daily price limit in that a circuit breaker:",
+      "options": [
+        "Halts trading for a period once a set percentage decline occurs",
+        "Caps the maximum price move for the session",
+        "Applies only in the delivery month",
+        "Raises margin automatically"
+      ],
+      "answer": 0,
+      "explanation": "A price limit bounds the move; a circuit breaker stops trading altogether for a defined period once a percentage threshold is hit, to interrupt a disorderly decline and let information reach participants.",
+      "citation": "Exchange rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.060",
+      "format": "mc",
+      "prompt": "A transfer of funds agreement authorises a firm to:",
+      "options": [
+        "Move money between the customer's own accounts to meet a margin call",
+        "Transfer the account to another firm",
+        "Lend the customer funds against securities",
+        "Move customer funds out of segregation"
+      ],
+      "answer": 0,
+      "explanation": "The transfer of funds agreement lets the firm move money between the customer's accounts — from a securities account to a futures account, say — so a call can be met without fresh funds arriving. It is separate from the margin agreement.",
+      "citation": "Account documentation requirements",
+      "difficulty": 3
+    }
+  ]
+}

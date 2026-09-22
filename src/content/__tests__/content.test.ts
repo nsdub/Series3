@@ -1,0 +1,196 @@
+import { describe, expect, it } from 'vitest'
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { validateFiles, expand, type QuestionFile } from '../schema'
+import { BLUEPRINT, STUDY_SLUGS, TOPICS, TOPICS_BY_PART } from '../../lib/blueprint'
+import { composeMockExam } from '../../lib/select'
+import type { Part } from '../../lib/types'
+
+const dir = join(process.cwd(), 'content', 'questions')
+const files = readdirSync(dir)
+  .filter((f) => f.endsWith('.json'))
+  .map((name) => ({ name, data: JSON.parse(readFileSync(join(dir, name), 'utf8')) as QuestionFile }))
+
+const bank = files.flatMap((f) => f.data.questions.map((q) => expand(f.data, q)))
+
+describe('question bank integrity', () => {
+  it('has no structural problems', () => {
+    expect(validateFiles(files, new Set(TOPICS.map((t) => t.id)))).toEqual([])
+  })
+
+  it('covers every topic in the blueprint', () => {
+    const covered = new Set(bank.map((q) => q.topic))
+    expect(TOPICS.filter((t) => !covered.has(t.id)).map((t) => t.id)).toEqual([])
+  })
+
+  it('has enough questions in every topic to fill that topic on a mock exam', () => {
+    const short: string[] = []
+    for (const t of TOPICS) {
+      const need = Math.ceil(t.weight * BLUEPRINT.partCounts[t.part])
+      const have = bank.filter((q) => q.topic === t.id).length
+      if (have < need) short.push(`${t.id}: need ${need}, have ${have}`)
+    }
+    expect(short).toEqual([])
+  })
+
+  it('has enough questions per part to build a full mock exam', () => {
+    for (const part of ['market', 'regulations'] as Part[]) {
+      expect(bank.filter((q) => q.part === part).length).toBeGreaterThanOrEqual(
+        BLUEPRINT.partCounts[part],
+      )
+    }
+  })
+
+  it('assigns every question a topic belonging to its declared part', () => {
+    const mismatched = bank.filter((q) => {
+      const topic = TOPICS.find((t) => t.id === q.topic)
+      return topic && topic.part !== q.part
+    })
+    expect(mismatched.map((q) => q.id)).toEqual([])
+  })
+
+  it('has topic weights summing to 1 within each part', () => {
+    for (const part of ['market', 'regulations'] as Part[]) {
+      const sum = TOPICS_BY_PART[part].reduce((n, t) => n + t.weight, 0)
+      expect(sum).toBeCloseTo(1, 6)
+    }
+  })
+
+  it('builds a full-length mock exam from the real bank', () => {
+    const exam = composeMockExam(bank, BLUEPRINT.partCounts)
+    expect(exam).toHaveLength(BLUEPRINT.totalQuestions)
+    expect(new Set(exam.map((q) => q.id)).size).toBe(BLUEPRINT.totalQuestions)
+  })
+
+  it('includes both question formats in a realistic proportion', () => {
+    const share = bank.filter((q) => q.format === 'tf').length / bank.length
+    expect(share).toBeGreaterThan(0.05)
+    expect(share).toBeLessThan(0.4)
+  })
+
+  it('gives every question a citation and a substantive explanation', () => {
+    const thin = bank.filter(
+      (q) => q.citation.trim().length === 0 || q.explanation.trim().length < 40,
+    )
+    expect(thin.map((q) => q.id)).toEqual([])
+  })
+
+  it('has unique question prompts', () => {
+    const seen = new Map<string, string>()
+    const dupes: string[] = []
+    for (const q of bank) {
+      const key = q.prompt.trim().toLowerCase()
+      if (seen.has(key)) dupes.push(`${q.id} duplicates ${seen.get(key)}`)
+      else seen.set(key, q.id)
+    }
+    expect(dupes).toEqual([])
+  })
+
+  /**
+   * The decisive internal-consistency check. Every true/false explanation is
+   * written to open with its verdict, so an explanation that opens "False"
+   * against an answer of True is unambiguously a defect — one of the two is
+   * wrong, and either way the question teaches the wrong rule.
+   */
+  it('has every true/false explanation open with the verdict it marks correct', () => {
+    const contradictions: string[] = []
+    const unanchored: string[] = []
+    for (const q of bank.filter((x) => x.format === 'tf')) {
+      const opensTrue = /^\s*True[.,]/i.test(q.explanation)
+      const opensFalse = /^\s*False[.,]/i.test(q.explanation)
+      if (!opensTrue && !opensFalse) unanchored.push(q.id)
+      else if (opensTrue && q.answer !== 0) contradictions.push(`${q.id}: opens True, marked False`)
+      else if (opensFalse && q.answer !== 1) contradictions.push(`${q.id}: opens False, marked True`)
+    }
+    expect(contradictions).toEqual([])
+    expect(unanchored).toEqual([])
+  })
+
+  it('offers exactly True and False, in that order, for every true/false question', () => {
+    const wrong = bank
+      .filter((q) => q.format === 'tf')
+      .filter((q) => q.options.length !== 2 || q.options[0] !== 'True' || q.options[1] !== 'False')
+    expect(wrong.map((q) => q.id)).toEqual([])
+  })
+
+  /** The whole corpus, questions and guide together. */
+  function corpus(): string {
+    return [
+      ...bank.map((q) => `${q.prompt} ${q.options.join(' ')} ${q.explanation} ${q.citation}`),
+      ...readdirSync(join(process.cwd(), 'content', 'study'))
+        .filter((f) => f.endsWith('.md'))
+        .map((f) => readFileSync(join(process.cwd(), 'content', 'study', f), 'utf8')),
+    ].join('\n')
+  }
+
+  /**
+   * Coverage is additive, and deliberately so.
+   *
+   * An earlier version of this test asserted the opposite — that rules the NFA
+   * outline does not enumerate should be absent — and material was deleted on
+   * that basis. That was wrong on the outline's own terms: it states that it is
+   * "a general listing of the major subject areas covered by the examination and
+   * does not represent an exhaustive list of the actual test questions", and it
+   * names only four rules by number in Regulations. A strict reading would have
+   * cut 2-2, 2-8, 2-9 and 3-14 as well.
+   *
+   * The risk is one-sided. Reading a rule that is not tested costs minutes;
+   * missing one that is tested costs marks against a 70% threshold. So this
+   * list only grows.
+   */
+  const COMPLIANCE_RULES = [
+    '2-2', '2-3', '2-4', '2-5', '2-6', '2-7', '2-8', '2-9', '2-10', '2-11',
+    '2-13', '2-22', '2-23', '2-24', '2-27', '2-29', '2-30', '2-34', '2-35',
+    '2-38', '2-45', '3-14',
+  ]
+
+  it('covers every compliance rule in scope', () => {
+    const text = corpus()
+    expect(COMPLIANCE_RULES.filter((r) => !new RegExp(`Rule ${r}\\b`).test(text))).toEqual([])
+  })
+
+  /**
+   * Subjects the outline names in prose rather than by rule number, taken
+   * verbatim from the published outline. Every one of these was missing until
+   * the outline was read directly rather than through a summary.
+   */
+  it('covers the outline subjects that carry no rule number', () => {
+    // Whitespace is collapsed because the source wraps mid-phrase.
+    const text = corpus().toLowerCase().replace(/\s+/g, ' ')
+    const subjects = [
+      // Disciplinary procedures
+      'warning letter', 'member responsibility action', 'offer to settle', 'cease and desist',
+      // Price limits and settlement
+      'circuit breaker', 'exchange for physical', 'basis grade', 'non-clearing',
+      // Orders and analysis
+      'electronic market', 'congestion', 'crop year', 'elastic', 'yield curve',
+      'monetary policy', 'tax policy',
+      // Options terminology
+      'grantor', 'conversion', 'arbitrage spread',
+      // CPO/CTA disclosure
+      'upfront fee', 'conflicts of interest', 'business background',
+      // Account documentation
+      'transfer of funds agreement', 'time-stamp', 'bunched order',
+      // Position reporting
+      'speculative position limit',
+    ]
+    expect(subjects.filter((subject) => !text.includes(subject))).toEqual([])
+  })
+
+  it('keeps the derived slug list in step with the markdown files on disk', () => {
+    const onDisk = readdirSync(join(process.cwd(), 'content', 'study'))
+      .filter((f) => f.endsWith('.md'))
+      .map((f) => f.replace(/\.md$/, ''))
+      .sort()
+    expect([...STUDY_SLUGS].sort()).toEqual(onDisk)
+  })
+
+  it('has a study section for every topic', () => {
+    const slugs = new Set(
+      readdirSync(join(process.cwd(), 'content', 'study'))
+        .filter((f) => f.endsWith('.md'))
+        .map((f) => f.replace(/\.md$/, '')),
+    )
+    expect(TOPICS.filter((t) => !slugs.has(t.study)).map((t) => t.id)).toEqual([])
+  })
+})

@@ -1,0 +1,155 @@
+# Series 3
+
+A study app for the **Series 3 National Commodity Futures Examination**, built around a question
+bank written from primary sources. Drilling is framed as trading: a correct answer prints a gain
+on the tape, a wrong one draws the account down, and topics are quoted like contracts on a Big
+Board.
+
+Local-first progressive web app. It installs to a phone home screen, works with no connection, and
+carries progress between devices through a sync code.
+
+## What the exam actually is
+
+Verified against [FINRA](https://www.finra.org/registration-exams-ce/qualification-exams/series3)
+and [NFA](https://www.nfa.futures.org/registration-membership/study-outlines/index.html) on
+2026-09-22:
+
+- **120 scored questions**, plus 5 unscored experimental questions
+- **True/false and multiple choice**, not multiple choice alone
+- **2 hours 30 minutes**
+- Two parts — Market Knowledge and Regulations — and **70% is required on each part
+  independently**. Being well above 70% overall and below it on one part is a fail.
+- $140, administered by FINRA on behalf of NFA
+
+NFA publishes a 13-section topic outline but no per-section question weights, and FINRA does not
+publish the split between the two parts. The widely cited 85/35 Market-Knowledge/Regulations split
+is used here as a single constant in `src/lib/blueprint.ts`; if it turns out to be wrong, that
+object is the only thing that needs changing.
+
+## What is in it
+
+- **701 original questions** — 252 Regulations, 449 Market Knowledge, 114 true/false. Every
+  question carries a topic tag, a difficulty, a written explanation, and a citation to the NFA rule
+  or CFTC regulation it derives from, so a disputed answer can be checked against the source rather
+  than argued.
+- **A 23-section study guide** covering the whole NFA outline, written for someone who knows
+  finance but not futures-industry convention or NFA/CFTC rule text.
+- **Adaptive drilling** that concentrates on measured weakness, weighted by how heavily the exam
+  tests it.
+- **A misses list** — every question you got wrong the last time you saw it, drillable on its own
+  and self-clearing: answer one correctly and it leaves.
+- **Reading tracking** — sections are marked read on reaching the end, not on opening, so the
+  coverage figure means something.
+- **A glossary** covering every abbreviation used anywhere in the content. Acronyms are spelled out
+  on first use in each study section and are tappable in explanations.
+- **A full-length timed mock** — 120 questions to blueprint, a 150-minute clock, scored per part
+  with the dual-70% rule applied to produce a literal pass or fail.
+
+## Running it
+
+```bash
+npm install
+npm run dev
+```
+
+```bash
+npm test              # 85 tests across the engine, the content, the store, and the API
+npm run validate:content
+npm run typecheck
+```
+
+## Deploying
+
+The app is a static build plus one serverless function, deployed on Vercel.
+
+It is already live at **https://series3.vercel.app**, deploying from `main` on every push.
+
+Storage is a **private Vercel Blob store** (`series3-progress`), created with:
+
+```bash
+vercel blob create-store series3-progress --access private --yes
+```
+
+That command also links the store to the project and sets `BLOB_READ_WRITE_TOKEN`
+automatically, which is the only environment variable sync needs. Private means the
+blobs are not addressable without credentials at all — the endpoint below is the only
+way to reach a progress document, and it requires the sync code.
+
+To stand this up somewhere else: import the repository into Vercel (framework preset
+Vite, no build settings to change), run the command above, and redeploy. Until a store
+is attached, everything works except cross-device sync, and the Settings screen says so
+rather than failing silently.
+
+## How sync works
+
+There is no account and no password. A sync code — 15 Crockford base32 characters, about 75 bits
+from the platform CSPRNG — identifies one progress record. Generate one on the first device, enter
+it on the second.
+
+The code is a **bearer credential**: anyone holding it can read and write that progress. For exam
+statistics that is an acceptable trade, and it was a deliberate choice rather than an oversight.
+
+Each code's document lives at `progress/<code>.json` in the Blob store. Reads pass
+`useCache: false`: Blob reads go through a CDN by default, and a cached copy would hand
+one device a stale document moments after the other wrote a newer one, computing the
+merge against the wrong base.
+
+Merging is **last-write-wins per question**, never per document. Each question record carries its
+own timestamp, so two devices used offline over the same period each keep the questions they
+actually answered instead of the later upload erasing the other's session. The same merge runs on
+the client and on the server, and it is commutative and idempotent — posting in either order, or
+twice, produces the same result. Both properties are covered by tests, because a regression there
+destroys study history silently.
+
+Account equity is **derived** from the answer record rather than stored, so it cannot drift out of
+step with what was actually answered, and it needs no conflict rule of its own.
+
+## Design
+
+Dark, layered surfaces with depth from elevation rather than outlines; one vivid accent
+(`--accent`) spent only where something is happening; Instrument Serif for numbers and titles
+against Instrument Sans for everything else, which is what gives the interface a voice.
+
+Two earlier attempts are worth recording because they were both wrong in instructive ways. The
+first was period pastiche — manila cards on board-green, a condensed industrial face — which read
+as drab rather than characterful. The second reached for the generic playful kit: 3px black
+outlines and hard offset shadows on every element, an emoji flame, a flat saturated field. Putting
+the same heavy treatment on everything means nothing has hierarchy, and it reads as amateur
+regardless of how bold the colours are.
+
+Icons are drawn paths on a 24-unit grid (`src/components/Icon.tsx`), not glyphs or emoji. The PWA
+icons are generated by `npm run icons` so the mark stays in step with the palette.
+
+## Layout
+
+```
+content/questions/   one JSON file per topic, 701 questions
+content/study/       23 markdown sections
+src/lib/             blueprint, mastery, adaptive selection, merge, scoring, game
+src/content/         bank loader; study.ts is split out and loaded on demand
+src/state/           store, IndexedDB persistence, sync client
+src/screens/         Drill, Board, Session, Learn, Plan, Settings
+src/styles/app.css   design tokens and component classes
+src/components/      Icon, ScoreBar, Nav, QuestionCard
+scripts/make-icons.py  generates the PWA icons
+api/sync.ts          the serverless sync endpoint, backed by private Blob storage
+```
+
+## Adding to the bank
+
+Add questions to the file for their topic in `content/questions/`, then:
+
+```bash
+npm run validate:content
+```
+
+The validator checks ids for uniqueness, answer indices for range, options for duplicates, and
+citations and explanations for substance. `scripts/audit-content.ts` is a separate advisory pass
+that looks for explanations arguing for a different answer than the one marked correct. `npm test` additionally checks that every topic has
+enough questions to fill its share of a mock exam, that no two questions share a prompt, and that
+every topic has a study section, and that every true/false explanation opens with the verdict it
+marks correct — a contradiction there means the question teaches the wrong rule. All of these have
+caught real defects.
+
+Question ids are permanent. Progress records key off them, so a renumbered id silently discards the
+history attached to it.

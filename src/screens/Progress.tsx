@@ -1,0 +1,143 @@
+import { useMemo } from 'react'
+import { useStore } from '../state/store'
+import { SIGNAL_COLOUR, projectedPartScore, topicMastery, topicSignal } from '../lib/mastery'
+import { BLUEPRINT, PART_LABEL, STUDY_SLUGS, TOPICS_BY_PART } from '../lib/blueprint'
+import { dailyTarget, dayStreak, daysUntil, missedCount, volume } from '../lib/game'
+import type { Part } from '../lib/types'
+
+/**
+ * Everything about where you stand, on one screen.
+ *
+ * This replaces two separate screens that each opened with a paragraph of
+ * explanation. The numbers carry the message now.
+ */
+export default function Progress() {
+  const { state, bank } = useStore()
+  const mastery = useMemo(() => topicMastery(state, bank), [state, bank])
+  const { answered, correct } = volume(state)
+  const left = daysUntil(state.examDate)
+  const target = dailyTarget(bank.length, left)
+  const days = dayStreak(state)
+  const readCount = STUDY_SLUGS.filter((slug) => state.readSections[slug]).length
+  const missed = missedCount(state, bank)
+
+  const weakest = useMemo(
+    () => TOPICS_BY_PART.regulations
+      .concat(TOPICS_BY_PART.market)
+      .map((t) => ({ topic: t, agg: mastery.get(t.id) }))
+      .sort((a, b) => (a.agg?.mastery ?? 0) - (b.agg?.mastery ?? 0)),
+    [mastery],
+  )
+
+  return (
+    <div className="scroll flex-1 px-4 pb-8">
+      <div className="mx-auto w-full max-w-[560px]">
+        <div className="grid grid-cols-2 gap-3">
+          {(['regulations', 'market'] as Part[]).map((part) => {
+            const pct = projectedPartScore(mastery, part)
+            const passing = pct >= BLUEPRINT.passPct
+            const partSeen = TOPICS_BY_PART[part]
+              .reduce((n, t) => n + (mastery.get(t.id)?.seen ?? 0), 0)
+            const tone = partSeen === 0
+              ? 'var(--text-3)'
+              : passing ? 'var(--good)' : 'var(--bad)'
+            return (
+              <div key={part} className="card p-4">
+                <div className="text-[13px] font-bold text-[var(--text-2)]">
+                  {PART_LABEL[part]}
+                </div>
+                <div className="num display text-[38px]" style={{ color: tone }}>
+                  {partSeen === 0 ? '—' : `${pct.toFixed(0)}%`}
+                </div>
+                <div className="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-[var(--surface-2)]">
+                  <div
+                    className="h-full rounded-full transition-[width] duration-500"
+                    style={{ width: `${Math.min(100, partSeen === 0 ? 0 : pct)}%`, background: tone }}
+                  />
+                </div>
+                <div className="mt-1.5 text-[12px] font-semibold text-[var(--text-2)]">
+                  {partSeen === 0 ? 'not started' : `projected · need ${BLUEPRINT.passPct}%`}
+                </div>
+              </div>
+            )
+          })}
+        </div>
+
+        {answered > 0 ? (
+          <p className="mt-3 text-[13px] leading-snug text-[var(--text-2)]">
+            These are projections of exam performance, not your score. They stay deliberately low
+            until you have answered enough of a topic to judge it — so a perfect quiz on one
+            section moves them only a little.
+          </p>
+        ) : null}
+
+        <div className="card mt-3 grid grid-cols-2 gap-y-4 p-4 text-center">
+          <Stat value={answered} label="questions answered" />
+          <Stat
+            value={answered > 0 ? `${Math.round((correct / answered) * 100)}%` : '—'}
+            label="answered correctly"
+          />
+          <Stat value={`${readCount}/${STUDY_SLUGS.length}`} label="sections read" />
+          <Stat
+            value={left > 0 ? target : '—'}
+            label={left > 0 ? 'a day to finish the bank' : 'exam day'}
+          />
+        </div>
+        {days > 1 ? (
+          <p className="mt-3 text-center text-[14px] text-[var(--text-2)]">
+            {days} days in a row.
+          </p>
+        ) : null}
+
+        {missed > 0 ? (
+          <div className="card mt-3 flex items-center gap-3 px-4 py-3.5">
+            <span className="num display text-[26px]" style={{ color: 'var(--bad)' }}>
+              {missed}
+            </span>
+            <span className="flex-1 text-[14px] leading-snug text-[var(--text-2)]">
+              questions you got wrong last time. Drill them from the{' '}
+              <strong className="text-[var(--text)]">My misses</strong> filter.
+            </span>
+          </div>
+        ) : null}
+
+        <h2 className="display mb-3 mt-8 text-[21px]">
+          {answered === 0 ? 'Every topic' : 'Weakest first'}
+        </h2>
+        {answered === 0 ? (
+          <p className="mb-3 text-[15px] leading-snug text-[var(--text-2)]">
+            Answer some questions and this reorders itself, weakest first.
+          </p>
+        ) : null}
+        <div className="grid gap-2">
+          {weakest.map(({ topic, agg }) => {
+            const signal = topicSignal(agg)
+            return (
+              <div key={topic.id} className="card flex items-center gap-3 px-4 py-3">
+                <span className="flex-1 text-[15px] font-semibold leading-tight">
+                  {topic.label}
+                </span>
+                <span
+                  className="num text-[16px] font-bold"
+                  style={{ color: SIGNAL_COLOUR[signal.tone] }}
+                  title="Questions answered correctly on this topic"
+                >
+                  {signal.label}
+                </span>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function Stat({ value, label }: { value: string | number; label: string }) {
+  return (
+    <div>
+      <div className="num display text-[24px]">{value}</div>
+      <div className="text-[12px] font-semibold text-[var(--text-2)]">{label}</div>
+    </div>
+  )
+}

@@ -1,0 +1,149 @@
+import { useState } from 'react'
+import { useStore } from '../state/store'
+import { isValidSyncCode, normaliseSyncCode } from '../lib/sync-code'
+
+export default function Settings({ onClose }: { onClose: () => void }) {
+  const {
+    state, sync, setExamDate, createSyncCode, useSyncCode, runSync, resetProgress,
+  } = useStore()
+  const [entry, setEntry] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [confirmReset, setConfirmReset] = useState(false)
+
+  async function applyCode() {
+    const normalised = normaliseSyncCode(entry)
+    if (!normalised) {
+      setError('That code is not valid.')
+      return
+    }
+    setError(null)
+    setEntry('')
+    await useSyncCode(normalised)
+  }
+
+  return (
+    <div className="scroll flex-1 px-4 pb-8 pt-[max(14px,env(safe-area-inset-top))]">
+      <div className="mx-auto w-full max-w-[560px]">
+        <div className="mb-4 flex items-center justify-between">
+          <h1 className="display text-[30px]">Settings</h1>
+          <button
+            type="button"
+            onClick={onClose}
+            className="pill"
+          >
+            Done
+          </button>
+        </div>
+
+        <section className="card mb-3 p-5">
+          <h2 className="display text-[21px]">Sync across devices</h2>
+          {state.syncCode ? (
+            <>
+              <div className="num my-3 rounded-2xl bg-[var(--surface-2)] px-4 py-3 text-center text-[24px] font-bold tracking-wide">
+                {state.syncCode}
+              </div>
+              <p className="mb-3 text-[14px] leading-snug text-[var(--text-2)]">
+                This code is yours. Enter it on your own second device — anyone else who has it
+                shares your progress, your score and your misses. To give the app to someone else,
+                send them the link and let them make their own code.
+              </p>
+              <button type="button" onClick={() => void runSync()} className="btn btn-accent">
+                Sync now
+              </button>
+              <p className="mt-2 text-center text-[13px] font-semibold text-[var(--text-2)]">
+                {sync.status === 'syncing' ? 'Syncing…'
+                  : sync.status === 'ok'
+                    ? `Synced ${state.lastSyncedAt ? new Date(state.lastSyncedAt).toLocaleTimeString() : ''}`
+                    : sync.message ?? 'Enter this code on your other device.'}
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="mb-3 mt-1 text-[15px] leading-snug text-[var(--text-2)]">
+                Make a code here, enter it on your other device. No account needed.
+              </p>
+              <button type="button" onClick={createSyncCode} className="btn btn-accent">
+                Make a code
+              </button>
+            </>
+          )}
+
+          <div className="mt-4 border-t-2 border-[var(--surface-2)] pt-4">
+            <div className="flex gap-2">
+              <input
+                value={entry}
+                onChange={(e) => setEntry(e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Enter') void applyCode() }}
+                placeholder="Paste a code"
+                aria-label="Sync code from another device"
+                autoCapitalize="characters"
+                autoCorrect="off"
+                spellCheck={false}
+                className="num min-w-0 flex-1 rounded-2xl bg-[var(--surface-2)] px-4 py-3 text-[16px] font-semibold outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => void applyCode()}
+                disabled={!isValidSyncCode(entry)}
+                className="pill shrink-0 px-4"
+                style={{ background: 'var(--accent-solid)', color: '#ffffff' }}
+              >
+                Use
+              </button>
+            </div>
+            {error ? (
+              <p className="mt-2 text-[14px] font-semibold" style={{ color: 'var(--bad)' }}>
+                {error}
+              </p>
+            ) : null}
+          </div>
+        </section>
+
+        <section className="card mb-3 p-5">
+          <label htmlFor="exam-date" className="display block text-[21px]">Exam date</label>
+          <input
+            id="exam-date"
+            type="date"
+            value={state.examDate}
+            onChange={(e) => setExamDate(e.target.value)}
+            className="num mt-2 w-full rounded-2xl bg-[var(--surface-2)] px-4 py-3 text-[16px] font-semibold outline-none"
+          />
+        </section>
+
+        <section className="card mb-4 p-5">
+          {confirmReset ? (
+            <div className="flex gap-3">
+              <button
+                type="button"
+                onClick={() => { resetProgress(); setConfirmReset(false) }}
+                className="btn btn-bad"
+              >
+                Erase
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmReset(false)}
+                className="btn btn-quiet"
+              >
+                Keep
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setConfirmReset(true)}
+              className="text-[15px] font-bold"
+              style={{ color: 'var(--bad)' }}
+            >
+              Erase progress on this device
+            </button>
+          )}
+        </section>
+
+        <p className="num text-center text-[12px] text-[var(--text-3)]">
+          Series 3 · v{__APP_VERSION__}
+        </p>
+      </div>
+    </div>
+  )
+}

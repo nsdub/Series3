@@ -1,0 +1,78 @@
+import { useEffect, useRef } from 'react'
+
+/**
+ * Makes the device back button close a view instead of leaving the app.
+ *
+ * Every view in this app is React state rather than a route, so without this
+ * Android's back button — and the browser's, and an iOS edge swipe — walks out
+ * of the app entirely. Opening a study section and pressing back closed the
+ * whole thing instead of returning to the list.
+ *
+ * While `active`, one history entry is pushed. Pressing back pops it and calls
+ * `dismiss`. Closing the view by any other route (a Done button, say) removes
+ * the entry again so the stack does not grow with every open and close.
+ *
+ * The pushed entry inherits whatever state was already there, so the tab a
+ * view was opened from survives the round trip.
+ */
+export function useBackDismiss(active: boolean, dismiss: () => void): void {
+  const dismissRef = useRef(dismiss)
+  dismissRef.current = dismiss
+
+  useEffect(() => {
+    if (!active) return
+
+    const token = `pit-${Date.now()}-${Math.random().toString(36).slice(2)}`
+    const previous = (window.history.state ?? {}) as Record<string, unknown>
+    window.history.pushState({ ...previous, overlay: token }, '')
+
+    const onPop = () => dismissRef.current()
+    window.addEventListener('popstate', onPop)
+
+    return () => {
+      window.removeEventListener('popstate', onPop)
+      // Only unwind the entry if it is still the current one. After a real
+      // back press it has already been popped, and calling back() again here
+      // would skip an extra entry the user did not ask to leave.
+      const current = window.history.state as { overlay?: string } | null
+      if (current?.overlay === token) window.history.back()
+    }
+  }, [active])
+}
+
+/**
+ * Keeps the selected tab in history, so back returns to the previous tab
+ * rather than leaving the app. From the first tab of the session, back leaves,
+ * which is what a browser and an Android launcher both expect.
+ */
+export function useTabHistory<T extends string>(
+  tab: T,
+  setTab: (next: T) => void,
+): (next: T) => void {
+  const setTabRef = useRef(setTab)
+  setTabRef.current = setTab
+
+  useEffect(() => {
+    // Unconditional: the entry the app opened on has to carry the starting
+    // tab, or the first back press finds no tab to return to and the handler
+    // does nothing.
+    const existing = (window.history.state ?? {}) as Record<string, unknown>
+    window.history.replaceState({ ...existing, tab }, '')
+
+    const onPop = (event: PopStateEvent) => {
+      const next = (event.state as { tab?: T } | null)?.tab
+      if (next) setTabRef.current(next)
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+    // Runs once: `tab` is only read to seed the first entry.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  return (next: T) => {
+    if (next === tab) return
+    const existing = (window.history.state ?? {}) as Record<string, unknown>
+    window.history.pushState({ ...existing, tab: next }, '')
+    setTabRef.current(next)
+  }
+}

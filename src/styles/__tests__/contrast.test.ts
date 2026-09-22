@@ -1,0 +1,162 @@
+import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { readdirSync, statSync } from 'node:fs'
+
+/**
+ * Contrast audit over the whole interface.
+ *
+ * This exists because of a specific failure. When the design was rebuilt the
+ * tokens were remapped mechanically — `var(--ink)` became `var(--text)` — and
+ * the replace inverted the meaning: `--ink` had been dark type on a white
+ * chip, while `--text` is near-white on a dark ground. The Settings "Done"
+ * button came out white-on-white at 1.13:1, and two others went with it.
+ *
+ * Eyeballing did not catch it. Measuring does.
+ */
+
+const CSS = readFileSync(join(process.cwd(), 'src/styles/app.css'), 'utf8')
+
+const TOKENS: Record<string, string> = Object.fromEntries(
+  [...CSS.matchAll(/(--[a-z0-9-]+):\s*(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\))\s*;/g)]
+    .map((m) => [m[1]!, m[2]!]),
+)
+
+type RGB = [number, number, number]
+
+function toRgb(value: string): RGB | null {
+  const v = value.trim()
+  if (v === '#fff' || v === '#ffffff' || v === 'white') return [255, 255, 255]
+  if (v === '#000' || v === '#000000' || v === 'black') return [0, 0, 0]
+  if (v.startsWith('#')) {
+    let h = v.slice(1)
+    if (h.length === 3) h = [...h].map((c) => c + c).join('')
+    if (h.length >= 6) {
+      return [
+        parseInt(h.slice(0, 2), 16),
+        parseInt(h.slice(2, 4), 16),
+        parseInt(h.slice(4, 6), 16),
+      ]
+    }
+  }
+  const m = /rgba?\(([^)]*)\)/.exec(v)
+  if (m) {
+    const parts = m[1]!.split(',').map((p) => Number(p.trim()))
+    if (parts.length >= 3 && parts.slice(0, 3).every((n) => Number.isFinite(n))) {
+      return [parts[0]!, parts[1]!, parts[2]!]
+    }
+  }
+  return null
+}
+
+function resolve(value: string | undefined, depth = 0): RGB | null {
+  if (!value || depth > 4) return null
+  const m = /^var\((--[a-z0-9-]+)\)$/.exec(value.trim())
+  if (m) return resolve(TOKENS[m[1]!], depth + 1)
+  return toRgb(value)
+}
+
+function luminance([r, g, b]: RGB): number {
+  const ch = (c: number) => {
+    const s = c / 255
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+  }
+  return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b)
+}
+
+function contrast(a: RGB, b: RGB): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number]
+  return (hi + 0.05) / (lo + 0.05)
+}
+
+function sourceFiles(dir: string, out: string[] = []): string[] {
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry)
+    if (statSync(full).isDirectory()) {
+      if (entry !== '__tests__') sourceFiles(full, out)
+    } else if (/\.tsx?$/.test(entry)) {
+      out.push(full)
+    }
+  }
+  return out
+}
+
+/** WCAG AA for normal-size text. Nothing in this interface is large enough to use 3:1. */
+const AA = 4.5
+
+interface Pair { where: string; ratio: number; bg: string; fg: string }
+
+function lowContrastPairs(): Pair[] {
+  const found: Pair[] = []
+
+  for (const file of sourceFiles(join(process.cwd(), 'src'))) {
+    const text = readFileSync(file, 'utf8')
+    for (const match of text.matchAll(/style=\{\{(.*?)\}\}/gs)) {
+      const block = match[1]!
+      const bg = /background(?:Color)?:\s*([^,\n}]+)/.exec(block)
+      const fg = /(?<!background)color:\s*([^,\n}]+)/.exec(block)
+      if (!bg || !fg) continue
+      const bgRgb = resolve(bg[1]!.trim().replace(/^['"]|['"]$/g, ''))
+      const fgRgb = resolve(fg[1]!.trim().replace(/^['"]|['"]$/g, ''))
+      if (!bgRgb || !fgRgb) continue
+      const ratio = contrast(bgRgb, fgRgb)
+      if (ratio < AA) {
+        const line = text.slice(0, match.index).split('\n').length
+        found.push({
+          where: `${file.replace(process.cwd() + '/', '')}:${line}`,
+          ratio: Math.round(ratio * 100) / 100,
+          bg: bg[1]!.trim(),
+          fg: fg[1]!.trim(),
+        })
+      }
+    }
+  }
+
+  // CSS rules that set both, which is where the primary button's failure lived.
+  for (const rule of CSS.matchAll(/\.([a-z-]+)\s*\{([^}]*)\}/g)) {
+    const body = rule[2]!
+    const bg = /background(?:-color)?:\s*([^;]+);/.exec(body)
+    const fg = /(?<!-)\bcolor:\s*([^;]+);/.exec(body)
+    if (!bg || !fg) continue
+    const bgRgb = resolve(bg[1]!.trim())
+    const fgRgb = resolve(fg[1]!.trim())
+    if (!bgRgb || !fgRgb) continue
+    const ratio = contrast(bgRgb, fgRgb)
+    if (ratio < AA) {
+      found.push({
+        where: `app.css .${rule[1]}`,
+        ratio: Math.round(ratio * 100) / 100,
+        bg: bg[1]!.trim(),
+        fg: fg[1]!.trim(),
+      })
+    }
+  }
+
+  return found
+}
+
+describe('colour contrast', () => {
+  it('has no text below the WCAG AA threshold against its own background', () => {
+    const failures = lowContrastPairs().map(
+      (p) => `${p.where} — ${p.ratio}:1 (bg ${p.bg}, fg ${p.fg})`,
+    )
+    expect(failures).toEqual([])
+  })
+
+  it('measures a known-bad pair correctly, so a pass means something', () => {
+    // White on white, the exact bug this suite was written for.
+    expect(contrast([255, 255, 255], [242, 240, 247])).toBeLessThan(1.2)
+    // Black on white, the maximum.
+    expect(contrast([0, 0, 0], [255, 255, 255])).toBeCloseTo(21, 0)
+  })
+
+  it('keeps the accent usable in both roles', () => {
+    const accent = resolve('var(--accent)')!
+    const solid = resolve('var(--accent-solid)')!
+    const bg = resolve('var(--bg)')!
+    // As text or a border on the dark ground.
+    expect(contrast(accent, bg)).toBeGreaterThanOrEqual(4.5)
+    // As a filled surface under white text.
+    expect(contrast(solid, [255, 255, 255])).toBeGreaterThanOrEqual(4.5)
+  })
+})
