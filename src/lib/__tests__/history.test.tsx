@@ -135,3 +135,66 @@ describe('regression', () => {
     spy.mockRestore()
   })
 })
+
+/**
+ * Two overlays stacked the way a study section and its quiz are: the quiz
+ * lives inside the open section, so closing the quiz must leave the section
+ * open behind it.
+ */
+function NestedOverlays() {
+  const [outer, setOuter] = useState(false)
+  const [inner, setInner] = useState(false)
+  useBackDismiss(outer, () => setOuter(false))
+  useBackDismiss(inner, () => setInner(false))
+  return (
+    <div>
+      <button type="button" onClick={() => setOuter(true)}>open outer</button>
+      {outer ? <button type="button" onClick={() => setInner(true)}>open inner</button> : null}
+      {inner ? <button type="button" onClick={() => setInner(false)}>close inner</button> : null}
+      <span data-testid="outer">{outer ? 'outer-open' : 'outer-shut'}</span>
+      <span data-testid="inner">{inner ? 'inner-open' : 'inner-shut'}</span>
+    </div>
+  )
+}
+
+describe('nested overlays', () => {
+  // Regression: ISSUE-025 — closing the section quiz also closed the section
+  // Found by /qa on 2026-09-22
+  // Report: .gstack/qa-reports/qa-report-series3-2026-09-22.md
+  it('keeps the outer view open when the inner one is closed by a button', async () => {
+    freshEntry()
+    const user = userEvent.setup()
+    render(<NestedOverlays />)
+
+    await user.click(screen.getByText('open outer'))
+    await user.click(screen.getByText('open inner'))
+    expect(screen.getByTestId('outer').textContent).toBe('outer-open')
+    expect(screen.getByTestId('inner').textContent).toBe('inner-open')
+
+    // The inner guard unwinds its own entry, which fires a popstate. The outer
+    // guard must ignore it: its entry is still the current one.
+    await act(async () => {
+      await user.click(screen.getByText('close inner'))
+      await new Promise((resolve) => setTimeout(resolve, 30))
+    })
+
+    expect(screen.getByTestId('inner').textContent).toBe('inner-shut')
+    expect(screen.getByTestId('outer').textContent).toBe('outer-open')
+  })
+
+  it('unwinds one layer per back press', async () => {
+    freshEntry()
+    const user = userEvent.setup()
+    render(<NestedOverlays />)
+
+    await user.click(screen.getByText('open outer'))
+    await user.click(screen.getByText('open inner'))
+
+    await pressBack()
+    await waitFor(() => expect(screen.getByTestId('inner').textContent).toBe('inner-shut'))
+    expect(screen.getByTestId('outer').textContent).toBe('outer-open')
+
+    await pressBack()
+    await waitFor(() => expect(screen.getByTestId('outer').textContent).toBe('outer-shut'))
+  })
+})

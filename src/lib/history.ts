@@ -26,7 +26,22 @@ export function useBackDismiss(active: boolean, dismiss: () => void): void {
     const previous = (window.history.state ?? {}) as Record<string, unknown>
     window.history.pushState({ ...previous, overlay: token }, '')
 
-    const onPop = () => dismissRef.current()
+    /**
+     * Dismiss only when the entry that was popped was this guard's own.
+     *
+     * Overlays nest: a study section pushes one entry and the quiz inside it
+     * pushes another. An unconditional handler meant that unwinding the inner
+     * entry — which is what closing the quiz does — also fired every guard
+     * beneath it, so leaving the quiz closed the section the reader was in
+     * and returned them to the list. After a pop, `history.state` describes
+     * the entry now current: if it still carries this token, this guard's
+     * entry survived and there is nothing to dismiss.
+     */
+    const onPop = () => {
+      const current = window.history.state as { overlay?: string } | null
+      if (current?.overlay === token) return
+      dismissRef.current()
+    }
     window.addEventListener('popstate', onPop)
 
     return () => {
