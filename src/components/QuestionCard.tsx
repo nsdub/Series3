@@ -1,5 +1,5 @@
 import type React from 'react'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { Question } from '../lib/types'
 import { topicLabel } from '../lib/blueprint'
 import { shuffle } from '../lib/select'
@@ -87,14 +87,72 @@ export default function QuestionCard({
 
   const reveal = answered && showResult
 
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const innerRef = useRef<HTMLDivElement>(null)
+  const answerRef = useRef<HTMLButtonElement>(null)
+  const [sheetNode, setSheetNode] = useState<HTMLDivElement | null>(null)
+
+  /**
+   * Bring the right answer out from behind the verdict.
+   *
+   * The sheet is pinned to the bottom of the screen, and on a phone it covers
+   * the lower half of a four-option question. Measured at 390x844: the sheet
+   * started at y=491, so the correct option at 417-497 was clipped and the one
+   * below it, 507-588, was hidden outright. An earlier attempt padded the
+   * scroll region by a fixed 58vh, which made the options reachable but never
+   * scrolled them — so the answer the sheet is explaining stayed the one thing
+   * you could not see.
+   *
+   * Padding and scrolling happen together in one layout pass. Setting the
+   * padding forces the reflow that makes the new scrollHeight readable on the
+   * next line, so there is no second pass to converge on and no height left
+   * over from the previous question.
+   *
+   * The sheet's resting position is computed rather than read off it. It
+   * enters with a `rise` keyframe from translateY(101%), and this runs on the
+   * commit that mounts it, so its own rect is still a full sheet-height below
+   * the screen — measuring that made the overhang negative every time and the
+   * scroll never fired at all. offsetHeight ignores transforms, and the sheet
+   * is pinned to the bottom of this wrapper, so where it will come to rest is
+   * simple subtraction.
+   *
+   * The scroll is instant rather than smooth: a smooth scroll runs on
+   * animation frames, and those are throttled wherever the page is not
+   * actively painting, which leaves the animation stalled partway and the
+   * answer still half-covered.
+   */
+  useLayoutEffect(() => {
+    const scroller = scrollRef.current
+    const inner = innerRef.current
+    const wrap = wrapRef.current
+    if (!scroller || !inner || !wrap) return
+
+    if (!reveal || !sheetNode) {
+      inner.style.paddingBottom = ''
+      return
+    }
+
+    const sheetHeight = sheetNode.offsetHeight
+    inner.style.paddingBottom = `${sheetHeight + 24}px`
+
+    const target = answerRef.current
+    if (!target) return
+    const gap = 12
+    const sheetTop = wrap.getBoundingClientRect().bottom - sheetHeight
+    const overhang = target.getBoundingClientRect().bottom - (sheetTop - gap)
+    if (overhang <= 0) return
+
+    const room = scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop
+    if (room <= 0) return
+    scroller.scrollTop += Math.min(overhang, room)
+  }, [reveal, sheetNode, question.id])
+
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
-      <div className="scroll flex-1">
-      <div
-        className="mx-auto w-full max-w-[560px] px-4 pb-6"
-        // Room for the sheet so the last option is never trapped behind it.
-        style={{ paddingBottom: reveal ? '58vh' : undefined }}
-      >
+    <div ref={wrapRef} className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
+      <div ref={scrollRef} className="scroll flex-1">
+      {/* The padding below is set from the rendered sheet, in the effect above. */}
+      <div ref={innerRef} className="mx-auto w-full max-w-[560px] px-4 pb-6">
         <div className="mb-2.5 text-[13px] font-medium text-[var(--text-3)]">
           {topicLabel(question.topic)}
         </div>
@@ -115,6 +173,7 @@ export default function QuestionCard({
             return (
               <button
                 key={original}
+                ref={isAnswer ? answerRef : undefined}
                 type="button"
                 disabled={locked}
                 data-state={dataState}
@@ -134,6 +193,7 @@ export default function QuestionCard({
 
       {reveal ? (
         <div
+          ref={setSheetNode}
           className="sheet"
           role="status"
           style={{ ['--verdict' as string]: correct ? 'var(--good)' : 'var(--bad)' }}
