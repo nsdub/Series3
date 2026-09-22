@@ -49,12 +49,27 @@ function watchForInstall(reg: ServiceWorkerRegistration): void {
   })
 }
 
+const HANDOVER_GRACE_MS = 2500
+
+/**
+ * Take the waiting build.
+ *
+ * The normal path is to ask the waiting worker to skip waiting and let
+ * `controllerchange` trigger the reload. That message is not guaranteed to be
+ * honoured — some environments leave the worker in `installed` regardless —
+ * so if the handover has not happened shortly afterwards the page reloads on
+ * its own. A reload releases this client, which lets the waiting worker
+ * activate, so the update lands either way.
+ */
 export function applyUpdate(): void {
   const waiting = registration?.waiting
   if (!waiting) return
-  // The worker only calls skipWaiting in response to this message, which is
-  // what lets the app choose the moment.
+
   waiting.postMessage({ type: 'SKIP_WAITING' })
+
+  window.setTimeout(() => {
+    if (registration?.waiting) window.location.reload()
+  }, HANDOVER_GRACE_MS)
 }
 
 export function startUpdateWatch(): void {
