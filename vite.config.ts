@@ -15,7 +15,10 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // 'prompt' rather than 'autoUpdate': the app decides when to take an
+      // update, so a reload never lands mid-question. See src/state/updates.ts.
+      registerType: 'prompt',
+      injectRegister: null,
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'Series 3 — exam prep',
@@ -33,11 +36,12 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-        // Without these an installed app keeps serving the build it was
-        // installed with: the new worker sits waiting behind the old one and
-        // never takes over. Claiming clients immediately and dropping stale
-        // precaches means a push reaches the home-screen app on next open.
-        skipWaiting: true,
+        // skipWaiting is deliberately off. The new worker waits, the app is
+        // told an update is ready, and it decides when to take it — which is
+        // what keeps a reload from landing mid-question. Turning it on here
+        // would let the new worker claim the page while the old code is still
+        // running it.
+        skipWaiting: false,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
         // Fonts come from Google's CDN, so they are cached explicitly —
