@@ -275,6 +275,15 @@ input { font: inherit; color: inherit; }
 }
 .enter { animation: fade-up var(--med) var(--ease) both; }
 
+/* The verdict on a finished mock. Used on the PASS/FAIL headline, which was
+   carrying this class with nothing behind it. */
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.82); }
+  60% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.pop { animation: pop-in 420ms var(--ease) both; }
+
 @keyframes tick-up {
   0% { transform: translateY(0); }
   40% { transform: translateY(-5px); }
@@ -283,7 +292,7 @@ input { font: inherit; color: inherit; }
 .tick { animation: tick-up 320ms var(--ease); }
 
 @media (prefers-reduced-motion: reduce) {
-  .sheet, .enter, .tick { animation: none !important; }
+  .sheet, .enter, .tick, .pop { animation: none !important; }
   * { transition-duration: 0.01ms !important; }
 }
 

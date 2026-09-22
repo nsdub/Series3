@@ -303,7 +303,10 @@ export default function Exam() {
         >
           {formatClock(secondsLeft)}
         </span>
-        <span className="num text-[14px] font-semibold/75">
+        {/* `font-semibold/75` was here. Tailwind has no opacity modifier for
+            font-weight, so the class compiled to nothing and the counter
+            rendered at weight 400, undimmed. */}
+        <span className="num text-[14px] font-semibold text-[var(--text-2)]">
           {cursor + 1}/{attempt.qids.length} · {answeredCount} done
         </span>
         <button
