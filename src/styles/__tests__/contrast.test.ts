@@ -86,6 +86,44 @@ const AA = 4.5
 
 interface Pair { where: string; ratio: number; bg: string; fg: string }
 
+/**
+ * Every colour an expression can evaluate to.
+ *
+ * A style value is often a ternary — `result.passed ? 'var(--good)' :
+ * 'var(--bad)'` — and an earlier version of this scan tried to resolve the
+ * whole expression as one colour, failed, and skipped the pair entirely. That
+ * is how the exam's PASS/FAIL badge shipped as white on green at 1.77:1. Both
+ * branches are real, so both are checked, against every branch of the other
+ * side.
+ */
+function colourLiterals(expression: string): Literal[] {
+  const out: Literal[] = []
+  for (const token of expression.matchAll(/var\(--[a-z0-9-]+\)|#[0-9a-fA-F]{3,8}\b/g)) {
+    const rgb = resolve(token[0]!)
+    if (rgb) out.push({ source: token[0]!, rgb })
+  }
+  return out
+}
+
+type Literal = { source: string; rgb: RGB }
+
+/**
+ * Which background goes with which foreground.
+ *
+ * Two ternaries on the same condition are correlated — a green chip takes the
+ * dark-green ink and the grey chip takes the grey ink — so pairing them off
+ * positionally is the honest reading. Cross-multiplying instead invents
+ * combinations the code cannot produce and reports them as failures. When the
+ * sides are different lengths, as when one is a plain colour, every pairing is
+ * real and all of them are checked.
+ */
+function pairUp(backgrounds: Literal[], foregrounds: Literal[]): [Literal, Literal][] {
+  if (backgrounds.length === foregrounds.length && backgrounds.length > 1) {
+    return backgrounds.map((bg, i) => [bg, foregrounds[i]!])
+  }
+  return backgrounds.flatMap((bg) => foregrounds.map((fg): [Literal, Literal] => [bg, fg]))
+}
+
 function lowContrastPairs(): Pair[] {
   const found: Pair[] = []
 
@@ -94,20 +132,19 @@ function lowContrastPairs(): Pair[] {
     for (const match of text.matchAll(/style=\{\{(.*?)\}\}/gs)) {
       const block = match[1]!
       const bg = /background(?:Color)?:\s*([^,\n}]+)/.exec(block)
-      const fg = /(?<!background)color:\s*([^,\n}]+)/.exec(block)
+      const fg = /(?<!background)\bcolor:\s*([^,\n}]+)/.exec(block)
       if (!bg || !fg) continue
-      const bgRgb = resolve(bg[1]!.trim().replace(/^['"]|['"]$/g, ''))
-      const fgRgb = resolve(fg[1]!.trim().replace(/^['"]|['"]$/g, ''))
-      if (!bgRgb || !fgRgb) continue
-      const ratio = contrast(bgRgb, fgRgb)
-      if (ratio < AA) {
-        const line = text.slice(0, match.index).split('\n').length
-        found.push({
-          where: `${file.replace(process.cwd() + '/', '')}:${line}`,
-          ratio: Math.round(ratio * 100) / 100,
-          bg: bg[1]!.trim(),
-          fg: fg[1]!.trim(),
-        })
+      const line = text.slice(0, match.index).split('\n').length
+      for (const [bgValue, fgValue] of pairUp(colourLiterals(bg[1]!), colourLiterals(fg[1]!))) {
+        const ratio = contrast(bgValue.rgb, fgValue.rgb)
+        if (ratio < AA) {
+          found.push({
+            where: `${file.replace(process.cwd() + '/', '')}:${line}`,
+            ratio: Math.round(ratio * 100) / 100,
+            bg: bgValue.source,
+            fg: fgValue.source,
+          })
+        }
       }
     }
   }

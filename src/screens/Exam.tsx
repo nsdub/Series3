@@ -150,7 +150,10 @@ export default function Exam() {
                         className="pill"
                         style={{
                           background: result.passed ? 'var(--good)' : 'var(--bad)',
-                          color: '#fff',
+                          // Dark ink, not white: white reads 1.77:1 on --good
+                          // and 2.97:1 on --bad, so the headline result of a
+                          // two-and-a-half-hour mock was barely legible.
+                          color: 'var(--bg)',
                         }}
                       >
                         {result.passed ? 'PASS' : 'FAIL'}
