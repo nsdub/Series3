@@ -17,7 +17,7 @@ const BANK: Question[] = ['regulations', 'market'].flatMap((part) =>
     prompt: `A ${part} question numbered ${i}`,
     options: ['First option', 'Second option', 'Third option', 'Fourth option'],
     answer: 0,
-    explanation: 'An explanation long enough to be substantive for the reader.',
+    explanation: 'An explanation naming the NFA, long enough to be substantive.',
     citation: 'Exchange rules',
     difficulty: 2,
   })),
@@ -89,5 +89,28 @@ describe('Exam', () => {
     await user.click(within(dialog).getByRole('button', { name: 'Submit' }))
 
     expect(await screen.findByText(/to review/)).toBeTruthy()
+  })
+})
+
+describe('Exam review', () => {
+  // Regression: ISSUE-011 — the review screen rendered explanations as plain
+  // text, so the screen someone studies hardest after a failed mock was the
+  // one place acronyms were never defined. It dropped the citation too.
+  // Found by /qa on 2026-09-22
+  // Report: .gstack/qa-reports/qa-report-series3-2026-09-22.md
+  it('makes acronyms askable and shows the citation', async () => {
+    const user = userEvent.setup()
+    render(<StoreProvider><Exam /></StoreProvider>)
+    await user.click(await screen.findByRole('button', { name: 'Start' }))
+    await screen.findByRole('group', { name: /answer options/i })
+
+    await user.click(screen.getByRole('button', { name: 'Submit' }))
+    const dialog = screen.getByRole('dialog', { name: /submit this sitting/i })
+    await user.click(within(dialog).getByRole('button', { name: 'Submit' }))
+    await screen.findByText(/to review/)
+
+    // NFA is in the glossary, so every review card should offer it.
+    expect(screen.getAllByRole('button', { name: 'NFA' }).length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Exchange rules').length).toBeGreaterThan(0)
   })
 })

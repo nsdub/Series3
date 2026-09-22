@@ -4,6 +4,7 @@ import { composeMockExam } from '../lib/select'
 import { formatClock, scoreAttempt } from '../lib/score'
 import { BLUEPRINT, PART_LABEL } from '../lib/blueprint'
 import QuestionCard from '../components/QuestionCard'
+import Glossed from '../components/Glossed'
 import type { ExamAttempt } from '../lib/types'
 import { useBackDismiss } from '../lib/history'
 
@@ -272,9 +273,13 @@ export default function Exam() {
                 ) : (
                   <p className="mb-2 text-[14px] text-[var(--text-2)]">Left blank</p>
                 )}
+                {/* Glossed, like the drill and the section quiz. The screen
+                    someone studies hardest after a failed mock was the one
+                    that left FCM, IB, NFA and CFTC undefined. */}
                 <p className="text-[14px] leading-snug text-[var(--text-2)]">
-                  {question!.explanation}
+                  <Glossed text={question!.explanation} />
                 </p>
+                <p className="label mt-2">{question!.citation}</p>
               </div>
             ))}
           </div>
