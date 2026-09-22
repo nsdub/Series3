@@ -72,6 +72,26 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+/* ── Touch targets ────────────────────────────────────────────────────
+   Several controls are deliberately small — a 36px settings gear, a 33px
+   filter chip, a 24px text link — and were being measured at exactly that
+   size by a thumb. This grows the hit area to 44px without touching the
+   drawn size, so the layout is unchanged and the target is not.
+
+   Measured before this existed, at 390x844: gear 36x36, filter pills
+   42-69x33.5, "Skip this one" 93x24, "Erase progress on this device"
+   213x24, Settings "Done" 59x33.5.                                     */
+.tap { position: relative; }
+.tap::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
 /* The app shell is exactly the visual viewport, and nothing scrolls except the
    regions that opt in.
 
@@ -218,6 +238,7 @@ input { font: inherit; color: inherit; }
 .btn-quiet:hover:not(:disabled) { background: var(--surface-3); }
 
 .pill {
+  position: relative;      /* for the 44px hit area below */
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -230,6 +251,15 @@ input { font: inherit; color: inherit; }
   border: 1px solid transparent;
   transition: background var(--fast) var(--ease), color var(--fast) var(--ease),
               border-color var(--fast) var(--ease);
+}
+.pill::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
 }
 .pill[aria-pressed='true'] {
   background: var(--accent-wash);

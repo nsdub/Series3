@@ -20,7 +20,7 @@ function Filters({
   filter, setFilter, missed,
 }: { filter: Filter; setFilter: (f: Filter) => void; missed: number }) {
   return (
-    <div className="mx-auto w-full max-w-[560px] px-4 pb-3">
+    <div className="mx-auto w-full max-w-[560px] px-4 pb-3 pt-1">
       <div role="group" aria-label="Which part to drill" className="flex flex-wrap gap-2">
         {FILTERS.map((option) => {
           if (option.id === 'missed' && missed === 0) return null
@@ -109,7 +109,7 @@ export default function Drill() {
           <button
             type="button"
             onClick={onSkip}
-            className="text-[14px] font-medium text-[var(--text-3)] underline underline-offset-4"
+            className="tap text-[14px] font-medium text-[var(--text-3)] underline underline-offset-4"
           >
             Skip this one
           </button>

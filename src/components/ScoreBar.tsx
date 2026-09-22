@@ -59,7 +59,7 @@ export default function ScoreBar({ onOpenSettings }: { onOpenSettings: () => voi
         type="button"
         onClick={onOpenSettings}
         aria-label="Settings"
-        className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-[var(--text-3)] transition-colors hover:text-[var(--text)]"
+        className="tap grid h-9 w-9 shrink-0 place-items-center rounded-full text-[var(--text-3)] transition-colors hover:text-[var(--text)]"
         style={{ background: 'var(--surface-1)' }}
       >
         <Icon name="settings" size={17} />

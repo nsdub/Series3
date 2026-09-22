@@ -194,7 +194,7 @@ export default function Learn() {
                 <button
                   type="button"
                   onClick={() => markUnread(open.slug)}
-                  className="flex items-center gap-2 text-[15px] font-medium"
+                  className="tap flex items-center gap-2 text-[15px] font-medium"
                   style={{ color: 'var(--good)' }}
                 >
                   <Icon name="check" size={16} strokeWidth={2.6} />

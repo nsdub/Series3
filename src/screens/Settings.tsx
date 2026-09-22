@@ -132,7 +132,7 @@ export default function Settings({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               onClick={() => setConfirmReset(true)}
-              className="text-[15px] font-bold"
+              className="tap text-[15px] font-bold"
               style={{ color: 'var(--bad)' }}
             >
               Erase progress on this device

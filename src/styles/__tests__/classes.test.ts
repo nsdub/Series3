@@ -63,6 +63,23 @@ describe('class names', () => {
     expect(offenders).toEqual([])
   })
 
+  it('gives the small controls a 44px hit area', () => {
+    // Regression: ISSUE-013 — measured at 390x844, the settings gear was
+    // 36x36, the filter chips 33.5 tall and two text buttons 24 tall. The
+    // drawn sizes are deliberate, so the target is grown with a pseudo
+    // element instead; deleting these rules silently shrinks it back.
+    // Found by /qa on 2026-09-22
+    // Report: .gstack/qa-reports/qa-report-series3-2026-09-22.md
+    for (const selector of ['.tap::after', '.pill::after']) {
+      const rule = new RegExp(`\\${selector.replace('::after', '')}::after\\s*\\{([^}]*)\\}`).exec(CSS)
+      expect(rule, `${selector} is not defined`).toBeTruthy()
+      const body = rule![1]!
+      expect(body, `${selector} width`).toMatch(/width:\s*max\(100%,\s*44px\)/)
+      expect(body, `${selector} height`).toMatch(/height:\s*max\(100%,\s*44px\)/)
+      expect(body, `${selector} position`).toMatch(/position:\s*absolute/)
+    }
+  })
+
   it('finds the classes the stylesheet actually defines, so a pass means something', () => {
     expect(OWN_CLASSES.has('btn')).toBe(true)
     expect(OWN_CLASSES.has('sheet')).toBe(true)
