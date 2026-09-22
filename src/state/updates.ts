@@ -1,58 +1,93 @@
 import { useEffect, useState } from 'react'
-import { registerSW } from 'virtual:pwa-register'
 
 /**
  * Keeps a running app up to date without making the reader close it.
  *
  * The service worker only looked for a new version at page load, so an app
  * left open on a phone never noticed one had shipped. This polls while the app
- * runs, and again whenever it comes back to the foreground.
+ * runs, and again whenever it returns to the foreground.
  *
  * When an update is ready it is applied on the next hidden-to-visible
- * transition rather than immediately: reloading someone mid-question is worse
- * than a few minutes on the previous build, and coming back to the app is the
- * one moment a reload costs nothing. A control is offered for taking it sooner.
+ * transition rather than the moment it lands: reloading someone mid-question
+ * is worse than a few minutes on the previous build, and coming back to the
+ * app is the one point at which a reload costs nothing. A control is offered
+ * for taking it sooner.
+ *
+ * The waiting worker is detected directly rather than through a registration
+ * helper's callback. An earlier version relied on that callback, it silently
+ * never fired, and the update sat waiting forever with nothing to say so.
  */
 
 const POLL_MS = 60_000
+const SW_URL = '/sw.js'
 
-let applyUpdate: ((reload?: boolean) => Promise<void>) | null = null
+let registration: ServiceWorkerRegistration | null = null
 let updateReady = false
 const listeners = new Set<(ready: boolean) => void>()
 
-function announce(ready: boolean) {
+function announce(ready: boolean): void {
+  if (updateReady === ready) return
   updateReady = ready
   for (const listener of listeners) listener(ready)
 }
 
-export function startUpdateWatch(): void {
-  if (typeof window === 'undefined') return
+/**
+ * A worker in `waiting` is a build that has downloaded and installed but has
+ * not taken over. That state is the whole signal — no callback needed.
+ */
+function noteWaiting(reg: ServiceWorkerRegistration): void {
+  if (reg.waiting && navigator.serviceWorker.controller) announce(true)
+}
 
-  applyUpdate = registerSW({
-    immediate: true,
-    onNeedRefresh() {
-      announce(true)
-    },
-    onRegisteredSW(_url, registration) {
-      if (!registration) return
-
-      const check = () => {
-        // A failed check is not worth surfacing: the app works, it is just not
-        // the newest build yet, and the next poll will try again.
-        void registration.update().catch(() => undefined)
-      }
-
-      window.setInterval(check, POLL_MS)
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState !== 'visible') return
-        // Back in the foreground: take a waiting update now, since a reload
-        // here interrupts nothing, and otherwise look for a new one.
-        if (updateReady) void applyUpdate?.(true)
-        else check()
-      })
-    },
+function watchForInstall(reg: ServiceWorkerRegistration): void {
+  reg.addEventListener('updatefound', () => {
+    const installing = reg.installing
+    if (!installing) return
+    installing.addEventListener('statechange', () => {
+      if (installing.state === 'installed') noteWaiting(reg)
+    })
   })
+}
+
+export function applyUpdate(): void {
+  const waiting = registration?.waiting
+  if (!waiting) return
+  // The worker only calls skipWaiting in response to this message, which is
+  // what lets the app choose the moment.
+  waiting.postMessage({ type: 'SKIP_WAITING' })
+}
+
+export function startUpdateWatch(): void {
+  if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return
+
+  let reloading = false
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    // The new worker has taken over; the page is now running against assets it
+    // did not load. Reload once.
+    if (reloading) return
+    reloading = true
+    window.location.reload()
+  })
+
+  void navigator.serviceWorker.register(SW_URL).then((reg) => {
+    registration = reg
+    watchForInstall(reg)
+    noteWaiting(reg)
+
+    const check = () => {
+      // A failed check is not worth surfacing: the app works, it is simply not
+      // the newest build yet, and the next poll will try again.
+      void reg.update().then(() => noteWaiting(reg)).catch(() => undefined)
+    }
+
+    window.setInterval(check, POLL_MS)
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return
+      if (updateReady) applyUpdate()
+      else check()
+    })
+  }).catch(() => undefined)
 }
 
 /** True once a new version is installed and waiting to be taken. */
@@ -61,8 +96,9 @@ export function useUpdateReady(): { ready: boolean; apply: () => void } {
 
   useEffect(() => {
     listeners.add(setReady)
+    setReady(updateReady)
     return () => { listeners.delete(setReady) }
   }, [])
 
-  return { ready, apply: () => { void applyUpdate?.(true) } }
+  return { ready, apply: applyUpdate }
 }
