@@ -69,10 +69,10 @@ Simulated or hypothetical results carry a prescribed disclaimer, which must conv
   on actual decision-making
 - The programme was designed **with the benefit of hindsight**
 
-Where a Member has **actual trading results**, NFA restricts presenting hypothetical results:
-a programme with an actual track record may not be promoted with hypothetical results for that
-same programme, and where hypothetical results for a different programme are shown, the Member's
-actual results must be presented at least as prominently. The rationale: a real track
+Where a Member has **actual trading results**, Rule 2-29(c) restricts hypothetical ones: a
+Member with **three months** of actual trading results for a system may not use hypothetical
+results for that system at all, and where hypothetical results for a different programme are
+shown, the Member's actual results must be presented at least as prominently. The rationale: a real track
 record exists, so a simulated one is at best redundant and at worst a way of burying a poor
 record. Hypothetical results may never be shown to a customer who is not an eligible contract
 participant without the disclaimer.
