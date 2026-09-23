@@ -111,6 +111,34 @@ describe('annotateHtml', () => {
   })
 })
 
+describe('annotateHtml and expansions already in the text', () => {
+  /** The rendered text, tags (and so title attributes) removed. */
+  const text = (html: string) => html.replace(/<[^>]+>/g, '')
+
+  it('does not append the expansion when the prose put it before the acronym', () => {
+    const out = annotateHtml('<p><strong>Commodity Trading Advisor (CTA).</strong> Advises. A CTA advises.</p>')
+    expect(text(out)).toBe('Commodity Trading Advisor (CTA). Advises. A CTA advises.')
+    // The later use is the tappable one; the spelled-out use is not.
+    expect(out.match(/data-acronym="CTA"/g)).toHaveLength(1)
+  })
+
+  it('does not append the expansion when the prose put it after the acronym', () => {
+    const out = annotateHtml('<p>The CTA (Commodity Trading Advisor) advises.</p>')
+    expect(text(out)).toBe('The CTA (Commodity Trading Advisor) advises.')
+    expect(out).not.toContain('data-acronym')
+  })
+
+  it('sees an expansion that sits in a different text node', () => {
+    const out = annotateHtml('<p>A <strong>Commodity Pool Operator</strong> (CPO) runs a pool.</p>')
+    expect(text(out)).toBe('A Commodity Pool Operator (CPO) runs a pool.')
+  })
+
+  it('matches the expansion regardless of case', () => {
+    const out = annotateHtml('<p>An exchange for physical (EFP) is an ex-pit trade.</p>')
+    expect(out).not.toContain('(EFP (Exchange for Physical))')
+  })
+})
+
 describe('annotateHtml and headings', () => {
   it('leaves headings untouched', () => {
     const out = annotateHtml('<h2>NFA Compliance Rule 2-9</h2><p>The NFA supervises.</p>')

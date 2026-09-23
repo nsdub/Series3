@@ -89,12 +89,28 @@ export function annotateHtml(html: string): string {
 }
 
 function annotateBody(html: string, seen: Set<string>): string {
+  // The text seen so far, tags stripped, so that an expansion written just
+  // before the acronym is found even when a tag sits between them, as in
+  // "<strong>Commodity Pool Operator</strong> (CPO)".
+  let tail = ''
+
   // Skips anything inside a tag, so attributes and existing markup are safe.
   return html.replace(/>([^<]+)</g, (_match, inner: string) => {
-    const replaced = inner.replace(KNOWN, (token: string) => {
+    const replaced = inner.replace(KNOWN, (token: string, _group: string, offset: number) => {
       const entry = GLOSSARY[token]
       if (!entry) return token
       const title = escapeAttribute(`${entry.term} — ${entry.meaning}`)
+
+      // The author already spelled it out beside the acronym, in either
+      // order: "Commodity Trading Advisor (CTA)" or "CTA (Commodity Trading
+      // Advisor)". Appending the expansion again produced
+      // "Commodity Trading Advisor (CTA (Commodity Trading Advisor))".
+      const before = tail + inner.slice(0, offset)
+      const after = inner.slice(offset + token.length)
+      if (spelledOutBefore(before, entry.term) || spelledOutAfter(after, entry.term)) {
+        seen.add(token)
+        return `<abbr title="${title}">${token}</abbr>`
+      }
 
       // The first use in a section is spelled out in the text, so it needs no
       // affordance and must not be tappable: revealing the expansion again
@@ -115,8 +131,23 @@ function annotateBody(html: string, seen: Set<string>): string {
         `>${token}</abbr>`
       )
     })
+    tail = (tail + inner).slice(-120)
     return `>${replaced}<`
   })
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+/** "…Commodity Trading Advisor (" immediately precedes the token. */
+function spelledOutBefore(before: string, term: string): boolean {
+  return new RegExp(`${escapeRegExp(term)}\\s*\\(\\s*$`, 'i').test(before)
+}
+
+/** " (Commodity Trading Advisor)" immediately follows the token. */
+function spelledOutAfter(after: string, term: string): boolean {
+  return new RegExp(`^\\s*\\(\\s*${escapeRegExp(term)}\\s*\\)`, 'i').test(after)
 }
 
 function escapeAttribute(value: string): string {
