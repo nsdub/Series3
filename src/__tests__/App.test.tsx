@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
 // IndexedDB is absent in jsdom, and these tests are about navigation rather
@@ -222,5 +222,75 @@ describe('the study reader', () => {
     await screen.findByRole('button', { name: /Start the quiz/ })
 
     expect(document.querySelector('.scroll')!.scrollTop).toBe(0)
+  })
+})
+
+describe('the score band on the Exam tab', () => {
+  async function openTheExamTab(user: ReturnType<typeof userEvent.setup>) {
+    renderApp()
+    await user.click(await screen.findByRole('button', { name: /^Exam$/ }))
+    await screen.findByRole('heading', { name: 'The real thing' })
+  }
+
+  // Regression: the band was hidden for the whole tab, and the settings
+  // control lives in it — so the exam intro and the result screen had no way
+  // into Settings, which is the only route to the sync code, the exam date
+  // and the reset.
+  // Found by /qa on 2026-09-22
+  // Report: .gstack/qa-reports/qa-report-series3-2026-09-22.md
+  it('keeps the settings control on the intro screen', async () => {
+    const user = userEvent.setup()
+    await openTheExamTab(user)
+
+    expect(screen.getByRole('button', { name: /settings/i })).toBeTruthy()
+  })
+
+  it('opens Settings from the exam intro screen', async () => {
+    const user = userEvent.setup()
+    await openTheExamTab(user)
+
+    await user.click(screen.getByRole('button', { name: /settings/i }))
+
+    expect(await screen.findByRole('heading', { name: 'Settings' })).toBeTruthy()
+  })
+
+  it('hides it while a sitting is under way', async () => {
+    const user = userEvent.setup()
+    await openTheExamTab(user)
+
+    await user.click(screen.getByRole('button', { name: 'Start' }))
+    await screen.findByRole('group', { name: /answer options/i })
+
+    // A sitting should read like the test centre, not like a game with a
+    // running total beside it.
+    expect(screen.queryByRole('button', { name: /settings/i })).toBeNull()
+    expect(screen.queryByText('Score')).toBeNull()
+  })
+
+  it('brings it back on the result screen', async () => {
+    const user = userEvent.setup()
+    await openTheExamTab(user)
+
+    await user.click(screen.getByRole('button', { name: 'Start' }))
+    await screen.findByRole('group', { name: /answer options/i })
+    await user.click(screen.getByRole('button', { name: 'Submit' }))
+    const dialog = screen.getByRole('dialog', { name: /submit this sitting/i })
+    await user.click(within(dialog).getByRole('button', { name: 'Submit' }))
+    await screen.findByText(/to review/)
+
+    expect(screen.getByRole('button', { name: /settings/i })).toBeTruthy()
+  })
+
+  it('brings it back on the other tabs when a sitting is left behind', async () => {
+    const user = userEvent.setup()
+    await openTheExamTab(user)
+
+    await user.click(screen.getByRole('button', { name: 'Start' }))
+    await screen.findByRole('group', { name: /answer options/i })
+    expect(screen.queryByRole('button', { name: /settings/i })).toBeNull()
+
+    await user.click(screen.getByRole('button', { name: /^Drill$/ }))
+
+    expect(await screen.findByRole('button', { name: /settings/i })).toBeTruthy()
   })
 })

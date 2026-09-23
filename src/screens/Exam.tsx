@@ -18,7 +18,15 @@ type Phase = 'idle' | 'running' | 'review'
  * and the clock runs from the attempt's own start time, so closing the tab
  * ninety minutes in loses nothing and gains no time.
  */
-export default function Exam() {
+interface Props {
+  /**
+   * Told whenever a sitting starts or stops, so the shell can hide the score
+   * band for the duration and show it on the intro and the result.
+   */
+  onRunningChange?: (running: boolean) => void
+}
+
+export default function Exam({ onRunningChange }: Props = {}) {
   const { state, bank, saveAttempt } = useStore()
   const [phase, setPhase] = useState<Phase>('idle')
   const [attemptId, setAttemptId] = useState<string | null>(null)
@@ -81,6 +89,11 @@ export default function Exam() {
     tick()
     return () => window.clearInterval(id)
   }, [running, startedAt, finish])
+
+  useEffect(() => { onRunningChange?.(running) }, [running, onRunningChange])
+  // Leaving the tab unmounts this screen, and a sitting left behind must not
+  // keep the score band hidden on Drill, Progress and Learn.
+  useEffect(() => () => onRunningChange?.(false), [onRunningChange])
 
   function start() {
     setConfirming(null)

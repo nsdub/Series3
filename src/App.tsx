@@ -23,15 +23,27 @@ export default function App() {
   const { ready } = useStore()
   const [screen, setScreen] = useState<Screen>('drill')
   const [settingsOpen, setSettingsOpen] = useState(false)
+  /**
+   * Whether a timed sitting is actually under way, as opposed to the Exam tab
+   * merely being selected.
+   *
+   * The score band was hidden for the whole tab, and the settings control
+   * lives in that band — so the intro screen and the result screen had no way
+   * into Settings at all, and Settings is the only route to the sync code,
+   * the exam date and the reset. Exam reports the distinction rather than App
+   * guessing it from the tab.
+   */
+  const [examRunning, setExamRunning] = useState(false)
   const goToScreen = useTabHistory(screen, setScreen)
   const update = useUpdateReady()
   useBackDismiss(settingsOpen, () => setSettingsOpen(false))
 
   if (!ready) return <div className="grid h-full place-items-center"><Loading /></div>
 
-  // A timed sitting hides the score band: it should feel like the test centre,
-  // not like a game with a running total.
-  const inExam = screen === 'exam'
+  // A sitting under way hides the score band: it should feel like the test
+  // centre, not like a game with a running total. The tab's other two screens
+  // keep it.
+  const inExam = screen === 'exam' && examRunning
 
   return (
     <div className="flex h-full flex-col overflow-hidden">
@@ -57,7 +69,7 @@ export default function App() {
 
       {screen === 'drill' ? <Drill /> : null}
       {screen === 'progress' ? <Progress /> : null}
-      {screen === 'exam' ? <Exam /> : null}
+      {screen === 'exam' ? <Exam onRunningChange={setExamRunning} /> : null}
       {screen === 'learn' ? (
         <Suspense fallback={<Loading />}><Learn /></Suspense>
       ) : null}
