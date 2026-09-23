@@ -12,8 +12,9 @@ mechanics rather than its spirit.
 
 ## What counts as promotional material
 
-Broader than "advertising". It includes any written or electronic communication distributed or
-made available to more than one person:
+Broader than "advertising". Rule 2-29(i) defines it by medium and standardisation: any
+**standardised** communication, in any medium, **disseminated or directed to the public** about a
+commodity interest account, agreement or transaction, including:
 
 - Advertisements in any medium — print, radio, television, internet
 - Websites and social media content
@@ -23,8 +24,9 @@ made available to more than one person:
 - Performance tables and track records
 - Reprints of articles about the Member, once the Member distributes them
 
-A genuinely individual letter to one customer is **not** promotional material. The moment the same
-text goes to a second person, it is. And Rule 2-29 reaches further than promotional material:
+A genuinely individual letter to one customer is **not** promotional material, because it is not
+standardised. The same text sent as a form letter is. And Rule 2-29 reaches further than
+promotional material:
 its general prohibitions apply to **any communication with the public**, including a one-off
 phone call.
 
@@ -103,9 +105,10 @@ to file all material.
 ## Record retention
 
 Copies of all promotional material, together with the **written approval record** and documentation
-supporting any statistical or performance claim, must be kept under **CFTC Regulation 1.31**:
-**five years**, with the first **two years readily accessible**. The clock runs from the **date of
-last use**, not the date of creation.
+supporting any statistical or performance claim, must be kept for **five years** from the **date of
+last use** (Rule 2-29(f)), in the form Regulation 1.31 requires: electronic records **readily
+accessible for the whole period**, paper-only records readily accessible for the first **two
+years**.
 
 ## Forex and pools
 

@@ -52,8 +52,8 @@ if the customer appears poorly suited to futures trading.
 What a Member may never do is **misrepresent risk**, guarantee against loss, or use a high-pressure
 approach. The protection is informational, not paternalistic.
 
-For an **active individual customer**, the firm must periodically attempt to verify and update the
-2-30 information.
+For an **active individual customer**, the carrying FCM must contact the customer at least
+annually to verify that the 2-30 information remains materially accurate.
 
 > [!GOTCHA] Disclose, then open — do not refuse
 > A retired teacher with a modest income wants to trade crude oil. The right answer is never
@@ -72,8 +72,8 @@ Requirements, each independently examinable:
 - **Written authorisation** from the customer — a power of attorney or equivalent instrument.
   Verbal authorisation is never sufficient.
 - The Associate exercising discretion must have been **continuously registered for at least two
-  years** and have worked in that registered capacity for that period. NFA may **waive** this on a
-  showing of equivalent experience.
+  years** and have worked in that registered capacity for that period. A Member may apply to NFA's
+  Member Oversight Department for a **waiver**, decided by a three-member panel.
 - The two-year requirement **does not apply to a registered CTA** exercising discretion under its
   advisory agreement.
 - Discretionary accounts must be **reviewed frequently by a supervisory employee** other than the
@@ -82,8 +82,10 @@ Requirements, each independently examinable:
 - Every discretionary order must be **marked as such** on the order ticket.
 
 **Time and price discretion** is narrower and is not "discretion" in this sense: a customer who
-orders "buy one December corn, you pick the moment today" has given a day-limited instruction, not
-trading authority. It needs no written power of attorney and lapses at the end of the session.
+orders "buy one December corn, you pick the moment" has specified the contract and the quantity and
+left only the timing and price to the broker. Rule 2-8(a) says expressly that it needs **no
+written authorisation**. Discretion over **what** to trade or **how much** is what requires the
+power of attorney.
 
 > [!TESTED] Two years registered, in writing, reviewed
 > The discretionary-account question has three moving parts and the exam varies which one is
@@ -94,8 +96,9 @@ trading authority. It needs no written power of attorney and lapses at the end o
 
 ## Orders and allocation
 
-Order tickets must be time-stamped on receipt and on execution, and must record account
-identification, order type, quantity, contract, and whether the order is to open or close.
+Order tickets must be time-stamped to the nearest minute on receipt and again on execution, and
+must record the **account identification** and an **order number** (Regulation 1.35(b)); exchange
+rules add the side, contract, month, quantity and order type.
 
 **Bunched orders** — a single order entered for multiple accounts — are permitted where the
 allocation methodology is established **before** the order is placed, is fair and equitable over
@@ -115,13 +118,14 @@ customer sign a release that waives their right to arbitration or reparations is
 
 ## Transferring an account — Rule 2-27
 
-A customer may direct that their account be transferred to another firm. The carrying Member must
-transfer promptly, and may not delay the transfer to retain the business or to press the customer
-to reconsider. Open positions and the funds supporting them move together; the Member may retain
-only what is genuinely needed to secure positions still open at the transferring firm.
+On a customer's **signed instruction** naming the receiving Member, the carrying Member must
+**confirm all balances and open positions** to the receiving Member within **two business days**,
+and **effect the transfer** within **three business days** after that, or such further time as due
+diligence requires. The rule applies only to transfers the customer requests, and a Member may not
+sit on the account to retain the business.
 
-Rule **2-11** carries the general customer account obligations, including that a Member deal fairly
-with the customer whose account it carries.
+Rule 2-11 is a single sentence: an FCM that is not a member of a contract market may not carry
+customer accounts without prior notice to NFA.
 
 ## Cost disclosure
 

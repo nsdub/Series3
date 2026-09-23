@@ -58,7 +58,7 @@
         "$100.00"
       ],
       "answer": 0,
-      "explanation": "$1,000,000 x 0.0001 x (3/12) = $25.00 per basis point. The minimum fluctuation of half a basis point is therefore $12.50.",
+      "explanation": "$1,000,000 x 0.0001 x (3/12) = $25.00 per basis point. The minimum fluctuation is a quarter basis point ($6.25) in the nearest month and half a basis point ($12.50) in other months.",
       "citation": "CME contract specifications",
       "difficulty": 2
     },
@@ -226,7 +226,7 @@
         "Price multiplied by contract size"
       ],
       "answer": 0,
-      "explanation": "Tick value = contract size x tick size. A question involving an unfamiliar contract expects this multiplication rather than recall of a table.",
+      "explanation": "Tick value = contract size x minimum price fluctuation. For corn: 5,000 bushels x $0.0025 = $12.50.",
       "citation": "Exchange contract specifications",
       "difficulty": 1
     },
@@ -556,6 +556,51 @@
       "explanation": "Only clearing members face the clearing organisation directly. A non-clearing member trades but clears through a clearing member, which carries its positions and stands behind them — which is why a customer's chain runs customer to FCM to clearing member to clearinghouse.",
       "citation": "Clearing organisation rules",
       "difficulty": 2
+    },
+    {
+      "id": "mk.contract.040",
+      "format": "mc",
+      "prompt": "A short delivers a grade that the exchange lists at a premium to the basis grade. The long:",
+      "options": [
+        "Pays the settlement price plus the exchange-set premium",
+        "Pays the settlement price only",
+        "May refuse the delivery",
+        "Pays the cash price on delivery day"
+      ],
+      "answer": 0,
+      "explanation": "Delivery is invoiced at the settlement price adjusted by the exchange-set premium or discount for the grade and location delivered.",
+      "citation": "Exchange delivery rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.041",
+      "format": "mc",
+      "prompt": "When a contract enters its spot month, an exchange typically:",
+      "options": [
+        "Reduces speculative position limits and may remove daily price limits",
+        "Doubles the tick size",
+        "Prohibits offset",
+        "Requires all longs to take delivery"
+      ],
+      "answer": 0,
+      "explanation": "Spot-month position limits are lower to prevent squeezes, and price limits are often removed so futures can converge with cash.",
+      "citation": "Exchange rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.042",
+      "format": "mc",
+      "prompt": "Options on a physically delivered futures contract normally stop trading:",
+      "options": [
+        "Before the underlying futures contract's first notice day",
+        "On the same day as the futures contract",
+        "After the futures contract expires",
+        "On the first day of the delivery month"
+      ],
+      "answer": 0,
+      "explanation": "Options on futures expire in the month preceding the futures delivery month so that any resulting futures position exists before the delivery process begins.",
+      "citation": "Exchange options rules",
+      "difficulty": 3
     }
   ]
 }

@@ -118,7 +118,7 @@
         "$10 plus exchange fees per side"
       ],
       "answer": 0,
-      "explanation": "A round turn covers the complete open and close. It is not per side, and exam questions frequently include a round-turn charge that must be deducted from gross P&L.",
+      "explanation": "A round turn covers both the opening and closing transaction, $10 in total. It is deducted from gross profit to reach net profit.",
       "citation": "Industry commission conventions",
       "difficulty": 2
     },
@@ -140,16 +140,16 @@
     {
       "id": "mk.speculating.010",
       "format": "mc",
-      "prompt": "Pyramiding refers to:",
+      "prompt": "A customer is long December corn at $4.50 and wants to limit the loss if the market falls. The broker should enter a:",
       "options": [
-        "Adding to a winning position, conventionally in decreasing increments",
-        "Averaging down on a losing position",
-        "Spreading across multiple commodities",
-        "Rolling a position to a later month"
+        "Sell stop below $4.50",
+        "Buy stop above $4.50",
+        "Sell limit above $4.50",
+        "Buy MIT below $4.50"
       ],
       "answer": 0,
-      "explanation": "Pyramiding increases exposure as the position works, which also raises the average entry on a long and enlarges the position precisely when it is already large.",
-      "citation": "Trading conventions",
+      "explanation": "A sell stop placed below the market becomes a market order if the price falls to the stop, offsetting the long. A sell limit above the market would take profit, not protect against loss.",
+      "citation": "Exchange order types",
       "difficulty": 2
     },
     {
@@ -258,15 +258,6 @@
       "difficulty": 3
     },
     {
-      "id": "mk.speculating.018",
-      "format": "tf",
-      "prompt": "A futures trader who computes P&L by ticks and by price difference should get the same answer.",
-      "answer": 0,
-      "explanation": "True. Counting ticks and multiplying by tick value must equal the price difference multiplied by contract size. The two methods agreeing is the fastest available check on an arithmetic slip.",
-      "citation": "Standard futures calculations",
-      "difficulty": 2
-    },
-    {
       "id": "mk.speculating.019",
       "format": "mc",
       "prompt": "A trader long 2 three-month SOFR contracts sees the rate implied by the price fall by 12 basis points in their favour. The result is:",
@@ -314,17 +305,17 @@
     {
       "id": "mk.speculating.022",
       "format": "mc",
-      "prompt": "Which sequence correctly orders the steps for a futures P&L calculation?",
+      "prompt": "A trader sells 1 T-Bond futures at 115-00 with initial margin of $4,000 and buys it back at 113-16. Return on margin is:",
       "options": [
-        "Identify direction, count the move, multiply by contract size or tick value, multiply by contracts",
-        "Multiply by contracts, then identify direction",
-        "Compute return on margin, then direction",
-        "Deduct commissions, then determine direction"
+        "37.5%",
+        "18.75%",
+        "75%",
+        "1.5%"
       ],
       "answer": 0,
-      "explanation": "Fixing the direction first prevents the sign error that is the most common and most costly mistake. The arithmetic follows from there.",
+      "explanation": "The fall of 1-16 is 48/32 × $31.25 = $1,500 in the short's favour. $1,500 / $4,000 = 37.5%.",
       "citation": "Standard futures calculations",
-      "difficulty": 2
+      "difficulty": 3
     },
     {
       "id": "mk.speculating.023",
@@ -469,6 +460,21 @@
       "explanation": "A $6.50 move on a 100 ton contract is $650 per contract, and three contracts gives $1,950.",
       "citation": "CBOT contract specifications",
       "difficulty": 3
+    },
+    {
+      "id": "mk.speculating.033",
+      "format": "mc",
+      "prompt": "A speculator expects the Federal Reserve to raise short-term interest rates sharply. The appropriate trade is to:",
+      "options": [
+        "Sell 3-month SOFR futures",
+        "Buy 3-month SOFR futures",
+        "Buy T-Bill futures",
+        "Buy stock index futures"
+      ],
+      "answer": 0,
+      "explanation": "Short-term rate futures are priced at 100 minus the rate, so rising rates mean falling prices; a bearish view is expressed by selling.",
+      "citation": "Trading conventions",
+      "difficulty": 2
     }
   ]
 }

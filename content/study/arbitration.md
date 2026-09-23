@@ -44,10 +44,11 @@ Arbitration Rules**. Key features of customer arbitration:
   may not waive the right to reparations. An agreement that fails any of these is unenforceable.
 - The Member pays the arbitration fees where the customer requests it and the claim is not
   frivolous.
-- **Panel composition** depends on claim size. Claims of **$50,000 or less** are decided by a
-  single arbitrator on the written submissions unless a party requests a hearing. Larger claims
-  get a hearing; claims above **$100,000** get a three-member panel. A customer may require that
-  the panel's majority be **non-Members** — people outside the industry.
+- **Panel composition** depends on claim size (Code Section 4). Claims of **$150,000 or less** get
+  **one arbitrator**; above $150,000, **three**. Claims of **$50,000 or less** are decided in a
+  **summary proceeding on the written submissions** (Section 10), with an oral hearing available at
+  a customer's request for claims above $25,000. A customer may require that the chairperson and a
+  majority of the panel be **unconnected with any NFA Member** — people outside the industry.
 - Awards are **final and binding**, with very narrow judicial review, and a Member that fails to
   pay an award is subject to NFA discipline.
 
@@ -74,9 +75,9 @@ fails to pay a reparations award has its registration **suspended** automaticall
 
 - Complaints must be forwarded promptly to supervisory personnel and recorded.
 - The firm keeps a **complaint file** subject to the Regulation 1.31 retention periods.
-- A firm may settle a complaint, but may **not** condition settlement on the customer waiving the
-  right to arbitration or reparations, and may not require a customer to keep the settlement
-  secret from NFA.
+- A firm may settle a complaint on confidential terms, but may **not** require the customer to
+  agree not to provide information to or cooperate with NFA (Interpretive Notice 9014). A
+  pre-dispute agreement may not waive the right to reparations at all.
 - A complaint alleging fraud or a rule violation may need to be reported to NFA; concealing a
   pattern of complaints is itself a supervision failure under Rule 2-9.
 - Rule **2-13** requires Members to handle complaints in accordance with their written procedures,

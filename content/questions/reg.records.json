@@ -7,29 +7,29 @@
       "format": "mc",
       "prompt": "Under CFTC Regulation 1.31, required records must be retained for how long?",
       "options": [
-        "Five years, readily accessible during the first two",
+        "Five years; paper records readily accessible for the first two, electronic records readily accessible throughout",
         "Three years, readily accessible during the first year",
         "Seven years in all cases",
         "Two years, all readily accessible"
       ],
       "answer": 0,
-      "explanation": "Regulation 1.31 requires five-year retention with the first two years readily accessible. The two-tier structure is examined directly.",
-      "citation": "CFTC Regulation 1.31",
+      "explanation": "Regulation 1.31(b)(3) and (b)(4): records are kept for five years from creation. Records created and kept only on paper must be readily accessible for the first two years; electronic records must be readily accessible for the whole five-year period.",
+      "citation": "CFTC Regulation 1.31(b)",
       "difficulty": 1
     },
     {
       "id": "reg.records.002",
       "format": "mc",
-      "prompt": "'Readily accessible' under Regulation 1.31 means records must be:",
+      "prompt": "Under Regulation 1.31, a firm's electronic regulatory records must be readily accessible for:",
       "options": [
-        "Retrievable promptly on demand for inspection during the first two years",
-        "Stored on the firm's premises for five years",
-        "Available in paper form only",
-        "Filed with NFA annually"
+        "The entire five-year retention period",
+        "The first two years only",
+        "The first year only",
+        "Only while the account is open"
       ],
       "answer": 0,
-      "explanation": "During years one and two records must be retrievable promptly for inspection by NFA or the CFTC. In years three through five they must be retained but may be in longer-term storage.",
-      "citation": "CFTC Regulation 1.31",
+      "explanation": "Regulation 1.31(b)(4) requires electronic regulatory records to be readily accessible for the duration of the retention period, and 1.31(d)(3) requires them to be produced promptly on request in the form and medium requested. The two-year readily-accessible tier applies only to records kept exclusively on paper.",
+      "citation": "CFTC Regulation 1.31(b)(4) and (d)(3)",
       "difficulty": 2
     },
     {
@@ -102,21 +102,6 @@
       "difficulty": 2
     },
     {
-      "id": "reg.records.008",
-      "format": "mc",
-      "prompt": "Reaching the CFTC's reportable level in a contract:",
-      "options": [
-        "Triggers reporting obligations but is not itself a violation",
-        "Is a violation of the speculative position limit",
-        "Requires immediate liquidation of the excess",
-        "Converts the account to a hedge account"
-      ],
-      "answer": 0,
-      "explanation": "Reportable levels and position limits are different thresholds. Reaching a reportable level triggers reporting; exceeding a position limit without an exemption is the violation. Confusing the two is a common exam trap.",
-      "citation": "CFTC Parts 15-19 and Part 150",
-      "difficulty": 2
-    },
-    {
       "id": "reg.records.009",
       "format": "mc",
       "prompt": "Which form identifies the owner and controller of a reportable account?",
@@ -160,14 +145,14 @@
       "format": "mc",
       "prompt": "Records may be kept electronically provided they are:",
       "options": [
-        "Accurate, accessible, and convertible into legible form",
+        "Kept in a form that ensures their authenticity and reliability and can be produced promptly in the form the CFTC requests",
         "Printed and countersigned monthly",
         "Stored on premises owned by the Member",
         "Duplicated in paper form for the first two years"
       ],
       "answer": 0,
-      "explanation": "Electronic recordkeeping is permitted where the records are accurate, accessible, and capable of being produced in legible form for inspection.",
-      "citation": "CFTC Regulation 1.31",
+      "explanation": "Regulation 1.31(c)(2) requires electronic records to be kept in systems that ensure their authenticity and reliability, and 1.31(d)(3) requires production promptly, in the form and medium requested. The older test of accurate, accessible and convertible to legible form was replaced in 2017.",
+      "citation": "CFTC Regulation 1.31(c)(2) and (d)(3)",
       "difficulty": 2
     },
     {
@@ -191,22 +176,7 @@
       "prompt": "Failure to keep current books and records is itself a violation, independent of any capital deficiency.",
       "answer": 0,
       "explanation": "True. The recordkeeping obligation stands on its own. A firm with ample capital that cannot produce current books has violated the rules regardless of its financial condition.",
-      "citation": "CFTC Regulations 1.18 and 1.31",
-      "difficulty": 2
-    },
-    {
-      "id": "reg.records.015",
-      "format": "mc",
-      "prompt": "The Commitments of Traders report is compiled from:",
-      "options": [
-        "Large-trader position data reported to the CFTC",
-        "Voluntary surveys of retail brokers",
-        "Exchange volume statistics only",
-        "NFA membership filings"
-      ],
-      "answer": 0,
-      "explanation": "The COT report is built from reportable position data. It splits open interest into reportable and non-reportable, and reportable positions into commercial and non-commercial categories.",
-      "citation": "CFTC Parts 15-19",
+      "citation": "CFTC Regulations 1.12(c), 1.18 and 1.31",
       "difficulty": 2
     },
     {
@@ -221,7 +191,7 @@
       ],
       "answer": 0,
       "explanation": "Complaint records are required records and follow the standard 1.31 retention periods.",
-      "citation": "CFTC Regulation 1.31; NFA Compliance Rule 2-9",
+      "citation": "NFA Interpretive Notice 9019; CFTC Regulation 1.31",
       "difficulty": 2
     },
     {
@@ -242,10 +212,10 @@
     {
       "id": "reg.records.018",
       "format": "mc",
-      "prompt": "An order ticket must record whether the order:",
+      "prompt": "Under Regulation 1.35, the written record of a customer order must include:",
       "options": [
         "The account identification and the date and time, to the nearest minute, the order was received",
-        "Was recommended or unsolicited by the AP's own judgement",
+        "Whether the order was solicited or unsolicited",
         "The customer's net worth",
         "Is for a profitable or losing account"
       ],
@@ -264,21 +234,6 @@
       "difficulty": 3
     },
     {
-      "id": "reg.records.020",
-      "format": "mc",
-      "prompt": "The primary regulatory purpose of the large-trader reporting system is:",
-      "options": [
-        "Market surveillance",
-        "Tax collection",
-        "Setting margin levels",
-        "Publishing a sentiment indicator for traders"
-      ],
-      "answer": 0,
-      "explanation": "The system exists for market surveillance — identifying concentrations that could threaten market integrity. Traders read the resulting COT report as a sentiment gauge, but that is a by-product, not the purpose.",
-      "citation": "CFTC Parts 15-19",
-      "difficulty": 2
-    },
-    {
       "id": "reg.records.021",
       "format": "mc",
       "prompt": "NFA Compliance Rule 2-10 requires Members to:",
@@ -294,13 +249,73 @@
       "difficulty": 2
     },
     {
-      "id": "reg.records.022",
-      "format": "tf",
-      "prompt": "A recordkeeping failure can be disciplined by NFA under its own rule without the CFTC bringing an action.",
+      "id": "reg.records.023",
+      "format": "mc",
+      "prompt": "The number of contracts at or above which a futures position becomes reportable to the CFTC is fixed by:",
+      "options": [
+        "The CFTC, commodity by commodity, in Regulation 15.03",
+        "The FCM carrying the account",
+        "NFA in its Financial Requirements",
+        "The trader, on Form 40"
+      ],
       "answer": 0,
-      "explanation": "True. Rule 2-10 gives NFA an independent basis to act on a recordkeeping failure, alongside whatever CFTC regulation the same failure breaches.",
-      "citation": "NFA Compliance Rule 2-10",
-      "difficulty": 3
+      "explanation": "Regulation 15.00(p) defines a reportable position as any open contract position that at the close of the market on any business day equals or exceeds the quantity specified in Regulation 15.03, and 15.03(b) sets that number commodity by commodity. The threshold belongs to the Commission, not to the carrying firm or the trader.",
+      "citation": "CFTC Regulations 15.00(p) and 15.03(b)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.records.024",
+      "format": "mc",
+      "prompt": "An FCM's daily large-trader report of positions in its special accounts must reach the CFTC no later than:",
+      "options": [
+        "9 a.m. on the business day following the day the report covers",
+        "The close of business on the day the report covers",
+        "Five business days after month end",
+        "Noon on the following Friday"
+      ],
+      "answer": 0,
+      "explanation": "Regulation 17.00(a)(1) requires each FCM, clearing member and foreign broker to report for each business day every special account it carries, showing each position as of the close of market. Regulation 17.02(a) requires the report by approved electronic transmission not later than 9 a.m. on the following business day.",
+      "citation": "CFTC Regulations 17.00(a)(1) and 17.02(a)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.records.025",
+      "format": "mc",
+      "prompt": "A grain elevator holds a bona fide hedge position in wheat futures that is at the reporting level. Its FCM:",
+      "options": [
+        "Must include the account in its daily report, because reportability depends on position size, not on purpose",
+        "May omit the account, because hedge positions are exempt from large-trader reporting",
+        "Must report the position weekly rather than daily",
+        "Must report only if the position also exceeds the speculative limit"
+      ],
+      "answer": 0,
+      "explanation": "Regulation 15.00(p) defines a reportable position by quantity alone, 15.00(r) makes any account holding one a special account, and 17.00(a)(1) requires the FCM to report every special account for each business day. None of these provisions distinguishes hedging from speculative positions.",
+      "citation": "CFTC Regulations 15.00(p), 15.00(r) and 17.00(a)(1)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.records.026",
+      "format": "tf",
+      "prompt": "A trader with a reportable futures position who uses that position to hedge must also keep books and records of the cash commodity positions and commercial activities being hedged.",
+      "answer": 0,
+      "explanation": "True. Regulation 18.05(b) requires every trader who owns, holds or controls a reportable position to keep books and records showing all positions and transactions in the cash commodity, its products and byproducts, and all commercial activities hedged in the contract in which it is reportable. The reporting rules reach hedgers and speculators alike.",
+      "citation": "CFTC Regulation 18.05(b)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.records.027",
+      "format": "mc",
+      "prompt": "An independent introducing broker must file Form 1-FR-IB:",
+      "options": [
+        "Semiannually, as of the middle and the close of its fiscal year",
+        "Monthly, as of the close of each month",
+        "Annually, as of the close of its fiscal year",
+        "Only when NFA requests it"
+      ],
+      "answer": 0,
+      "explanation": "Regulation 1.10(b)(2)(i) requires an IB not operating under a guarantee agreement to file Form 1-FR-IB semiannually, as of the middle and the close of each fiscal year, within 17 business days of the report date. An FCM files Form 1-FR-FCM monthly under 1.10(b)(1)(i), plus a certified year-end report.",
+      "citation": "CFTC Regulation 1.10(b)",
+      "difficulty": 2
     }
   ]
 }

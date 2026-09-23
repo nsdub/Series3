@@ -19,18 +19,12 @@
     },
     {
       "id": "mk.spreads.002",
-      "format": "mc",
-      "prompt": "The general rule governing every spread is:",
-      "options": [
-        "The spreader profits when the long leg gains relative to the short leg",
-        "The spreader profits when both legs rise",
-        "The spreader profits when volatility falls",
-        "The spreader profits when the nearby rises"
-      ],
+      "format": "tf",
+      "prompt": "A spreader profits whenever the long leg gains relative to the short leg, even if both legs fall in price.",
       "answer": 0,
-      "explanation": "This single sentence resolves every spread question in any market shape, without memorising bull and bear tables. The trader wants to own the leg that strengthens.",
+      "explanation": "True. The spread trader is exposed to the difference between the legs, not the direction of the market.",
       "citation": "Market structure principles",
-      "difficulty": 2
+      "difficulty": 1
     },
     {
       "id": "mk.spreads.003",
@@ -106,21 +100,6 @@
       "explanation": "The crack spread trades crude against refined products such as petrol and heating oil, capturing the refining margin.",
       "citation": "Market structure principles",
       "difficulty": 1
-    },
-    {
-      "id": "mk.spreads.008",
-      "format": "mc",
-      "prompt": "The spark spread represents:",
-      "options": [
-        "The margin between natural gas and electricity",
-        "The margin between crude and petrol",
-        "The difference between two delivery months of natural gas",
-        "The cost of storing natural gas"
-      ],
-      "answer": 0,
-      "explanation": "The spark spread is the power generator's margin: the value of electricity produced less the cost of the natural gas used to produce it.",
-      "citation": "Market structure principles",
-      "difficulty": 2
     },
     {
       "id": "mk.spreads.009",
@@ -241,7 +220,7 @@
         "The deferred rises above the nearby"
       ],
       "answer": 0,
-      "explanation": "The bull spread is still long nearby / short deferred. In an inverted market the nearby already carries the premium, so the long leg gains on the short leg when that premium widens. There is no arbitrage bound on the inversion, which is why the general rule (the long leg must gain on the short leg) is safer than memorising narrow/widen tables.",
+      "explanation": "The long leg is the nearby, which already trades at a premium. The spread gains when that premium widens. There is no full-carry cap on an inversion.",
       "citation": "Market structure principles",
       "difficulty": 3
     },
@@ -345,21 +324,6 @@
       "difficulty": 2
     },
     {
-      "id": "mk.spreads.025",
-      "format": "mc",
-      "prompt": "When computing a spread result, the leg-by-leg method and the spread-difference method:",
-      "options": [
-        "Must always agree; disagreement means a leg has the wrong sign",
-        "Often differ by the carrying charge",
-        "Are alternatives that can legitimately differ",
-        "Apply only to intramarket spreads"
-      ],
-      "answer": 0,
-      "explanation": "Both measure the same thing. Reconciling them is the fastest way to catch a sign error under exam time pressure, which is the most common spread mistake.",
-      "citation": "Standard futures market convention",
-      "difficulty": 2
-    },
-    {
       "id": "mk.spreads.026",
       "format": "mc",
       "prompt": "A trader expects immediate supply to tighten while deferred supply remains ample. The appropriate calendar spread is:",
@@ -401,15 +365,15 @@
     {
       "id": "mk.spreads.029",
       "format": "mc",
-      "prompt": "The gross processing margin that the crush spread is designed to capture is:",
+      "prompt": "The gross processing margin captured by the soybean crush spread is:",
       "options": [
         "The combined value of meal and oil less the cost of the soybeans",
         "The cost of the soybeans less the combined value of meal and oil",
         "The difference between old-crop and new-crop soybeans",
-        "The storage cost of soybeans between two delivery months"
+        "The storage cost between two delivery months"
       ],
       "answer": 0,
-      "explanation": "The soybean processor buys beans and sells meal and oil, so its margin is the combined product value less the bean cost. The crush spread gives a futures position in that relationship. Note that the labels 'buying' and 'selling' the crush are used inconsistently across sources, so reason from the economics — which leg is the input and which the output — rather than from the name.",
+      "explanation": "The processor buys beans and sells meal and oil, so the margin is product value minus bean cost.",
       "citation": "Market structure principles",
       "difficulty": 3
     },
@@ -571,6 +535,51 @@
       "explanation": "Six cents on a 5,000 bushel contract is $300 per spread, and five spreads gives $1,500.",
       "citation": "Standard futures market convention",
       "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.041",
+      "format": "mc",
+      "prompt": "Buying March corn and selling July corn on the same exchange is a(n):",
+      "options": [
+        "Inter-delivery spread",
+        "Intermarket spread",
+        "Intercommodity spread",
+        "Arbitrage"
+      ],
+      "answer": 0,
+      "explanation": "Two delivery months of the same commodity on the same exchange is an inter-delivery, intramarket, or calendar spread.",
+      "citation": "Market structure principles",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.spreads.042",
+      "format": "mc",
+      "prompt": "May corn is $4.40 and July corn is $4.60, and 20 cents is full carry. A trader who buys May and sells July has:",
+      "options": [
+        "Limited risk, because the July premium cannot exceed full carry",
+        "Unlimited risk",
+        "No risk",
+        "Risk limited to the initial margin"
+      ],
+      "answer": 0,
+      "explanation": "Arbitrage caps the deferred premium at full carry, so the spread can widen little further against this position, while an inversion could make it profit without limit.",
+      "citation": "Market structure principles",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.spreads.043",
+      "format": "mc",
+      "prompt": "A trader buys 1 July soybeans at $13.10 and sells 1 November soybeans at $12.70. The spread is closed with July at $13.00 and November at $12.75. The result is:",
+      "options": [
+        "A loss of $750",
+        "A profit of $750",
+        "A loss of $250",
+        "A profit of $250"
+      ],
+      "answer": 0,
+      "explanation": "Long July lost $0.10 and short November lost $0.05, a net $0.15 loss × 5,000 bushels = $750.",
+      "citation": "Standard futures calculations",
+      "difficulty": 3
     }
   ]
 }

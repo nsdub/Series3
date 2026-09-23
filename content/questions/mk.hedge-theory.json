@@ -35,17 +35,17 @@
     {
       "id": "mk.hedge-theory.003",
       "format": "mc",
-      "prompt": "The mnemonic that reliably resolves hedge direction is:",
+      "prompt": "A feedlot operator has cattle on feed that will be sold in three months. To hedge, the operator should:",
       "options": [
-        "Hedge the position you do not yet have — sell later means sell futures now",
-        "Always sell futures",
-        "Hedgers are always long",
-        "Match the futures month to the cash month"
+        "Sell live cattle futures",
+        "Buy live cattle futures",
+        "Buy feeder cattle futures",
+        "Sell corn futures"
       ],
       "answer": 0,
-      "explanation": "If you will sell the commodity later, sell futures. If you will buy it later, buy futures. Stating the direction before computing size prevents the most expensive error in the topic.",
+      "explanation": "The operator will sell cattle later and fears a price decline, so the hedge is to sell live cattle futures — a short hedge.",
       "citation": "Hedging theory",
-      "difficulty": 2
+      "difficulty": 1
     },
     {
       "id": "mk.hedge-theory.004",
@@ -92,7 +92,7 @@
       ],
       "answer": 0,
       "explanation": "A farmer hedging an unplanted crop or a processor hedging an order not yet won is hedging anticipatorily. It qualifies as bona fide hedging provided the anticipated position is genuine.",
-      "citation": "CFTC Regulation 150.1 (formerly 150.1 (formerly 1.3(z)))",
+      "citation": "CFTC Regulation 150.1 (bona fide hedging, formerly 1.3(z))",
       "difficulty": 2
     },
     {
@@ -111,21 +111,6 @@
       "difficulty": 2
     },
     {
-      "id": "mk.hedge-theory.009",
-      "format": "mc",
-      "prompt": "Selective hedging means:",
-      "options": [
-        "Hedging only part of the exposure or lifting a hedge on a market view, which reintroduces speculation",
-        "Using only options to hedge",
-        "Hedging only in normal markets",
-        "Hedging with the nearby month only"
-      ],
-      "answer": 0,
-      "explanation": "A hedge placed and lifted on a price opinion is a directional bet on timing. The pure hedge maintains the offset regardless of view.",
-      "citation": "Hedging theory",
-      "difficulty": 2
-    },
-    {
       "id": "mk.hedge-theory.010",
       "format": "mc",
       "prompt": "Over-hedging is:",
@@ -137,23 +122,8 @@
       ],
       "answer": 0,
       "explanation": "The excess beyond the cash position is a speculative position and is not entitled to hedge margin or position-limit treatment.",
-      "citation": "Hedging theory; CFTC Regulation 150.1 (formerly 150.1 (formerly 1.3(z)))",
+      "citation": "Hedging theory; CFTC Regulation 150.1 (bona fide hedging, formerly 1.3(z))",
       "difficulty": 2
-    },
-    {
-      "id": "mk.hedge-theory.011",
-      "format": "mc",
-      "prompt": "The economic rationale for allowing a bona fide hedger to exceed speculative position limits is that:",
-      "answer": 0,
-      "explanation": "Position limits exist to prevent a single trader accumulating a position large enough to distort the market. A hedger's position is tied to a genuine cash-market exposure, so it does not carry that risk — which is why the exemption exists and why demonstrating the cash position is a condition of it.",
-      "citation": "CEA Section 4a(c); CFTC Part 150",
-      "difficulty": 2,
-      "options": [
-        "The futures position offsets a real cash exposure, so it lacks the manipulative potential the limit addresses",
-        "Hedgers pay higher commissions and so earn the privilege",
-        "Hedgers are always larger firms than speculators",
-        "Hedgers trade only in the deferred months"
-      ]
     },
     {
       "id": "mk.hedge-theory.012",
@@ -201,21 +171,6 @@
       "difficulty": 2
     },
     {
-      "id": "mk.hedge-theory.015",
-      "format": "mc",
-      "prompt": "In June a farmer sells December corn at $4.50. In October cash is $4.00 and futures $4.10. The farmer's effective price is:",
-      "options": [
-        "$4.40",
-        "$4.00",
-        "$4.50",
-        "$4.10"
-      ],
-      "answer": 0,
-      "explanation": "Cash sale of $4.00 plus a futures gain of $0.40 gives $4.40. Equivalently, the initial futures price of $4.50 plus the ending basis of minus $0.10.",
-      "citation": "Hedging theory",
-      "difficulty": 2
-    },
-    {
       "id": "mk.hedge-theory.016",
       "format": "mc",
       "prompt": "In the same hedge, had corn risen to $5.00 cash and $5.00 futures, the farmer's effective price would be approximately:",
@@ -251,7 +206,7 @@
       ],
       "answer": 0,
       "explanation": "Claiming hedge treatment without a cash position misrepresents the account to obtain lower margin and position-limit relief to which the trader is not entitled.",
-      "citation": "CFTC Regulation 150.1 (formerly 150.1 (formerly 1.3(z)))",
+      "citation": "CFTC Regulation 150.1 (bona fide hedging, formerly 1.3(z))",
       "difficulty": 2
     },
     {
@@ -270,26 +225,11 @@
       "difficulty": 1
     },
     {
-      "id": "mk.hedge-theory.020",
-      "format": "mc",
-      "prompt": "Which is the strongest argument that hedging is not speculation?",
-      "options": [
-        "The hedger holds an offsetting cash position, so the combined exposure is reduced rather than created",
-        "Hedgers trade smaller size",
-        "Hedgers use only nearby months",
-        "Hedgers are always commercial firms"
-      ],
-      "answer": 0,
-      "explanation": "The futures position offsets an existing exposure. Speculation creates an exposure that did not exist before; hedging reduces one that did.",
-      "citation": "Hedging theory",
-      "difficulty": 2
-    },
-    {
       "id": "mk.hedge-theory.021",
       "format": "mc",
       "prompt": "An exporter with a forward sale commitment in a foreign currency would most likely:",
       "options": [
-        "Take a hedge in currency futures to lock in the exchange rate",
+        "Sell futures on that currency (a short hedge)",
         "Take no action",
         "Buy commodity futures",
         "Write options on the currency"
@@ -380,6 +320,15 @@
       ],
       "answer": 0,
       "explanation": "The offset is close but not exact. Whatever the cash and futures legs fail to cancel is the basis change, and that residual is what the hedger retains.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.028",
+      "format": "tf",
+      "prompt": "Because hedging lets merchants and processors carry inventory with less price risk, it tends to narrow the spread between the price paid to producers and the price charged to consumers.",
+      "answer": 0,
+      "explanation": "True. Reduced risk lowers the margin merchants require, benefiting both producers and consumers.",
       "citation": "Hedging theory",
       "difficulty": 2
     }

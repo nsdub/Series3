@@ -13,8 +13,8 @@
         "Accommodation trading"
       ],
       "answer": 0,
-      "explanation": "Front-running is trading ahead of a customer order to profit from the price impact that order is expected to have. It is a direct violation of NFA Compliance Rule 2-2.",
-      "citation": "NFA Compliance Rule 2-2(e); CEA Section 4b",
+      "explanation": "Front-running is trading ahead of a customer order to profit from the price impact that order is expected to have. It is a direct violation of NFA Compliance Rule 2-2. Knowingly trading ahead of a customer order violates Rule 2-4 (Interpretive Notice 9041), and Regulations 155.3 and 155.4 require FCMs and IBs to have procedures against it.",
+      "citation": "NFA Compliance Rules 2-2 and 2-4; NFA Interpretive Notice 9041; CFTC Regulations 155.3 and 155.4",
       "difficulty": 1
     },
     {
@@ -29,7 +29,7 @@
       ],
       "answer": 0,
       "explanation": "Bucketing is taking the other side of a customer order without executing it competitively on the market. The customer is denied the price the open market would have produced.",
-      "citation": "NFA Compliance Rule 2-2(d); CEA Section 4b",
+      "citation": "NFA Compliance Rule 2-2(b); CEA Section 4b(a)(2)(D)",
       "difficulty": 1
     },
     {
@@ -107,7 +107,7 @@
       ],
       "answer": 0,
       "explanation": "The Business Conduct Committee issues complaints. Matters are then heard by a Hearing Panel, with appeal to NFA's Appeals Committee, and thereafter to the CFTC and a US Court of Appeals.",
-      "citation": "NFA Compliance Rules Part 3",
+      "citation": "NFA Compliance Rule 3-2(b); NFA Bylaw 704",
       "difficulty": 2
     },
     {
@@ -122,7 +122,7 @@
       ],
       "answer": 0,
       "explanation": "The route runs Hearing Panel, NFA Appeals Committee, the CFTC, then a US Court of Appeals. Arbitration is a customer dispute forum and is not part of the disciplinary appellate chain.",
-      "citation": "NFA Compliance Rules Part 3; CEA Section 17(h)",
+      "citation": "NFA Compliance Rule 3-13; CEA Section 17(h)",
       "difficulty": 3
     },
     {
@@ -137,7 +137,7 @@
       ],
       "answer": 0,
       "explanation": "Guaranteeing against loss or promising specific profits is prohibited. It misrepresents the fundamental nature of futures trading, in which losses can exceed the deposit.",
-      "citation": "NFA Compliance Rules 2-2 and 2-29; CEA Section 4b",
+      "citation": "NFA Compliance Rules 2-2(a) and 2-29(b)(2); CFTC Regulation 1.55(b)(1)",
       "difficulty": 1
     },
     {
@@ -171,26 +171,17 @@
       "difficulty": 2
     },
     {
-      "id": "reg.conduct.013",
-      "format": "tf",
-      "prompt": "An AP may state that NFA has approved the firm's trading programme if the firm is an NFA Member in good standing.",
-      "answer": 1,
-      "explanation": "False. Membership is not approval. Representing that NFA or the CFTC has approved a firm, its material, or the merits of a transaction is prohibited — no regulator approves merits.",
-      "citation": "NFA Compliance Rule 2-29(b); CEA Section 4b",
-      "difficulty": 1
-    },
-    {
       "id": "reg.conduct.014",
       "format": "mc",
       "prompt": "An AP wishes to share in the profits and losses of a customer's account. This is:",
       "options": [
-        "Permitted only with written authorisation and a proportionate capital contribution",
+        "Permitted only with the customer's prior written authorisation",
         "Prohibited in all circumstances",
         "Permitted if the customer is an eligible contract participant",
         "Permitted if disclosed on the monthly statement"
       ],
       "answer": 0,
-      "explanation": "Profit sharing requires written authorisation and a capital contribution proportionate to the share taken. Sharing without contributing capital creates an incentive misaligned with the customer's interest.",
+      "explanation": "Rule 2-3 prohibits a Member or Associate from sharing, directly or indirectly, in the profits or losses of a customer's account unless the customer's prior written authorisation is obtained. Nothing more is required by NFA; the proportionate-capital test belongs to securities regulation.",
       "citation": "NFA Compliance Rule 2-3",
       "difficulty": 3
     },
@@ -206,7 +197,7 @@
       ],
       "answer": 0,
       "explanation": "A compliant system needs written procedures, a designated supervisor, review of customer and discretionary accounts, review of promotional material, and a means of detecting problems.",
-      "citation": "NFA Compliance Rule 2-9; NFA Interpretive Notices",
+      "citation": "NFA Compliance Rule 2-9(a); NFA Interpretive Notice 9019",
       "difficulty": 2
     },
     {
@@ -221,7 +212,7 @@
       ],
       "answer": 0,
       "explanation": "Firms whose personnel have a disciplinary history may be subjected to heightened supervision, which can include taped telephone lines and mandatory filing of all promotional material.",
-      "citation": "NFA Compliance Rule 2-9; NFA Interpretive Notices",
+      "citation": "NFA Compliance Rule 2-9(b); NFA Interpretive Notice 9021",
       "difficulty": 3
     },
     {
@@ -260,7 +251,7 @@
       ],
       "answer": 0,
       "explanation": "Rule 2-2 prohibits deceiving by wilful omission of a material fact. Delivery of the generic risk disclosure statement does not license a specific material omission in a recommendation.",
-      "citation": "NFA Compliance Rule 2-2(b)",
+      "citation": "NFA Compliance Rule 2-2(a); CEA Section 4b(a)(2)(C)",
       "difficulty": 2
     },
     {
@@ -274,7 +265,7 @@
         "A one-time course at registration only"
       ],
       "answer": 0,
-      "explanation": "NFA does not mandate a fixed number of hours or a fixed interval. The Member determines what is appropriate to its business and personnel, and NFA assesses that judgement on examination. The absence of an hour requirement is itself commonly tested.",
+      "explanation": "NFA does not mandate a fixed number of hours or a fixed interval. The Member determines what is appropriate to its business and personnel, and NFA assesses that judgement on examination.",
       "citation": "NFA Interpretive Notice on Ethics Training",
       "difficulty": 2
     },
@@ -299,7 +290,7 @@
       ],
       "answer": 0,
       "explanation": "Trading against a customer order is prohibited. A give-up and an exchange for physical are legitimate mechanisms with their own rules, and spread execution is an ordinary strategy.",
-      "citation": "CEA Section 4c(a); NFA Compliance Rule 2-2",
+      "citation": "CEA Section 4b(a)(2)(D)",
       "difficulty": 2
     },
     {
@@ -353,7 +344,7 @@
       ],
       "answer": 0,
       "explanation": "A supervisory system must include a means of detecting problems and acting on them. Filing a pattern of complaints without investigation is a failure to supervise diligently.",
-      "citation": "NFA Compliance Rule 2-9",
+      "citation": "NFA Compliance Rule 2-9(a); NFA Interpretive Notice 9019",
       "difficulty": 2
     },
     {
@@ -413,23 +404,8 @@
       ],
       "answer": 0,
       "explanation": "Jurisdiction attaches to conduct occurring during membership. Resigning does not extinguish NFA's authority to pursue a matter arising from that period.",
-      "citation": "NFA Compliance Rules Part 3; NFA Bylaws",
+      "citation": "NFA Bylaw 301",
       "difficulty": 3
-    },
-    {
-      "id": "reg.conduct.031",
-      "format": "mc",
-      "prompt": "An associated person wishes to share in the profits and losses of a customer's account. NFA Compliance Rule 2-3 permits this only if:",
-      "options": [
-        "The customer authorises it in writing and the Associate's share is proportionate to the capital contributed",
-        "The customer agrees verbally and the arrangement is documented afterwards",
-        "The Associate discloses it on the monthly statement",
-        "The branch office manager approves it"
-      ],
-      "answer": 0,
-      "explanation": "Rule 2-3 requires written customer authorisation and a share proportionate to the capital the Associate actually contributed. Sharing in gains without putting capital at risk creates an incentive pointed away from the customer.",
-      "citation": "NFA Compliance Rule 2-3",
-      "difficulty": 2
     },
     {
       "id": "reg.conduct.032",
@@ -482,7 +458,7 @@
       ],
       "answer": 0,
       "explanation": "Rule 2-7 requires a designated branch office manager, registered and proficiency-tested. The branch manager is the point through which the Rule 2-9 supervisory obligation runs at that location.",
-      "citation": "NFA Compliance Rule 2-7",
+      "citation": "NFA Compliance Rule 2-7(a); NFA Interpretive Notice 9002",
       "difficulty": 2
     },
     {
@@ -527,10 +503,10 @@
     {
       "id": "reg.conduct.039",
       "format": "tf",
-      "prompt": "A Member's business continuity plan must address how customers would access their funds and positions if the firm's operations were disrupted.",
+      "prompt": "A Member's business continuity plan must be reasonably designed to let the firm continue operating, re-establish operations, or transfer its business to another Member with minimal disruption to customers.",
       "answer": 0,
-      "explanation": "True. Rule 2-38 requires the plan to address continuation or prompt resumption of operations and customer access to funds and positions — not merely the firm's own data recovery.",
-      "citation": "NFA Compliance Rule 2-38",
+      "explanation": "True. Rule 2-38(a) requires a plan reasonably designed to enable the Member to continue operating, to re-establish operations, or to transfer its business to another Member with minimal disruption to its customers, other Members and the markets.",
+      "citation": "NFA Compliance Rule 2-38(a)",
       "difficulty": 3
     },
     {
@@ -538,30 +514,15 @@
       "format": "mc",
       "prompt": "An Associate contributes no capital but takes 20% of a customer's trading profits with the customer's written consent. This is:",
       "options": [
-        "A violation, because the share must be proportionate to capital contributed",
+        "Permitted, because the customer authorised it in writing in advance",
         "Permitted, because the customer consented in writing",
         "Permitted if disclosed to the branch manager",
         "Permitted if the Associate also bears 20% of losses"
       ],
       "answer": 0,
-      "explanation": "Rule 2-3 requires both written authorisation and proportionality to capital contributed. Written consent alone does not cure a share that is disproportionate to the Associate's own money at risk.",
+      "explanation": "Rule 2-3 has one condition: the customer's prior written authorisation. NFA imposes no requirement that the Associate contribute capital in proportion to the share taken; that proportionality test is a securities-industry rule, not a futures one.",
       "citation": "NFA Compliance Rule 2-3",
       "difficulty": 3
-    },
-    {
-      "id": "reg.conduct.041",
-      "format": "mc",
-      "prompt": "Which NFA rule is the catch-all the exam expects where conduct is dishonourable but no specific prohibition squarely applies?",
-      "options": [
-        "Rule 2-4",
-        "Rule 2-2",
-        "Rule 2-22",
-        "Rule 2-38"
-      ],
-      "answer": 0,
-      "explanation": "Rule 2-4's just and equitable principles of trade standard is deliberately open-ended and reaches conduct inconsistent with honourable business practice even where no specific rule or fraud finding applies.",
-      "citation": "NFA Compliance Rule 2-4",
-      "difficulty": 2
     },
     {
       "id": "reg.conduct.042",
@@ -589,18 +550,9 @@
         "A referral to the CFTC"
       ],
       "answer": 0,
-      "explanation": "A warning letter records that conduct was noticed where a formal complaint is not warranted. It is not a disciplinary action and imposes no penalty. It is not appealable, but it stays on file and is weighed if the conduct recurs.",
-      "citation": "NFA Compliance Rules Part 3",
+      "explanation": "A warning letter is issued, or caused to be issued, by the Business Conduct Committee when it closes a matter without a Complaint (Rule 3-2(b)(i)). It is not a disciplinary action and imposes no penalty. It is not appealable, but it stays on file and is weighed if the conduct recurs.",
+      "citation": "NFA Compliance Rule 3-2(b)(i)",
       "difficulty": 2
-    },
-    {
-      "id": "reg.conduct.044",
-      "format": "tf",
-      "prompt": "An NFA warning letter is a disciplinary action that the Member may appeal to the Appeals Committee.",
-      "answer": 1,
-      "explanation": "False. A warning letter is issued by NFA compliance staff where a formal complaint is not warranted. It is not a disciplinary action, imposes no sanction and is not appealable, though it stays on file and is weighed if the conduct recurs.",
-      "citation": "NFA Compliance Rules Part 3; NFA disciplinary procedures",
-      "difficulty": 3
     },
     {
       "id": "reg.conduct.045",
@@ -614,7 +566,7 @@
       ],
       "answer": 0,
       "explanation": "An MRA is emergency relief: NFA can suspend or restrict a Member at once where the conduct threatens customer funds, the market, or NFA's ability to investigate. It precedes rather than follows a hearing.",
-      "citation": "NFA Compliance Rules Part 3",
+      "citation": "NFA Compliance Rule 3-15",
       "difficulty": 2
     },
     {
@@ -629,7 +581,7 @@
       ],
       "answer": 0,
       "explanation": "Because an MRA is taken before any hearing, the Member may request a prompt hearing afterwards. Act first because the threat is immediate, hear afterwards because due process is still owed.",
-      "citation": "NFA Compliance Rules Part 3",
+      "citation": "NFA Compliance Rule 3-15",
       "difficulty": 3
     },
     {
@@ -644,7 +596,7 @@
       ],
       "answer": 0,
       "explanation": "The Business Conduct Committee issues the complaint, a Hearing Panel decides it, NFA's Appeals Committee hears an appeal, and review then runs to the CFTC and a US Court of Appeals. Warning letters and MRAs sit outside that chain.",
-      "citation": "NFA Compliance Rules Part 3",
+      "citation": "NFA Compliance Rule 3-13; CEA Section 17(h)",
       "difficulty": 3
     },
     {
@@ -668,8 +620,47 @@
       "prompt": "A Member facing an NFA disciplinary complaint may submit an offer to settle the matter.",
       "answer": 0,
       "explanation": "True. Offers to settle are part of the disciplinary process. A settlement resolves the complaint without a full hearing, and the panel decides whether to accept it.",
-      "citation": "NFA Compliance Rules Part 3",
+      "citation": "NFA Compliance Rule 3-11",
       "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.050",
+      "format": "mc",
+      "prompt": "A Respondent served with an NFA disciplinary Complaint fails to file an Answer within 30 days. Under NFA rules this:",
+      "options": [
+        "Is deemed an admission of the facts and legal conclusions in the Complaint and a waiver of hearing",
+        "Automatically dismisses the Complaint",
+        "Extends the deadline by a further 30 days",
+        "Transfers the matter to CFTC reparations"
+      ],
+      "answer": 0,
+      "explanation": "Rule 3-6(a) requires a written Answer within 30 days of the Complaint. Under Rule 3-6(c), failure to file a timely Answer is deemed an admission of the facts and legal conclusions in the Complaint and a waiver of hearing, and the Business Conduct Committee may issue a default decision, appealable to the Appeals Committee within 15 days.",
+      "citation": "NFA Compliance Rule 3-6",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.051",
+      "format": "mc",
+      "prompt": "A Respondent submits a settlement offer to the Hearing Panel, which rejects it. The offer:",
+      "options": [
+        "Becomes null and void and is not treated as an admission of any matter",
+        "Is deemed accepted if the Panel does not respond within 15 days",
+        "May be withdrawn and resubmitted to the Business Conduct Committee",
+        "Binds the Respondent to the penalty it proposed"
+      ],
+      "answer": 0,
+      "explanation": "Rule 3-11(c) provides that a settlement offer may not be withdrawn once submitted, and that an offer rejected by the Committee or Panel is null and void and is not deemed an admission of any matter. Under 3-11(a), offers go to the Business Conduct Committee until an Answer is filed and to the Hearing Panel afterwards, and may be accepted on a neither-admit-nor-deny basis.",
+      "citation": "NFA Compliance Rule 3-11",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.052",
+      "format": "tf",
+      "prompt": "Only the CFTC may order an NFA Member to cease and desist from a practice; an NFA Hearing Panel is limited to fines, suspensions and expulsion.",
+      "answer": 1,
+      "explanation": "False. Rule 3-14(a) lists an order to cease and desist among the penalties the Business Conduct Committee, a Hearing Panel or the Appeals Committee may impose, alongside expulsion or suspension from membership, a bar or suspension from association with a Member, censure or reprimand, a fine of up to $500,000 per violation, and any other fitting penalty. One or more may be imposed together.",
+      "citation": "NFA Compliance Rule 3-14(a)",
+      "difficulty": 1
     }
   ]
 }

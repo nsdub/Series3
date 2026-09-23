@@ -9,26 +9,30 @@ topics: [reg.records]
 
 ## The retention rule — CFTC Regulation 1.31
 
-All records required by the Act or the regulations must be kept for **five years**, and must be
-**readily accessible during the first two years**. The five-year clock runs from the date the
-record is created, except for promotional material, where it runs from the **date of last use**.
+All records required by the Act or the regulations must be kept for **five years** from the date
+the record is created, except for promotional material, where the clock runs from the **date of
+last use**. Records kept **only on paper** must be **readily accessible for the first two years**;
+**electronic** records must be readily accessible for the **whole five years** (Regulation
+1.31(b)(4)).
 
-Records may be kept electronically provided they are accurate, accessible, and convertible into
-legible form. Regulators may inspect them at any time, and a Member must be able to produce them
-promptly on request.
+Electronic records must be kept in systems that ensure their **authenticity and reliability**, and
+every record must be produced **promptly, on request, in the form and medium** the regulator asks
+for. The older test of "accurate, accessible and convertible into legible form" was replaced in
+2017.
 
-> [!TESTED] Five years, two readily accessible
-> The numbers are asked directly and in disguise: "how long must an order ticket be kept?",
-> "a firm archives promotional material off-site after one year — is that permitted?" (no: it
-> must be readily accessible for two), "when does the clock start on a website?" (last use).
-> Every record in this section carries the same two numbers.
+> [!TESTED] Five years, and readily accessible
+> The numbers are asked directly and in disguise: "how long must an order ticket be kept?"
+> (five years), "a firm archives paper promotional material off-site after one year — is that
+> permitted?" (no: paper must be readily accessible for two), "when does the clock start on a
+> website?" (last use). Older material states the rule as "five years, the first two readily
+> accessible"; that is still right for paper, and electronic records must be reachable throughout.
 
 ## Records the firm must keep — Regulation 1.35
 
-- **Order tickets** for every order, time-stamped to the nearest minute on receipt, and again on
-  transmission or execution, showing the account identification, order number, quantity, contract
-  and delivery month, price, and the order type. A discretionary order is marked as such; a
-  bunched order records the allocation scheme.
+- **Order tickets** for every order, time-stamped to the nearest minute on receipt and again on
+  transmission or execution, showing the **account identification** and **order number**
+  (Regulation 1.35(b)); exchange rules add side, quantity, contract and month, price and order
+  type. A discretionary order is marked as such; a bunched order records the allocation scheme.
 - A record of all **customer accounts** and positions
 - **Trade confirmations** and **monthly statements**
 - Records of all **cash and securities** received from and paid to customers
@@ -86,9 +90,9 @@ without waiting for the Commission.
 
 ## What "readily accessible" means in practice
 
-The distinction between the two-year and five-year tiers is a recurring exam item. Years one and
-two: retrievable promptly, on demand, for inspection by NFA or the CFTC. Years three through five:
-retained, but may be in longer-term storage.
+Readily accessible means retrievable promptly, on demand, for inspection by the CFTC, the
+Department of Justice or NFA. For paper records that standard applies to the first two years, after
+which the record may sit in longer-term storage; for electronic records it applies throughout.
 
 > [!GOTCHA] Time-stamps go on the ticket, not the confirmation
 > The time of **receipt** and the time of **execution** are order-ticket requirements. The

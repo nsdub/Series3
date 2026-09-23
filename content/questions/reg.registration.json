@@ -52,7 +52,7 @@
       "format": "tf",
       "prompt": "A guaranteed introducing broker may introduce customer accounts to a futures commission merchant that has not guaranteed it.",
       "answer": 1,
-      "explanation": "False. A guaranteed IB must introduce every customer account to a guarantor FCM. Introducing to a non-guarantor breaks the arrangement, and a firm wanting to deal with FCMs that have not guaranteed it must register as an independent IB and meet the $45,000 capital requirement. Historically an IB could hold only one guarantee agreement at a time; current Regulation 1.10(j) permits more than one, but every account must still go to a guarantor.",
+      "explanation": "False. An IB may be party to only one guarantee agreement at a time (Regulation 1.10(j)(8)), and must introduce every customer account to that guarantor FCM (1.57(a)(1)). A firm wanting to deal with several FCMs must register as an independent IB and meet the $45,000 capital requirement.",
       "citation": "CFTC Regulation 1.10(j); NFA Guaranteed IB Requirements",
       "difficulty": 1
     },
@@ -102,27 +102,12 @@
       "difficulty": 2
     },
     {
-      "id": "reg.registration.008",
-      "format": "mc",
-      "prompt": "Which of the following best distinguishes a commodity pool operator from a commodity trading advisor?",
-      "options": [
-        "The CPO operates a collective investment vehicle and solicits funds for it",
-        "The CPO may accept customer margin funds",
-        "The CTA must be an NFA member and the CPO need not be",
-        "The CPO trades only options and the CTA trades only futures"
-      ],
-      "answer": 0,
-      "explanation": "The distinguishing test is pooled funds. A CPO operates a collective vehicle; a CTA advises clients whose accounts remain separate. Advising ten separate managed accounts makes you a CTA; combining the same ten investors into one vehicle makes you a CPO.",
-      "citation": "CEA Sections 1a(11) and 1a(12)",
-      "difficulty": 2
-    },
-    {
       "id": "reg.registration.009",
       "format": "tf",
       "prompt": "Registration under the Commodity Exchange Act is granted by the CFTC, but NFA performs the registration function.",
       "answer": 0,
-      "explanation": "True. The CFTC holds the statutory registration authority and has delegated the processing function to NFA. Both halves of that sentence matter, and exam questions frequently test whether a candidate can hold them together.",
-      "citation": "CEA Section 8a; CFTC Regulation 3.2",
+      "explanation": "True. The CFTC holds the statutory registration authority and has delegated the processing function to NFA. Both halves of that sentence matter.",
+      "citation": "CEA Section 8a(10); CFTC Regulation 3.2(a)",
       "difficulty": 2
     },
     {
@@ -137,7 +122,7 @@
       ],
       "answer": 0,
       "explanation": "Form 8-R is filed by individuals — both APs and principals. A principal (officer, director, general partner, sole proprietor, or 10%-or-greater owner) must file even if that person never solicits a single customer.",
-      "citation": "CFTC Regulation 3.10; 3.12",
+      "citation": "CFTC Regulation 3.10; CFTC Regulation 3.12",
       "difficulty": 2
     },
     {
@@ -152,7 +137,7 @@
       ],
       "answer": 0,
       "explanation": "A fingerprint card accompanies the Form 8-R so that the applicant can be checked for statutory disqualifications. Financial statements are a firm-level requirement and bonds are not part of individual registration.",
-      "citation": "CFTC Regulation 3.10(a)(2)",
+      "citation": "CFTC Regulations 3.12(c)(3) and 3.10(a)(2)",
       "difficulty": 2
     },
     {
@@ -167,7 +152,7 @@
       ],
       "answer": 0,
       "explanation": "A principal includes anyone owning 10% or more of the registrant. Principal status attaches to the ownership or office, not to customer contact, so the Form 8-R obligation applies regardless of whether the person solicits.",
-      "citation": "CFTC Regulation 3.1(a)",
+      "citation": "CFTC Regulation 3.1(a)(2)(i)",
       "difficulty": 2
     },
     {
@@ -175,13 +160,13 @@
       "format": "mc",
       "prompt": "Section 8a(2) of the Commodity Exchange Act differs from Section 8a(3) in that 8a(2):",
       "options": [
-        "Lists mandatory grounds on which registration must be denied",
-        "Lists grounds on which NFA may exercise discretion",
+        "Permits refusal upon notice, without a hearing",
+        "Requires an opportunity for a hearing before refusal",
         "Applies only to floor brokers",
         "Governs only NFA membership, not registration"
       ],
       "answer": 0,
-      "explanation": "Section 8a(2) sets out mandatory statutory disqualifications — registration must be denied. Section 8a(3) lists discretionary grounds, where the registration may be denied but need not be. The practical distinction is whether discretion exists.",
+      "explanation": "Section 8a(2) grounds — a prior revocation, an injunction, a felony conviction within ten years and the like — let the Commission refuse, condition or suspend registration on notice alone. Section 8a(3) grounds require an opportunity for a hearing first. The distinction is procedural, not mandatory versus discretionary.",
       "citation": "CEA Sections 8a(2) and 8a(3)",
       "difficulty": 3
     },
@@ -191,7 +176,7 @@
       "prompt": "An FCM, IB, CPO, or CTA that deals with the public must be a Member of NFA.",
       "answer": 0,
       "explanation": "True. NFA membership is required for registrants dealing with the public, and associated persons must be Associates. Membership is the practical enforcement lever behind every NFA Compliance Rule, since a registrant cannot conduct customer business without it.",
-      "citation": "CEA Section 17; NFA Bylaw 1101",
+      "citation": "NFA Bylaw 1101",
       "difficulty": 1
     },
     {
@@ -212,7 +197,7 @@
     {
       "id": "reg.registration.016",
       "format": "mc",
-      "prompt": "Which form is used to withdraw an individual's registration?",
+      "prompt": "Which form does a floor broker or floor trader use to withdraw from registration?",
       "options": [
         "Form 8-W",
         "Form 7-W",
@@ -220,8 +205,8 @@
         "Form 1-FR"
       ],
       "answer": 0,
-      "explanation": "Form 8-W withdraws an individual registration; Form 7-W withdraws a firm registration. Form 8-R applies for individual registration and Form 1-FR is an FCM or IB financial report.",
-      "citation": "CFTC Regulation 3.33",
+      "explanation": "Form 8-W withdraws a floor broker's or floor trader's registration (Regulation 3.33(b)). A firm withdraws on Form 7-W. An associated person's registration ends when the sponsor files a Form 8-T notice of termination.",
+      "citation": "CFTC Regulations 3.33(b) and 3.31(c)",
       "difficulty": 2
     },
     {
@@ -290,7 +275,7 @@
       ],
       "answer": 0,
       "explanation": "The guarantee agreement makes the FCM responsible for the IB's obligations arising from customer business, which is what relieves the IB of maintaining its own adjusted net capital. In exchange the IB must route all its business to a guarantor FCM.",
-      "citation": "CFTC Regulation 1.10(j)",
+      "citation": "CFTC Regulations 1.17(a)(2)(ii) and 1.10(j)",
       "difficulty": 2
     },
     {
@@ -305,32 +290,17 @@
       ],
       "answer": 0,
       "explanation": "The Series 3 satisfies the proficiency requirement for associated persons and sole proprietors. Capital, ethics training, and membership are separate obligations that passing an exam does not discharge.",
-      "citation": "CFTC Regulation 3.12(c); NFA Registration Rule 401",
+      "citation": "NFA Registration Rule 401(a); NFA Compliance Rule 2-24(a)(1)",
       "difficulty": 1
     },
     {
       "id": "reg.registration.023",
       "format": "tf",
-      "prompt": "A firm that solicits futures orders and, on one occasion, accepts a customer's cheque made payable to the firm itself, deposits it, and forwards the funds to the carrying FCM two days later has acted only as an introducing broker.",
+      "prompt": "An IB deposits a customer's cheque made payable to the IB and forwards the funds to the carrying FCM two days later. It has stayed within its IB registration.",
       "answer": 1,
-      "explanation": "False. Accepting customer funds — even briefly, even once — is FCM activity. The IB category is defined by the absence of that function, so an IB that takes customer money has acted outside its registration. An IB may transmit a cheque made payable to the FCM; it may not accept funds payable to itself.",
+      "explanation": "False. Regulation 1.57 lets an IB transmit only a cheque made payable to the carrying FCM, forwarded the same day. Accepting funds payable to itself, or depositing them, is accepting customer funds, which is FCM activity outside the IB registration.",
       "citation": "CEA Section 1a(28); CFTC Regulation 1.57",
       "difficulty": 3
-    },
-    {
-      "id": "reg.registration.024",
-      "format": "mc",
-      "prompt": "The CFTC consists of how many Commissioners?",
-      "options": [
-        "Five",
-        "Three",
-        "Seven",
-        "Nine"
-      ],
-      "answer": 0,
-      "explanation": "The CFTC has five Commissioners appointed by the President with the advice and consent of the Senate. No more than three may belong to the same political party, and the President designates one as Chairman.",
-      "citation": "CEA Section 2(a)(2)",
-      "difficulty": 2
     },
     {
       "id": "reg.registration.025",
@@ -368,7 +338,7 @@
       "prompt": "NFA Members must complete an annual questionnaire and pay annual dues.",
       "answer": 0,
       "explanation": "True. Annual dues and the annual questionnaire are ongoing membership obligations, alongside being subject to NFA examination. They are separate from the registration filings themselves.",
-      "citation": "NFA Bylaws 1301 and 301",
+      "citation": "NFA Bylaw 1301; NFA Compliance Rule 2-52(a)",
       "difficulty": 1
     },
     {
@@ -387,21 +357,6 @@
       "difficulty": 2
     },
     {
-      "id": "reg.registration.029",
-      "format": "mc",
-      "prompt": "Registration applications are filed through:",
-      "options": [
-        "NFA's Online Registration System",
-        "The CFTC's EDGAR portal",
-        "The exchange on which the firm trades",
-        "FINRA's Central Registration Depository"
-      ],
-      "answer": 0,
-      "explanation": "NFA processes registration through its Online Registration System. EDGAR is an SEC system and CRD is FINRA's; neither handles CFTC registration.",
-      "citation": "NFA Registration Rules",
-      "difficulty": 2
-    },
-    {
       "id": "reg.registration.030",
       "format": "mc",
       "prompt": "A commodity pool's general partner solicits investors for the pool. This person:",
@@ -414,30 +369,6 @@
       "answer": 0,
       "explanation": "Operating a pool and soliciting funds for it is CPO activity. Registration is required unless an exemption such as Regulation 4.13 is available and has been claimed by notice filing.",
       "citation": "CEA Section 1a(11); CFTC Regulation 4.13",
-      "difficulty": 2
-    },
-    {
-      "id": "reg.registration.031",
-      "format": "tf",
-      "prompt": "A person may be registered in more than one capacity at the same time, for example as both an AP and a principal of the same firm.",
-      "answer": 0,
-      "explanation": "True. The categories describe functions, not exclusive statuses. A firm's officer who also solicits customers is both a principal and an associated person, and the filings reflect both roles.",
-      "citation": "CFTC Part 3",
-      "difficulty": 2
-    },
-    {
-      "id": "reg.registration.032",
-      "format": "mc",
-      "prompt": "The primary purpose of requiring fingerprint cards with individual registration applications is to:",
-      "options": [
-        "Check applicants for statutory disqualifications",
-        "Verify the applicant's proficiency",
-        "Establish the applicant's net worth",
-        "Confirm the applicant's exchange membership"
-      ],
-      "answer": 0,
-      "explanation": "Fingerprints support the criminal-history check used to identify statutory disqualifications under Sections 8a(2) and 8a(3). Proficiency is tested by examination and is a separate requirement.",
-      "citation": "CFTC Regulation 3.10(a)(2); CEA Section 8a",
       "difficulty": 2
     },
     {
@@ -490,14 +421,14 @@
       "format": "mc",
       "prompt": "Under NFA Compliance Rule 2-23, an FCM that guarantees an introducing broker:",
       "options": [
-        "Is responsible to customers for that IB's conduct in its commodity futures business",
+        "Is jointly and severally subject to NFA discipline for the IB's violations during the guarantee",
         "Must hold the IB's customer funds in a separate account",
         "May not guarantee more than three IBs",
         "Must review every order the IB introduces"
       ],
       "answer": 0,
-      "explanation": "Rule 2-23 makes the guaranteeing FCM responsible for the guaranteed IB's conduct. That responsibility is the consideration for the IB being relieved of its own adjusted net capital requirement.",
-      "citation": "NFA Compliance Rule 2-23",
+      "explanation": "Rule 2-23 makes the guarantor FCM jointly and severally subject to discipline under NFA Compliance Rules for acts and omissions of the guaranteed IB that violate NFA requirements during the term of the guarantee agreement. The guarantee agreement itself (Regulation 1.10(j)) makes the FCM liable for the IB's obligations to customers.",
+      "citation": "NFA Compliance Rule 2-23; CFTC Regulation 1.10(j)",
       "difficulty": 2
     },
     {
@@ -516,42 +447,27 @@
       "difficulty": 2
     },
     {
-      "id": "reg.registration.038",
+      "id": "reg.registration.041",
+      "format": "mc",
+      "prompt": "A person who, in or surrounding a trading pit provided by a contract market, purchases or sells futures for any other person is a:",
+      "options": [
+        "Floor broker",
+        "Floor trader",
+        "Introducing broker",
+        "Associated person"
+      ],
+      "answer": 0,
+      "explanation": "CEA Section 1a(22) defines a floor broker as any person who, in or surrounding any pit, ring, post, or other place provided by a contract market, purchases or sells for any other person any commodity for future delivery. Trading for others is the defining element; a floor trader under Section 1a(23) purchases or sells solely for its own account.",
+      "citation": "CEA Section 1a(22)",
+      "difficulty": 1
+    },
+    {
+      "id": "reg.registration.042",
       "format": "tf",
-      "prompt": "NFA Compliance Rule 2-24 governs the proficiency testing of associated persons.",
-      "answer": 0,
-      "explanation": "True. Rule 2-24 is the qualification testing rule, which the Series 3 discharges for futures. It sits alongside the Registration Rules rather than replacing them.",
-      "citation": "NFA Compliance Rule 2-24",
-      "difficulty": 2
-    },
-    {
-      "id": "reg.registration.039",
-      "format": "mc",
-      "prompt": "Why does an FCM take on responsibility for a guaranteed IB's conduct?",
-      "options": [
-        "Because the guarantee is what relieves the IB of its own capital requirement",
-        "Because the IB holds customer funds on the FCM's behalf",
-        "Because NFA requires every IB to be guaranteed",
-        "Because the IB is a branch office of the FCM"
-      ],
-      "answer": 0,
-      "explanation": "The guaranteed IB has no adjusted net capital requirement of its own; the FCM's guarantee stands in its place, and Rule 2-23 makes that guarantee meaningful by attaching responsibility for conduct.",
-      "citation": "NFA Compliance Rule 2-23; CFTC Regulation 1.10(j)",
-      "difficulty": 3
-    },
-    {
-      "id": "reg.registration.040",
-      "format": "mc",
-      "prompt": "An operator satisfies every condition of the Regulation 4.13 pool operator exemption but has never filed anything with NFA. The operator is:",
-      "options": [
-        "Operating unregistered in violation, because the notice filing is what perfects the exemption",
-        "Exempt, because satisfying the conditions is what the regulation requires",
-        "Exempt for 60 days, after which the notice falls due",
-        "Required to register only once the pool exceeds $500,000 in net assets"
-      ],
-      "answer": 0,
-      "explanation": "The 4.13 exemptions are not self-executing. Satisfying the conditions does not create the exemption; the notice filed with NFA does. An operator that never files has perfected nothing and is carrying on registrable business unregistered.",
-      "citation": "CFTC Regulation 4.13(b); NFA Exemption System",
+      "prompt": "A registered floor trader may execute customer orders in the pit as long as the customer is an exchange member.",
+      "answer": 1,
+      "explanation": "False. CEA Section 1a(23) defines a floor trader as a person who purchases or sells solely for such person's own account. Purchasing or selling for any other person is floor broker activity under Section 1a(22), whoever the other person is.",
+      "citation": "CEA Sections 1a(22) and 1a(23)",
       "difficulty": 2
     }
   ]

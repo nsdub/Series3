@@ -28,7 +28,7 @@
         "Twice the maintenance level"
       ],
       "answer": 0,
-      "explanation": "The call restores equity to full initial margin, not merely back to maintenance. This is the single most tested margin mechanic on the exam.",
+      "explanation": "A margin call restores equity to the full initial margin level, not merely to maintenance.",
       "citation": "Exchange margin rules",
       "difficulty": 1
     },
@@ -296,7 +296,7 @@
     {
       "id": "mk.margin.022",
       "format": "mc",
-      "prompt": "Why does the risk disclosure statement warn that stop-loss orders may not limit losses?",
+      "prompt": "Why might a stop-loss order fail to limit a trader's loss?",
       "options": [
         "A triggered stop becomes a market order and may not fill near the stop price in a gapping or limit-locked market",
         "Stop orders are not accepted by all exchanges",
@@ -305,7 +305,7 @@
       ],
       "answer": 0,
       "explanation": "The stop triggers and becomes a market order. If the market has gapped or is locked limit, there may be no execution anywhere near the stop price, or none at all.",
-      "citation": "CFTC Regulation 1.55; exchange order rules",
+      "citation": "Exchange order rules; CFTC Regulation 1.55(b)(9)",
       "difficulty": 2
     },
     {
@@ -654,21 +654,6 @@
       "difficulty": 3
     },
     {
-      "id": "mk.margin.048",
-      "format": "mc",
-      "prompt": "Which best describes why an FCM may deposit its own funds into customer segregation?",
-      "options": [
-        "As a residual interest buffer, which is permitted and prudent",
-        "To meet its own margin obligations",
-        "To earn interest on customer balances",
-        "It may not do so under any circumstances"
-      ],
-      "answer": 0,
-      "explanation": "Firm funds may enter segregation as a buffer against intraday deficiencies. The prohibition runs one way: customer funds may not leave.",
-      "citation": "CFTC Regulation 1.23",
-      "difficulty": 3
-    },
-    {
       "id": "mk.margin.049",
       "format": "mc",
       "prompt": "A long futures position is marked to market at a loss. The cash to cover that loss:",
@@ -841,6 +826,81 @@
       "explanation": "The transfer of funds agreement lets the firm move money between the customer's accounts — from a securities account to a futures account, say — so a call can be met without fresh funds arriving. It is separate from the margin agreement.",
       "citation": "Account documentation requirements",
       "difficulty": 3
+    },
+    {
+      "id": "mk.margin.061",
+      "format": "mc",
+      "prompt": "The margin agreement signed at account opening gives the FCM the right to:",
+      "options": [
+        "Liquidate positions if a margin call is not met",
+        "Set exchange margin levels",
+        "Waive margin for hedge accounts",
+        "Charge interest on margin deposits"
+      ],
+      "answer": 0,
+      "explanation": "The margin agreement documents the customer's obligation to meet calls and authorises the FCM to liquidate positions if calls are not met.",
+      "citation": "Account documentation requirements; CFTC Regulation 1.55(b)(1)",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.margin.062",
+      "format": "mc",
+      "prompt": "An exchange raises the initial margin on wheat futures. The higher requirement applies to:",
+      "options": [
+        "Both new and existing positions",
+        "New positions only",
+        "Existing positions only",
+        "Speculative positions only"
+      ],
+      "answer": 0,
+      "explanation": "Exchange margin changes generally apply to all open positions as well as new ones, so existing holders may receive a call when requirements rise.",
+      "citation": "Exchange margin rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.063",
+      "format": "mc",
+      "prompt": "After a contract settles at its daily price limit, many exchanges:",
+      "options": [
+        "Expand the limit for the next session",
+        "Halt trading for a week",
+        "Remove margin requirements",
+        "Cancel all resting orders"
+      ],
+      "answer": 0,
+      "explanation": "Variable or expanded limits widen the permitted range after a limit settlement so that the price can move toward equilibrium.",
+      "citation": "Exchange rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.064",
+      "format": "mc",
+      "prompt": "After several consecutive limit moves in a contract, the exchange is most likely to:",
+      "options": [
+        "Raise margin requirements",
+        "Lower margin requirements",
+        "Suspend delivery",
+        "Reduce the tick size"
+      ],
+      "answer": 0,
+      "explanation": "Limit moves signal higher volatility and larger possible one-day losses, so exchanges raise margin to cover the increased exposure.",
+      "citation": "Exchange margin rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.065",
+      "format": "mc",
+      "prompt": "A holder exercises a call and receives a long futures position. The holder must now:",
+      "options": [
+        "Post futures margin on the position",
+        "Pay the premium again",
+        "Post no margin, since the option was paid in full",
+        "Take delivery of the commodity"
+      ],
+      "answer": 0,
+      "explanation": "Once exercised, the option becomes a futures position and is margined as any other futures position.",
+      "citation": "Exchange options rules",
+      "difficulty": 2
     }
   ]
 }

@@ -33,8 +33,9 @@ market also enters a long position on an upside breakout, and a sell stop below 
 a downside break.
 
 Because a triggered stop becomes a market order, **the fill may be far from the stop price** in a
-fast or gapping market, and in a locked-limit market there may be no fill at all. This is the
-mechanical reason behind the risk disclosure warning.
+fast or gapping market, and in a locked-limit market there may be no fill at all. A stop-loss
+order therefore cannot guarantee to limit a loss, and the risk disclosure statement's warning
+that a position may be impossible to liquidate at a limit move is the same point.
 
 **Stop-limit order.** Triggers like a stop, then becomes a **limit** order rather than a market
 order. Protects against a bad fill, at the cost of possibly getting **no fill**. The stop price

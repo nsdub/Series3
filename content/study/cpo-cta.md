@@ -86,8 +86,8 @@ provisions continue to apply — 4.7 relieves paperwork, never honesty.
 
 Covered in detail under *Risk Disclosure & Disclosure Documents*. The essentials for this section:
 
-- Delivered **before** funds are accepted or the advisory agreement is signed, with a signed
-  acknowledgement of receipt
+- Delivered by a CPO no later than the **subscription agreement**, and by a CTA no later than
+  the **advisory agreement**, with a signed acknowledgement of receipt required of CTA clients
 - **Filed with NFA** and accepted before use
 - May not be dated more than **12 months** before use
 - Amended within **21 days** of a material change
@@ -119,9 +119,12 @@ registrant.
 ## Loans from a pool — Rule 2-45
 
 A commodity pool may **not** lend money to its own CPO, or to any affiliated or related entity.
-The prohibition is flat: it does not turn on the interest rate, the security offered, or the
-participants' consent. Pool assets belong to the participants, and an operator borrowing from the
-pool it runs is helping itself to them however the arrangement is papered.
+Since a 2026 amendment the rule carries three narrow exceptions: a CPO that is, or is affiliated
+with, an SEC-registered adviser managing at least $1.5 billion, lending from a 4.13 or 4.7 pool on
+terms that are commercially reasonable and fair to participants, with monitoring and records; pools
+that are registered investment companies or business development companies; and the transactions
+listed in Interpretive Notice 9062. Outside those, the prohibition does not turn on the interest
+rate, the security offered, or the participants' consent.
 
 ## Pool operation
 

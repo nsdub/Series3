@@ -14,7 +14,7 @@
       ],
       "answer": 0,
       "explanation": "Rule 2-8 requires that the Associate have been continuously registered under the Act for a minimum of two years and have worked in that registered capacity for that period. NFA may waive this on a showing of equivalent experience.",
-      "citation": "NFA Compliance Rule 2-8(b)",
+      "citation": "NFA Compliance Rule 2-8(c)",
       "difficulty": 1
     },
     {
@@ -23,7 +23,7 @@
       "prompt": "The two-year experience requirement for exercising discretion does not apply to an individual registered as a CTA.",
       "answer": 0,
       "explanation": "True. Rule 2-8 expressly exempts individuals registered as commodity trading advisors from the two-year requirement, since managing accounts is the CTA's registered function.",
-      "citation": "NFA Compliance Rule 2-8(b)",
+      "citation": "NFA Compliance Rule 2-8(c)",
       "difficulty": 2
     },
     {
@@ -52,8 +52,8 @@
         "The exchange's board of directors"
       ],
       "answer": 0,
-      "explanation": "A Member seeking a waiver submits a written request to NFA's Compliance Director, and the request is ruled on by a three-member panel consisting of members of the Business Conduct Committee and/or the Hearing Committee.",
-      "citation": "NFA Compliance Rule 2-8(b)",
+      "explanation": "A Member seeking a waiver submits a written request to NFA's Member Oversight Department, and the request is ruled on by a three-member panel consisting of members of the Business Conduct Committee and/or the Hearing Committee.",
+      "citation": "NFA Compliance Rule 2-8(c)",
       "difficulty": 3
     },
     {
@@ -61,14 +61,14 @@
       "format": "mc",
       "prompt": "A customer instructs an AP to 'buy one December corn today, you pick the moment.' This is:",
       "options": [
-        "Time and price discretion, which expires at the end of the session unless in writing",
+        "Time and price discretion only, which requires no written authorisation",
         "Full trading discretion requiring a power of attorney",
         "A discretionary account requiring supervisory approval",
         "An improper order that must be refused"
       ],
       "answer": 0,
-      "explanation": "Time and price discretion is narrower than trading authority: the customer has specified the contract, quantity, and side. It expires at the end of the trading session unless given in writing.",
-      "citation": "NFA Compliance Rule 2-8; CFTC Regulation 166.2",
+      "explanation": "Time and price discretion is narrower than trading authority: the customer has specified the contract, quantity, and side.",
+      "citation": "NFA Compliance Rule 2-8(a); CFTC Regulation 166.2",
       "difficulty": 2
     },
     {
@@ -77,7 +77,7 @@
       "prompt": "Discretionary accounts must be reviewed by a supervisory employee and identified in the firm's records.",
       "answer": 0,
       "explanation": "True. The firm must keep a record identifying every discretionary account and must have those accounts reviewed by supervisory personnel, which is part of the Rule 2-9 supervisory obligation.",
-      "citation": "NFA Compliance Rules 2-8 and 2-9",
+      "citation": "NFA Compliance Rule 2-8(a) and (b)",
       "difficulty": 2
     },
     {
@@ -92,7 +92,7 @@
       ],
       "answer": 0,
       "explanation": "A corporate account requires a corporate resolution identifying who is authorised to trade and bind the corporation. Partnerships require the partnership agreement and trusts the trust instrument.",
-      "citation": "CFTC Regulation 1.37; industry account documentation practice",
+      "citation": "Industry account documentation practice",
       "difficulty": 2
     },
     {
@@ -107,7 +107,7 @@
       ],
       "answer": 0,
       "explanation": "Hedge designation drives margin treatment and position-limit treatment. A bona fide hedger receives lower margin and may exceed speculative position limits, because the futures position offsets a real cash exposure.",
-      "citation": "CFTC Regulation 150.1 (formerly 150.1 (formerly 1.3(z))); CEA Section 4a(c)",
+      "citation": "CFTC Regulation 150.1 (formerly 1.3(z)); CEA Section 4a(c)",
       "difficulty": 1
     },
     {
@@ -146,7 +146,7 @@
       ],
       "answer": 0,
       "explanation": "Regulation 1.35 requires time-stamping both when the order is received and when it is executed, which is what makes reconstruction of order handling possible on audit.",
-      "citation": "CFTC Regulation 1.35(a)",
+      "citation": "CFTC Regulation 1.35(b)(1) and (b)(4)",
       "difficulty": 2
     },
     {
@@ -161,7 +161,7 @@
       ],
       "answer": 0,
       "explanation": "The FCM may liquidate to protect itself, and the customer remains liable for any resulting debit balance. The risk disclosure statement warns of exactly this, and no waiting period is required.",
-      "citation": "CFTC Regulation 1.55; customer agreement terms",
+      "citation": "CFTC Regulation 1.55(b)(1)",
       "difficulty": 1
     },
     {
@@ -169,7 +169,7 @@
       "format": "mc",
       "prompt": "A Member will open a futures account only if the customer first agrees to arbitrate all future disputes and waives the right to seek CFTC reparations. This is:",
       "options": [
-        "Improper, because a pre-dispute arbitration agreement may not be a condition of opening the account and may not require waiver of reparations",
+        "Improper: a pre-dispute arbitration agreement cannot be a condition of the account or waive reparations",
         "Proper, because account terms are freely negotiable",
         "Proper if the customer is represented by counsel",
         "Proper if the agreement is signed separately"
@@ -185,7 +185,7 @@
       "prompt": "Customer complaints must be forwarded to supervisory personnel and recorded in a complaint file.",
       "answer": 0,
       "explanation": "True. Prompt handling, escalation to supervision, and maintenance of a complaint file are required, and the file is subject to the Regulation 1.31 retention periods. Concealing a pattern of complaints is itself a supervision failure.",
-      "citation": "NFA Compliance Rule 2-9; CFTC Regulation 1.31",
+      "citation": "NFA Compliance Rule 2-9; NFA Interpretive Notice 9019",
       "difficulty": 2
     },
     {
@@ -215,7 +215,7 @@
       ],
       "answer": 0,
       "explanation": "Regulation 1.55 requires the signed and dated acknowledgement at or before account opening, which necessarily precedes the first trade. The other items are not required.",
-      "citation": "CFTC Regulation 1.55",
+      "citation": "CFTC Regulation 1.55(a)(1)(ii)",
       "difficulty": 1
     },
     {
@@ -230,7 +230,7 @@
       ],
       "answer": 0,
       "explanation": "Written authorisation and the two-year experience requirement are independent conditions, and both must be satisfied. A power of attorney does not cure the experience shortfall; only an NFA waiver would.",
-      "citation": "NFA Compliance Rule 2-8",
+      "citation": "NFA Compliance Rule 2-8(c)",
       "difficulty": 2
     },
     {
@@ -239,7 +239,7 @@
       "prompt": "An account may be designated as a hedge account solely on the customer's assertion, without any ability to demonstrate a cash position.",
       "answer": 1,
       "explanation": "False. A trader claiming hedge treatment must be able to demonstrate the underlying cash position. Claiming hedge status without one is a serious violation and is not cured by the designation on the account form.",
-      "citation": "CFTC Regulation 150.1 (formerly 150.1 (formerly 1.3(z))); CEA Section 4a(c)",
+      "citation": "CFTC Regulation 150.1 (formerly 1.3(z)); CEA Section 4a(c)",
       "difficulty": 2
     },
     {
@@ -247,14 +247,14 @@
       "format": "mc",
       "prompt": "Information that must appear on an order ticket includes:",
       "options": [
-        "Account identification, order type, quantity, contract, and whether the order opens or closes",
+        "Account identification, the order number and the time of receipt",
         "The customer's net worth",
         "The associated person's commission rate",
         "The customer's projected profit"
       ],
       "answer": 0,
       "explanation": "Regulation 1.35 requires account identification, order number, quantity, contract and delivery month, price, and whether the order is to open or close a position, with time stamps on receipt and execution.",
-      "citation": "CFTC Regulation 1.35(a)",
+      "citation": "CFTC Regulation 1.35(b)(1); exchange order-ticket rules",
       "difficulty": 2
     },
     {
@@ -268,7 +268,7 @@
         "A deposit equal to the maintenance requirement"
       ],
       "answer": 0,
-      "explanation": "When equity falls below maintenance, the call requires restoration to the full initial margin level, not merely back up to maintenance. This is the single most tested margin mechanic on the exam.",
+      "explanation": "When equity falls below maintenance, the call requires restoration to the full initial margin level, not merely back up to maintenance.",
       "citation": "Exchange margin rules",
       "difficulty": 1
     },
@@ -284,7 +284,7 @@
       ],
       "answer": 0,
       "explanation": "Futures margin is a performance bond. Nothing is borrowed, so no interest is charged and the customer retains ownership of the funds. Securities margin, by contrast, is a down payment on a broker-financed purchase.",
-      "citation": "CEA Section 4d; exchange margin rules",
+      "citation": "Exchange margin rules",
       "difficulty": 1
     },
     {
@@ -293,7 +293,7 @@
       "prompt": "Because futures margin is a loan from the FCM, the customer is charged interest on the margined amount.",
       "answer": 1,
       "explanation": "False. Futures margin is a performance bond, not borrowed money. No interest is charged, and the customer keeps ownership of the deposited funds.",
-      "citation": "CEA Section 4d",
+      "citation": "Exchange margin rules",
       "difficulty": 1
     },
     {
@@ -316,14 +316,14 @@
       "format": "mc",
       "prompt": "Which is required of a Member firm regarding customer information gathered under Rule 2-30?",
       "options": [
-        "Periodic attempts to verify and update it for active individual customers",
+        "Contact by the carrying FCM at least annually to verify and update it",
         "Annual notarisation by the customer",
         "Filing it with NFA each year",
         "Sharing it with the carrying FCM's clearing member"
       ],
       "answer": 0,
-      "explanation": "The firm must periodically attempt to verify and update the information for active individual customers. There is no filing or notarisation requirement.",
-      "citation": "NFA Compliance Rule 2-30(c)",
+      "explanation": "Rule 2-30(b): for an active customer who is an individual, the FCM Member carrying the account must contact the customer at least annually to verify that the information remains materially accurate and give the customer a chance to correct it.",
+      "citation": "NFA Compliance Rule 2-30(b)",
       "difficulty": 2
     },
     {
@@ -370,29 +370,29 @@
       "format": "mc",
       "prompt": "Which of the following most clearly indicates that an account is discretionary rather than solicited?",
       "options": [
-        "The AP decides what, when, or how much to trade without contacting the customer",
+        "The AP chooses the contract or the quantity without the customer specifying them",
         "The AP recommends trades that the customer usually accepts",
         "The customer trades frequently on the AP's advice",
         "The AP calls the customer before each trade"
       ],
       "answer": 0,
-      "explanation": "Discretion means deciding what, when, or how much to trade without contacting the customer first. A customer who habitually accepts recommendations has still made each decision, so the account is solicited, not discretionary.",
-      "citation": "NFA Compliance Rule 2-8; CFTC Regulation 166.2",
+      "explanation": "Discretion means deciding what or how much (the contract and the quantity); time-and-price discretion alone does not make an account discretionary, and needs no written authorisation to trade without contacting the customer first. A customer who habitually accepts recommendations has still made each decision, so the account is solicited, not discretionary.",
+      "citation": "NFA Compliance Rule 2-8(a); CFTC Regulation 166.2",
       "difficulty": 2
     },
     {
       "id": "reg.accounts.029",
       "format": "mc",
-      "prompt": "A customer instructs a Member to transfer their account to another firm. Under NFA Compliance Rule 2-27 the Member must:",
+      "prompt": "On a customer's signed instruction to transfer an account, the carrying Member must confirm balances and open positions to the receiving Member within:",
       "options": [
-        "Transfer promptly, without delaying to retain the business",
-        "Transfer within 30 days of receiving written notice",
-        "Obtain NFA approval before transferring open positions",
-        "Close all open positions before transferring"
+        "Two business days, and then transfer within three business days",
+        "Thirty days",
+        "Five business days",
+        "Ten business days"
       ],
       "answer": 0,
-      "explanation": "Rule 2-27 requires prompt transfer. A Member may not delay to keep the business or to press the customer to reconsider, and open positions move with the funds supporting them.",
-      "citation": "NFA Compliance Rule 2-27",
+      "explanation": "Rule 2-27(a): the carrying Member confirms all balances and open positions to the receiving Member within two business days of the signed instruction, and effects the transfer within three business days of the day the confirmation was due, or such further time as due diligence requires.",
+      "citation": "NFA Compliance Rule 2-27(a)",
       "difficulty": 2
     },
     {
@@ -400,23 +400,8 @@
       "format": "tf",
       "prompt": "A carrying Member may retain a customer's entire balance during an account transfer to protect itself against future claims.",
       "answer": 1,
-      "explanation": "False. Under Rule 2-27 the Member may retain only what is genuinely required to secure positions still open at the transferring firm. Holding the whole balance defeats the customer's right to move.",
-      "citation": "NFA Compliance Rule 2-27",
-      "difficulty": 3
-    },
-    {
-      "id": "reg.accounts.031",
-      "format": "mc",
-      "prompt": "Which NFA rule carries the general obligations a Member owes in respect of the customer accounts it carries?",
-      "options": [
-        "Rule 2-11",
-        "Rule 2-27",
-        "Rule 2-38",
-        "Rule 2-45"
-      ],
-      "answer": 0,
-      "explanation": "Rule 2-11 covers customer accounts generally. Rule 2-27 is the narrower transfer rule, 2-38 is business continuity, and 2-45 concerns loans from a pool to its operator.",
-      "citation": "NFA Compliance Rule 2-11",
+      "explanation": "False. Rule 2-27 requires the carrying Member, on a signed customer instruction, to confirm all balances and open positions to the receiving Member within two business days and to effect the transfer within three business days after that, or such further time as due diligence requires. Nothing permits holding the balance back.",
+      "citation": "NFA Compliance Rule 2-27(a)",
       "difficulty": 3
     },
     {
@@ -457,6 +442,45 @@
       "explanation": "An adjustment to an account must carry a documented reason and supervisory review. An undocumented adjustment is indistinguishable from concealing an error, which is why the record matters more than the amount.",
       "citation": "NFA Compliance Rule 2-9; NFA complaint handling requirements",
       "difficulty": 3
+    },
+    {
+      "id": "reg.accounts.035",
+      "format": "mc",
+      "prompt": "An FCM that sells commodity options receives a written customer complaint about an option trade. The record it must make of that complaint shows:",
+      "options": [
+        "The date received, the AP who serviced or the IB who introduced the account, a general description of the matter, and any action taken",
+        "The customer's net worth and trading experience",
+        "Only the date received and the dollar amount claimed",
+        "Nothing, provided the complaint is resolved within 30 days"
+      ],
+      "answer": 0,
+      "explanation": "Regulation 33.4(b)(4) requires each member FCM that offers or sells commodity options to retain all written option customer complaints and to record the date the complaint was received, the associated person who serviced or the introducing broker who introduced the account, a general description of the matter complained of, and what, if any, action the FCM took.",
+      "citation": "CFTC Regulation 33.4(b)(4)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.accounts.036",
+      "format": "tf",
+      "prompt": "An FCM may discard a written option customer complaint once the customer's account has been credited and the customer is satisfied.",
+      "answer": 1,
+      "explanation": "False. Regulation 33.4(b)(4) requires member FCMs that offer or sell commodity options to retain all written option customer complaints and a record of the date received, the associated person or introducing broker involved, the matter complained of and the action taken. Resolving the complaint is the action to be recorded, not a reason to discard the file.",
+      "citation": "CFTC Regulation 33.4(b)(4)",
+      "difficulty": 1
+    },
+    {
+      "id": "reg.accounts.037",
+      "format": "mc",
+      "prompt": "A supervisor reviewing a branch office notices a pattern of error trades and position transfers in one AP's customer accounts. Under NFA's supervision guidance these should be:",
+      "options": [
+        "Investigated to confirm the transactions were legitimate and properly effected",
+        "Ignored if each affected customer's equity increased",
+        "Reported to the CFTC on Form 40",
+        "Reversed automatically at month end"
+      ],
+      "answer": 0,
+      "explanation": "NFA Interpretive Notice 9019, issued under Compliance Rule 2-9, requires regular reviews of account activity and states that unusual patterns of position transfers or error trades should be investigated to ensure the transactions were legitimate and properly effected, with escalation to supervisory personnel where appropriate.",
+      "citation": "NFA Compliance Rule 2-9; NFA Interpretive Notice 9019",
+      "difficulty": 2
     }
   ]
 }

@@ -1,0 +1,69 @@
+Source: https://www.ecfr.gov/api/versioner/v1/full/2026-09-01/title-17.xml?part=16
+Fetched: 2026-09-23
+
+PART 16—REPORTS BY CONTRACT MARKETS AND SWAP EXECUTION FACILITIES
+Authority:7 U.S.C. 2, 6a, 6c, 6g, 6i, 7, and 7b-3.
+§ 16.00 Clearing member reports.
+(a) Information to be provided. Each reporting market shall submit to the Commission, in accordance with paragraph (b) of this section, a report for each business day, showing for each clearing member, by proprietary and customer account, the following information separately for futures by commodity and by future, and, for options, by underlying futures contract (for options on futures contracts) or by underlying commodity (for other commodity options), and by put, by call, by expiration date and by strike price:
+(1) The total of all long open contracts and the total of all short open contracts carried at the end of the day covered by the report, excluding from open futures contracts the number of contracts against which delivery notices have been stopped or against which delivery notices have been issued by the clearing organization of the reporting market;
+(2) The quantity of contracts bought and the quantity of contracts sold during the day covered by the report;
+(3) [Reserved]
+(4) The quantity of purchases of futures for commodities or for derivatives positions and the quantity of sales of futures for commodities or for derivatives positions which are included in the total quantity of contracts bought and sold during the day covered by the report, and the names of the clearing members who made the purchases or sales;
+(5) For futures, the quantity of the commodity for which delivery notices have been issued by the clearing organization of the reporting market and the quantity for which notices have been stopped during the day covered by the report.
+(b) Form, manner and time of filing reports. Unless otherwise approved by the Commission or its designee, reporting markets shall submit the information required by paragraph (a) of this section as follows:
+(1) Using the format, coding structure, and electronic data transmission procedures approved in writing by the Commission or its designee; provided however, the information shall be made available to the Commission or its designee in hard copy upon request; and
+(2) When such data is first available but not later than 12:00 p.m. on the business day following the day to which the information pertains. Unless otherwise specified by the Commission or its designee, the stated time is eastern time for information concerning markets located in that time zone, and central time for information concerning all other markets.
+(c) Exclusively self-cleared contracts. Unless determined otherwise by the Commission, paragraph (a) of this section shall not apply to transactions involving exclusively self-cleared contracts.
+(Approved by the Office of Management and Budget under control number 3038-0009)
+[46 FR 54526, Nov. 3, 1981, as amended at 46 FR 63036, Dec. 30, 1981; 47 FR 57014, Dec. 22, 1982; 51 FR 4717, Feb. 7, 1986; 52 FR 18910, May 20, 1987; 62 FR 24031, May 2, 1997; 69 FR 76398, Dec. 21, 2004; 71 FR 37818, July 3, 2006; 77 FR 66333, Nov. 2, 2012]
+§ 16.01 Publication of market data on futures, swaps and options thereon: trading volume, open contracts, prices, and critical dates.
+(a) Trading volume and open contracts. (1) Each reporting market, as defined in part 15 of this chapter, must separately record for each business day the information prescribed in paragraphs (a)(2)(i) through (vi) of this section for each of the following contract categories:
+(i) For futures, by commodity and by futures expiration date;
+(ii) For options, by underlying futures contracts for options on futures contracts or by underlying commodity for options on commodities, and by put, by call, by expiration date and by strike price;
+(iii) For swaps or class of swaps, by product type and by term life of the swap; and
+(iv) For options on swaps or classes of options on swaps, by underlying swap contracts for options on swap contracts or by underlying commodity for options on swaps on commodities, and by put, by call, by expiration date and by strike price.
+(2) Each reporting market must record for each trading session the following trading volume and open interest summary data:
+(i) The option delta, where a delta system is used;
+(ii) The total gross open contracts for futures, excluding those contracts against which delivery notices have been stopped;
+(iii) For futures products that specify delivery, open contracts against which delivery notices have been issued on that business day;
+(iv) The total volume of trading, excluding transfer trades or office trades:
+(A) For swaps and options on swaps, trading volume shall be reported in terms of the number of contracts traded for standard-sized contracts (i.e., contracts with a set contract size for all transactions) or in terms of notional value for non-standard-sized contracts (i.e., contracts whose contract size is not set and can vary for each transaction).
+(B) [Reserved]
+(v) The total volume of futures/options/swaps/swaptions exchanged for commodities or for derivatives positions that are included in the total volume of trading; and
+(vi) The total volume of block trades included in the total volume of trading.
+(b) Prices. (1) Each reporting market must record the following contract types separately
+(i) For futures, by commodity and by futures expiration;
+(ii) For options, by underlying futures contracts for options on futures contracts or by underlying commodity for options on commodities, and by put, by call, by expiration date and by strike price;
+(iii) For swaps, by product type and contract month or term life of the swap; and
+(iv) For options on swaps or classes of options on swaps, by underlying swap contracts for options on swap contracts or by underlying commodity for options on swaps on commodities, and by put, by call, by expiration date and by strike price.
+(2) Each reporting market must record for the trading session and for the opening and closing periods of trading as determined by each reporting market:
+(i) The opening and closing prices of each futures, option, swap or swaption;
+(ii) The price that is used for settlement purposes, if different from the closing price; and
+(iii) The lowest price of a sale or offer, whichever is lower, and the highest price of a sale or bid, whichever is higher, that the reporting market reasonably determines accurately reflects market conditions. Bids and offers vacated or withdrawn shall not be used in making this determination. A bid is vacated if followed by a higher bid or price and an offer is vacated if followed by a lower offer or price.
+(3) If there are no transactions, bids, or offers during the opening or closing periods, the reporting market may record as appropriate:
+(i) The first price (in lieu of opening price data) or the last price (in lieu of closing price data) occurring during the trading session, clearly indicating that such prices are the first and last prices; or
+(ii) Nominal opening or nominal closing prices that the reporting market reasonably determines to accurately reflect market conditions, clearly indicating that such prices are nominal.
+(4) Additional information. Each reporting market must record the following information with respect to transactions in commodity futures, commodity options, swaps or options on swaps on that reporting market:
+(i) The method used by the reporting market in determining nominal prices and settlement prices; and
+(ii) If discretion is used by the reporting market in determining the opening and/or closing ranges or the settlement prices, an explanation that certain discretion may be employed by the reporting market and a description of the manner in which that discretion may be employed. Discretionary authority must be noted explicitly in each case in which it is applied (for example, by use of an asterisk or footnote).
+(c) Critical dates. Each reporting market must report to the Commission, for each futures contract, the first notice date and the last trading date, and for each option contract, the expiration date in accordance with paragraph (d) of this section.
+(d) Form, manner and time of filing reports. Unless otherwise approved by the Commission or its designee, reporting markets must submit to the Commission the information specified in paragraphs (a), (b), and (c) of this section as follows:
+(1) Using the format, coding structure and electronic data transmission procedures approved in writing by the Commission or its designee; provided however, that the information must be made available to the Commission or its designee in hard copy upon request;
+(2) When each such form of the data is first available, but not later than 7:00 a.m. on the business day following the day to which the information pertains for the delta factor and settlement price and not later than 12:00 p.m. for the remainder of the information. Unless otherwise specified by the Commission or its designee, the stated time is U.S. eastern standard time for information concerning markets located in that time zone, and U.S. central time for information concerning all other markets; and
+(3) For information on reports to the Commission for swap or options on swap contracts, refer to part 20 of this chapter.
+(e) Publication of recorded information. (1) Reporting markets must make the information in paragraph (a) of this section readily available to the news media and the general public without charge, in a format that readily enables the consideration of such data, no later than the business day following the day to which the information pertains. The information in paragraphs (a)(2)(iv) through (vi) of this section shall be made readily available in a format that presents the information together.
+(2) Reporting markets must make the information in paragraphs (b)(2) and (3) of this section readily available to the news media and the general public, and the information in paragraph (b)(4)(ii) of this section readily available to the general public, in a format that readily enables the consideration of such data, no later than the business day following the day to which the information pertains. Information in paragraph (b)(4)(i) of this section must be made available in the registered entity's rulebook, which is publicly accessible on its Web site.
+[77 FR 36696, June 19, 2012, as amended at 77 FR 66333, Nov. 2, 2012]
+§ 16.02 Daily trade and supporting data reports.
+Reporting markets shall provide trade and supporting data reports to the Commission on a daily basis. Such reports shall include transaction-level trade data and related order information for each futures or options contract. Reports shall also include time and sales data, reference files and other information as the Commission or its designee may require. All reports must be submitted at the time, and in the manner and format, and with the specific content specified by the Commission or its designee. Upon request, such information shall be accompanied by data that identifies or facilitates the identification of each trader for each transaction or order included in a submitted trade and supporting data report if the reporting market maintains such data.
+[74 FR 12190, Mar. 23, 2009]
+§§ 16.03-16.05 [Reserved]
+§ 16.06 Errors or omissions.
+Unless otherwise approved by the Commission or its designee, reporting markets shall file corrections to errors or omissions in data previously filed with the Commission pursuant to §§ 16.00 and 16.01 in the format and using the coding structure and electronic data submission procedures approved in writing by the Commission or its designee.
+[71 FR 37819, July 3, 2006]
+§ 16.07 Delegation of authority to the Director of the Division of Data and to the Director of the Division of Market Oversight.
+(a) The Commission hereby delegates, until the Commission orders otherwise, the authority set forth in paragraphs (b) and (c) of this section to the Director of the Division of Data, with the concurrence of the Director of the Division of Market Oversight, or such other employee or employees as the Directors each may designate. The Commission hereby delegates, until the Commission orders otherwise, the authority set forth in paragraph (d) of this section to the Director of the Division of Data, to be exercised by such Director or by such other employee or employees of such Director as may be designated by the Director. The Directors may submit to the Commission for its consideration any matter which has been delegated in this paragraph. Nothing in this paragraph prohibits the Commission, at its election, from exercising the authority delegated in this paragraph.
+(b) Pursuant to §§ 16.00(b) and 16.01(d), as applicable, the authority to determine whether reporting markets must submit data in hard copy, and the time that such data may be submitted where the Director determines that a reporting market is unable to meet the requirements set forth in the regulations.
+(c) Pursuant to §§ 16.00(b)(1), 16.01(d)(1), and 16.06, the authority to approve the format, coding structure and electronic data transmission procedures used by reporting markets.
+(d) Pursuant to § 16.02, the authority to determine the specific content of any daily trade and supporting data report, request that such reports be accompanied by data that identifies or facilitates the identification of each trader for each transaction or order included in a submitted trade and supporting data report, and establish the time for the submission of and the manner and format of such reports.
+[82 FR 28767, June 26, 2017, as amended at 89 FR 71809, Sept. 4, 2024]

@@ -140,9 +140,9 @@
     {
       "id": "mk.options.010",
       "format": "tf",
-      "prompt": "Writing a covered call against a cash position is a protective hedge that limits downside risk substantially.",
+      "prompt": "Writing a covered call against a cash position limits downside risk substantially.",
       "answer": 1,
-      "explanation": "False. A covered call generates premium income and provides downside protection only to the extent of the premium received, while capping the upside at the strike. Describing it as a protective hedge is a common wrong answer.",
+      "explanation": "False. A covered call protects only to the extent of the premium received and caps the upside at the strike.",
       "citation": "Options strategy conventions",
       "difficulty": 2
     },
@@ -194,17 +194,17 @@
     {
       "id": "mk.options.014",
       "format": "mc",
-      "prompt": "The general rule that removes the need to memorise all four vertical spreads is:",
+      "prompt": "A trader buys a $5.00 corn call and sells a $5.40 corn call with the same expiry. The trader wants the spread to:",
       "options": [
-        "A debit spread needs the market to move in the direction the long leg favours, past the short strike for maximum profit; a credit spread profits from the market not moving",
-        "All spreads profit from rising volatility",
-        "Credit spreads always have unlimited risk",
-        "Debit spreads always expire worthless"
+        "Widen, with the market at or above $5.40",
+        "Narrow, with the market at or below $5.00",
+        "Narrow, with the market at $5.20",
+        "Widen, with the market below $5.00"
       ],
       "answer": 0,
-      "explanation": "Debit spreads need movement in the direction of the long leg, with maximum profit once the market is through the short strike; credit spreads profit from the market staying put, with maximum profit equal to the credit received.",
+      "explanation": "A call bull spread is a debit spread. It reaches maximum profit when the difference between the two premiums widens to the full strike difference, which happens with the market at or above the higher strike.",
       "citation": "Options strategy conventions",
-      "difficulty": 3
+      "difficulty": 2
     },
     {
       "id": "mk.options.015",
@@ -352,8 +352,8 @@
         "Has unlimited risk"
       ],
       "answer": 0,
-      "explanation": "The futures hedge locks in about $4.50 in both directions. The put floors at about $4.30 but leaves the upside open above $4.70, which is the trade-off the exam tests.",
-      "citation": "Hedging theory",
+      "explanation": "The futures hedge locks in $4.50 in both directions. The put floors the price at $4.30 and leaves gains above $4.70 available.",
+      "citation": "Options strategy conventions",
       "difficulty": 2
     },
     {
@@ -570,21 +570,6 @@
       "difficulty": 3
     },
     {
-      "id": "mk.options.040",
-      "format": "mc",
-      "prompt": "Why does a delta hedge require rebalancing?",
-      "options": [
-        "Delta changes as the underlying moves",
-        "Margin requirements change daily",
-        "Options expire",
-        "The exchange adjusts strikes"
-      ],
-      "answer": 0,
-      "explanation": "Delta is not constant — it rises toward 1 as a call goes deeper in the money and falls toward 0 as it goes out. The hedge ratio therefore drifts and must be adjusted.",
-      "citation": "Options pricing conventions",
-      "difficulty": 3
-    },
-    {
       "id": "mk.options.041",
       "format": "mc",
       "prompt": "An arbitrage spread is distinguished by the fact that:",
@@ -598,6 +583,66 @@
       "explanation": "An arbitrage spread exploits a relationship that must hold — a conversion, an option against its synthetic equivalent, the same contract across two venues — rather than taking a directional view.",
       "citation": "Options arbitrage conventions",
       "difficulty": 3
+    },
+    {
+      "id": "mk.options.042",
+      "format": "mc",
+      "prompt": "A trader buys a $5.40 corn put and sells a $5.00 corn put with the same expiry. For maximum profit the trader wants the spread to:",
+      "options": [
+        "Widen, with the market at or below $5.00",
+        "Narrow, with the market at or above $5.40",
+        "Narrow, with the market at $5.20",
+        "Widen, with the market above $5.40"
+      ],
+      "answer": 0,
+      "explanation": "A put bear spread is a debit spread. Maximum profit is the strike difference less the debit, reached when the premium difference widens to $0.40 with the market at or below the lower strike.",
+      "citation": "Options strategy conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.options.043",
+      "format": "mc",
+      "prompt": "A trader buys a December corn $4.50 call for 18 cents ($900) and later sells it for 30 cents. The return on equity is:",
+      "options": [
+        "66.7%",
+        "40%",
+        "33.3%",
+        "12%"
+      ],
+      "answer": 0,
+      "explanation": "Profit is 12 cents × 5,000 = $600. $600 / $900 = 66.7%.",
+      "citation": "Options strategy conventions",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.options.044",
+      "format": "mc",
+      "prompt": "A trader buys a crude oil $75 put for $2.10. At expiry crude is $70. The result on one 1,000-barrel contract is:",
+      "options": [
+        "A profit of $2,900",
+        "A profit of $5,000",
+        "A loss of $2,100",
+        "A profit of $4,790"
+      ],
+      "answer": 0,
+      "explanation": "Intrinsic value is $5.00; less the $2.10 premium leaves $2.90 × 1,000 = $2,900. Break-even was $72.90.",
+      "citation": "Options strategy conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.options.045",
+      "format": "mc",
+      "prompt": "A feed manufacturer buys a $4.50 corn call for 20 cents instead of buying futures. Ignoring basis, the maximum effective purchase price is:",
+      "options": [
+        "$4.70",
+        "$4.50",
+        "$4.30",
+        "$4.20"
+      ],
+      "answer": 0,
+      "explanation": "The call caps the purchase price at the $4.50 strike plus the 20-cent premium, $4.70, while leaving the benefit of a price decline available.",
+      "citation": "Options strategy conventions",
+      "difficulty": 2
     }
   ]
 }

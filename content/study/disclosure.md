@@ -18,17 +18,27 @@ risk disclosure statement and obtain the customer's **signed and dated acknowled
 is *at or before* the time the account is opened — not after the first trade, and not on the
 confirmation.
 
-Content the statement must convey:
+The statement's wording is prescribed by Regulation 1.55(b), and its points are examined by
+substance:
 
-- Loss may **exceed the amount deposited**. Futures is not a limited-liability instrument for the
-  customer, and this is the single most examined point in the section.
-- Leverage means a small price move produces a large proportional gain or loss.
-- **Stop-loss orders may not limit losses** to the intended amount — a market that gaps or goes
-  limit-locked may not offer an execution at the stop price.
-- Positions may be liquidated by the firm if margin calls are unmet.
-- **Spread positions are not necessarily less risky** than outright long or short positions.
-- The high degree of leverage can work **against** the customer as well as for them.
-- Under some market conditions it may be **difficult or impossible to liquidate** a position.
+- Loss may **exceed the amount deposited**: a total loss of the funds on deposit is possible, and
+  the customer is liable for any resulting **deficit**. This is the single most examined point in
+  the section.
+- Margin calls may come **on short notice**, and unmet calls mean the position may be
+  **liquidated at a loss**.
+- Customer funds are **not insured** against the FCM's bankruptcy, are **not protected by SIPC**,
+  and are generally **not guaranteed by the clearinghouse**.
+- Customer funds are **commingled** with other customers' funds, and may be **invested** by the
+  FCM in the instruments Regulation 1.25 permits.
+- Under some market conditions it may be **difficult or impossible to liquidate** a position, for
+  example at a **limit move**.
+- A **spread position may not be less risky** than an outright long or short position.
+- **Leverage** can work **against** the customer as well as for them.
+- The FCM must publish **firm-specific disclosures** on its website.
+
+The older statement's warning that a stop-loss order may not limit losses is no longer in the
+prescribed text; the mechanics behind it (a stop becomes a market order, and a locked market
+offers no fill) are still examined under order types.
 
 Two further disclosures ride with it and are tested by name. The **bankruptcy disclosure**
 (Regulation 190.10) tells the customer that in an FCM insolvency customer property is shared
@@ -64,18 +74,18 @@ statement, on the theory that a sophisticated party knows the risks.
 
 ## Disclosure Documents — CFTC Part 4
 
-A registered **CPO** (Reg 4.21 / 4.24 / 4.26) or **CTA** (Reg 4.31 / 4.34 / 4.36) must deliver a
-Disclosure Document to a prospective participant or client **before** accepting funds or entering
-into an advisory agreement — for a pool, no later than the time the subscription agreement is
-delivered — and must obtain a signed acknowledgement of receipt.
+A registered **CPO** (Reg 4.21 / 4.24 / 4.26) must deliver a Disclosure Document to a prospective
+participant **no later than the time it delivers the subscription agreement**. A registered **CTA**
+(Reg 4.31 / 4.34 / 4.36) must deliver its document **no later than the time it enters into the
+advisory agreement**, and must obtain the client's **signed acknowledgement of receipt** (Reg
+4.31(b)). The acknowledgement requirement for pools was removed; it survives only for CTAs.
 
 Hard rules that generate questions:
 
-- The document must be **filed with NFA** and may not be used until the review period has run or
-  NFA has cleared it.
-- A document may **not be dated more than 12 months** before the date of use. This was formerly
-  nine months, and older prep material and some exam items still say nine. If a question offers
-  only nine months, it is testing the older rule; if it offers both, twelve is current.
+- The document must be **filed with NFA at least 21 days before first use** (Reg 4.26(d) and NFA
+  Rule 2-13(c)), electronically, and NFA reviews it. Filing and review are not approval.
+- A document may **not be dated more than 12 months** before the date of use (Reg 4.26(a)(2) and
+  4.36(b)). Older prep material says nine months; the regulation now says twelve.
 - Material changes require **amendment within 21 days**, and a corrected document must be
   distributed.
 - The **cover page** carries a prescribed cautionary legend stating that the CFTC has not passed
@@ -115,16 +125,17 @@ a legend stating that the document has not been filed with or reviewed by the CF
 
 ## NFA Compliance Rule 2-35
 
-NFA's own rule on CPO and CTA Disclosure Documents requires that they be filed with NFA and
-reviewed before use, which is the mechanism behind the filing requirement above. Rule **2-34**
-separately governs CTA performance reporting: a CTA must be able to substantiate every performance
-figure it publishes, and must present it in the prescribed form rather than a flattering one of its
-own devising.
+NFA's own rule on CPO and CTA Disclosure Documents requires that they be written **clearly and
+concisely in plain English**, and governs the two-part format of a Disclosure Document and
+Statement of Additional Information. The filing requirement itself sits in Rule **2-13(c)** and
+CFTC Regulation 4.26(d). Rule **2-34** governs CTA performance reporting: a Member CTA must
+calculate rate of return using **nominal account size** as the denominator, under Regulation
+4.35(a)(6), and must disclose how partially funded accounts are treated.
 
 ## NFA Compliance Rule 2-30 sits on top
 
-Independent of the CFTC regime, NFA requires the Member to obtain, for an individual customer who
-is not an **eligible contract participant**:
+Independent of the CFTC regime, NFA requires the Member to obtain, for **every individual
+customer** and for any other customer who is not an **eligible contract participant**:
 
 - True **name, address, and principal occupation or business**
 - Current estimated **annual income and net worth**
@@ -140,5 +151,6 @@ candidates who arrive from a securities background.
 A customer may **decline** to give some of the information. The Member records the refusal and
 may still open the account; it may not invent the missing figures.
 
-For an **active individual customer**, the firm must periodically attempt to **verify and update**
-the information.
+For an **active individual customer**, the carrying FCM must contact the customer **at least
+annually** to verify that the information remains materially accurate and give the customer a
+chance to correct it (Rule 2-30(b)).

@@ -28,17 +28,20 @@ standards to IBs.
 
 No Member or Associate shall:
 
-- **Cheat, defraud, or deceive** any customer, or attempt to
+- **Cheat, defraud, or deceive** any customer, or attempt to (2-2(a))
+- **Bucket** a customer's order: take the other side without executing it competitively (2-2(b))
 - Make any **false report or statement**, or cause a false record to be made
 - Deceive by a **wilful omission** of a material fact
-- Engage in any **manipulative** act or practice
-- **Front-run**: trade ahead of a customer order for the firm's own benefit
-- **Bucket** an order: take the other side of a customer order without proper execution
-- **Churn**: trade excessively in a discretionary or controlled account to generate commissions
-  rather than to serve the customer's objectives
+- Engage in any **manipulative** act or practice regarding price (2-2(e))
 
-Churning has three elements: control over the account, excessive trading in light of the
-customer's objectives, and intent to generate commissions. Volume alone does not establish it.
+Two related abuses are charged under Rule 2-4 rather than 2-2. **Front-running** — knowingly
+trading ahead of a customer order — violates just and equitable principles of trade (Interpretive
+Notice 9041), and Regulations 155.3 and 155.4 require FCMs and IBs to have procedures against it.
+**Churning** — trading a controlled account excessively to generate commissions rather than to
+serve the customer — is fraud under the Act and a 2-4 violation; NFA's supervision guidance tells
+firms to watch commission-to-equity ratios for it. Churning has three elements: control over the
+account, excessive trading in light of the customer's objectives, and intent. Volume alone does
+not establish it.
 
 > [!GOTCHA] Bucketing needs no customer loss
 > A broker who takes the other side of a customer's order at a fair price, without sending it to
@@ -80,8 +83,7 @@ obligation.
 - Stating or implying that futures trading is **suitable for everyone**
 - Representing that **NFA or the CFTC has approved** the firm, its material, or the merits of a
   transaction. No regulator approves the merits of anything.
-- Sharing in customer profits or losses without written authorisation and proportionate capital
-  contribution
+- Sharing in customer profits or losses without the customer's **prior written authorisation**
 - **Trading against** a customer order
 - **Accommodation trading** — non-competitive trades arranged to give a party a particular price
 - **Wash trading** — trades with no change in beneficial ownership, entered to create the
@@ -97,12 +99,14 @@ of Appeals**.
 
 The steps and instruments, in ascending order of severity:
 
-- A **warning letter** from NFA's compliance staff records that conduct was noticed where a formal
-  complaint is not warranted. It is not a disciplinary action and is not appealable, but it is on
-  file and a repeat is treated more seriously.
+- A **warning letter** is issued, or caused to be issued, by the **Business Conduct Committee**
+  when it closes a matter without a Complaint (Rule 3-2(b)). It is not a disciplinary action and
+  is not appealable, but it is on file and a repeat is treated more seriously.
 - A **complaint** issued by the Business Conduct Committee begins a formal proceeding. The
-  respondent may answer, or may submit an **offer to settle**, which the Committee may accept
-  without a hearing.
+  respondent must **answer within 30 days**; failing to answer is deemed an admission and a waiver
+  of hearing. The respondent may instead submit an **offer to settle**, which the Committee or the
+  Hearing Panel may accept without a hearing; once submitted it cannot be withdrawn, and if
+  rejected it is void and is not an admission (Rule 3-11).
 - A **Member Responsibility Action** (MRA) is an emergency measure taken **before** any hearing
   where a Member's conduct threatens customer funds, the market, or NFA's ability to investigate.
   It can suspend the Member or restrict its business immediately; the Member may request a prompt
@@ -120,10 +124,10 @@ sequential steps — a customer chooses a forum.
 
 Several NFA Compliance Rules are short, self-contained, and examined directly.
 
-**Rule 2-3 — sharing in profits.** An Associate may not share in the profits or losses of a
-customer account unless the customer has authorised it in writing **and** the Associate's share is
-proportionate to the capital they contributed. Sharing in gains without putting capital at risk
-creates an incentive pointed away from the customer.
+**Rule 2-3 — sharing in profits.** No Member or Associate may share, directly or indirectly, in the
+profits or losses of a customer's account unless the customer's **prior written authorisation** is
+obtained. That is the whole rule. The securities-industry requirement that the broker's share be
+proportionate to capital contributed is **not** an NFA rule, and an option that adds it is wrong.
 
 **Rule 2-5 — cooperation in NFA investigations.** Members and Associates must cooperate promptly
 with NFA investigations, examinations and proceedings, and must produce requested records and
@@ -146,8 +150,9 @@ is the rule behind the point that no regulator ever passes on the merits of anyt
 
 **Rule 2-38 — business continuity and disaster recovery.** Each Member must establish a written
 business continuity and disaster recovery plan, keep it current, and provide NFA with emergency
-contact information. The plan must address how the firm would continue or promptly resume
-operations, and how customers would reach their funds and positions.
+contact information. The plan must be reasonably designed to let the Member **continue operating,
+re-establish operations, or transfer its business to another Member** with minimal disruption to
+customers, other Members and the markets.
 
 ## NFA Compliance Rules at a glance
 

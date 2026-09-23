@@ -1,0 +1,318 @@
+Source: https://www.nfa.futures.org/registration-membership/study-outlines/index.html
+Fetched: 2026-09-23
+
+Series 3 – National Commodity Futures Examination
+ Registration Rule 401 requires each individual who is applying for NFA membership as a futures commission merchant (FCM), retail foreign exchange dealer (RFED), introducing broker (IB), commodity pool operator (CPO), or commodity trading advisor (CTA), or as an associated person (AP) of these entities, to satisfy proficiency requirements. In most cases, an individual seeking NFA membership or registration as an AP is required to pass the National Commodity Futures Examination (NCFE or Series 3) unless:
+­the individual passed the Series 3 with two years of the date the application is filed;
+the individual is currently registered as a floor broker; or
+the individual passed the Series 3 more than two years preceding the application and since that date has not had a continuous registration gap for more than two years as an AP or FB or FCM, IB, CPO, or CTA that is a Member of NFA.
+Major Subject Areas of the Examination
+The following is a general listing of the major subject areas covered by the examination and does not represent an exhaustive list of the actual test questions.
+Part 1 – Futures Trading Theory and Basic Functions Terminology
+General Theory
+Development of futures market
+Futures and securities compared
+Rights
+Obligations
+Transfer of ownership
+The Futures Contract
+Futures and forward contracts compared
+Offset provisions
+The clearinghouse function
+Clearing members
+Non-clearing members
+Delivery provisions
+Basis grade
+Premiums
+Discounts
+The Structure of Futures Markets
+Normal markets
+Carrying charges
+“Full carry” markets
+Inverted markets
+Supply shortages
+Other factors
+Hedging Theory
+Risk reduction
+Unhedged position
+Effect on pricing of cash markets
+Short hedging
+Typical short hedgers: farmers, producers, holders of inventory
+Effect on pricing of cash markets
+Long hedging
+Typical long hedgers: processors, manufacturers, exporters
+Protection against price rise
+Speculative Theory 
+Leverage
+Risk
+Market liquidity
+Price volatility
+General Futures Terminology 
+Associated Person
+Basis
+Carrying charges
+Churning
+ Clearinghouse
+Commodity Pool Operator
+Commodity Trading Advisor
+Deferred
+Discount
+Futures Commission Merchant 
+First Notice Day
+Floor Broker
+Floor Trader
+Forward contract
+Introducing Broker
+Limit up/down
+Lock limit
+Long
+Normal Market
+Pit
+Position Trader
+Scalper
+Short
+Spot
+Warehouse receipt
+General Options Terminology
+At-the-money
+ Call
+ Conversion
+ Delta
+ Exercise 
+ Expiration 
+ Grantor 
+ In-the-money 
+ Intrinsic Value
+Out-of-the-money
+ Premium
+ Put
+ Spread
+ Straddle
+ Strangle
+ Synthetic Options/Futures
+ Time value
+ Writer
+Futures Margins, Options Premiums, Price Limits, Futures Settlements, Delivery, Exercise, and Assignment
+Margin Requirements
+The nature of futures margin
+Performance bond
+Comparison with securities margin
+Authority of exchanges to establish and revise requirements
+Initial and maintenance requirements
+Documentation: margin agreement, transfer of funds agreement
+Margin calculations
+Initial
+Maintenance/variation
+Effects of substantial price movement
+Effects of change in requirements on new and existing positions
+Withdrawal of excess equity
+Alternative calculations
+Hedge margin
+Spread margin
+Options Premiums
+Intrinsic value
+Time value
+The delta
+Premium quotations
+Price Limits
+Effect of limit-up/down price change
+Expanded limits
+Effects on margin of limit moves
+Lock limit
+Circuit breakers
+Offsetting Contracts, Settlements, Delivery
+Liquidating long and short positions
+First notice day
+Trading in the spot month
+The clearinghouse role in the delivery
+Delivery notices
+Physical delivery, warehouse receipts
+EFP’s
+Options Exercise, Assignment, Settlement
+Process of assignment
+Margin requirements upon exercise
+Final trading/exercise dates
+Types of Orders, Customer Accounts, Price Analysis
+Basic Characteristics and Uses of
+Market orders
+Stop orders
+Stop-limit orders
+Market-if-touched orders
+Orders on electronic markets
+Additional Orders
+Good till canceled (GTC)
+Fill-or-kill
+Market on close (MOC)
+One cancels the other (OCO)
+Technical Price Analysis
+Charts
+Trendlines
+Support/resistance levels
+Congestion areas
+Gaps
+Volume and open interest
+Fundamental Price Analysis
+Effects of economic or political instability
+Supply and demand elasticity
+U.S. agricultural policies
+Crop years
+Interest Rate Analysis
+Yield curves: positive, inverted, flat
+Effects of governmental policies
+Tax policy
+Monetary policy
+Basic Hedging, Basis Calculations, Hedging Futures
+Short Hedging and Long Hedging
+Anticipatory hedges
+Long the basis/short the basis
+The Basis
+How determined
+Effect of basis charge on
+The short hedger
+The long hedger
+Effect on price of commodity actually delivered or purchased
+Transportation costs
+Variation in deliverable grades
+The basis in financial markets
+Short-term rates vs. long-term rates
+Hedging Calculations
+Net result of hedge
+Net price received upon purchase or sale
+Examples
+Grains
+ Livestock
+ Foodstuffs
+ Metals
+ Energy
+ Lumber
+T-Notes, T-Bonds
+ T-Bills, 3-month SOFR
+ Municipals
+ Currencies
+ Stock indices
+Spreading
+Spread Trading
+Order execution
+Expectations
+Narrowing or widening basis
+Normal or inverted market strategies
+Common Types of Spreads
+Carrying charge spreads
+Intra-market
+Inter-delivery
+Bull and bear spreads
+Intermarket spreads
+Speculating in Futures
+Profit/Loss Calculations for Speculative Trades (Including Spreads)
+Gross profit on speculative trades: single or multiple contract positions
+Effect of commissions on gross
+Return on (margin) equity calculations
+Trading Applications
+Recommend appropriate speculative trades given certain economic or technical circumstances
+Use appropriate orders both to initiate and protect position
+Option Hedging, Speculating, Spreading
+Option Theory
+Long
+Limited risk
+Total loss of investment (premium) possible
+Return potential
+Short
+Unlimited risk
+Earn premium
+Loss may exceed premium received
+Option Hedge Strategies/Calculation
+Long put as alternative to short futures hedge
+Long call as alternative to long futures hedge
+Option Speculative Strategies/Calculations
+Long call as substitute for long futures
+Risk limited to premium
+Breakeven point
+Profit and return on equity
+Long put as substitute for short futures
+Risk limited to premium
+Breakeven point
+Profit and return on equity
+Long call to protect short futures (synthetic long put)
+Long put to protect long futures (synthetic long call)
+Long futures-short call (covered call)
+Option Spread Strategies/Calculations
+Call bull spreads
+Spread to widen
+Maximum profit/loss
+Call bear spreads
+Spread to narrow
+Maximum profit/loss
+Put bull spreads
+Spread to narrow
+Maximum profit/loss
+Put bear spreads
+Spread to widen
+Maximum profit/loss
+Calendar spreads
+Arbitrage spreads
+Regulations
+General
+CFTC registrations/NFA membership
+Floor Broker (FB)
+Floor Trader (FT)
+Associated Person (AP)
+Commodity Pool Operator (CPO)
+Commodity Trading Advisor (CTA)
+Introducing Broker (IB)
+Futures Commission Merchant (FCM)
+Exemptions from registration
+NFA membership
+Just and Equitable Principles of Trade (NFA Compliance Rule 2-4)
+Futures account opening requirements
+Customer Information and Risk Disclosure ("Know Your Customer") (NFA Compliance Rule 2-30)
+Verbatim risk disclosure statement
+Commodity customer agreement
+Discretionary accounts
+Written authorization
+Account supervision and review
+AP minimum experience requirement
+Position reporting requirements
+Set by CFTC or exchanges
+Daily reports
+Applicable to both speculators and hedgers
+Speculative position limits
+Maximum net long or short position specified by CFTC or exchanges
+FCM/IB Regulations
+Guaranteed and independent IBs
+Responsibilities of guarantor FCM
+Rules for acceptance of customer funds
+Net capital requirements
+Financial reports
+Collection of margin deposits
+Customer complaints
+Options-related complaints
+Adjustments to accounts
+Time-stamping requirements
+Promotional Material (NFA Compliance Rule 2-29)
+Disclosure by FCMs and IBs required for costs associated with futures transactions
+CPO/CTA
+CPO/CTA Regulations (NFA Compliance Rule 2-13)
+Disclosure documents
+Upfront fees
+Performance records
+Disclosure statements
+Trading program
+Five-year business background of principals
+Conflicts of interest
+Records to be maintained
+Bunched orders
+Communication with the Public and Promotional Material (NFA Compliance Rule 2-29)
+Arbitration Procedures
+NFA Disciplinary Procedures
+Formal complaints
+Warning letters
+Hearings
+Offers to settle
+Appeal process
+Member responsibility actions (MRA)
+Penalties for violators
+Fine
+Cease and desist order
+Expulsion
+CFTC Commodity Exchange Act Enforcement
+ 

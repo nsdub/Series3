@@ -261,51 +261,6 @@
       "difficulty": 1
     },
     {
-      "id": "mk.opt-terms.019",
-      "format": "mc",
-      "prompt": "Theta measures:",
-      "options": [
-        "The rate of time decay",
-        "Sensitivity to the underlying price",
-        "Sensitivity to volatility",
-        "The rate of change of delta"
-      ],
-      "answer": 0,
-      "explanation": "Theta is time decay, working against the buyer and in favour of the writer. Delta measures price sensitivity, vega volatility sensitivity, and gamma the rate of change of delta.",
-      "citation": "Options pricing conventions",
-      "difficulty": 2
-    },
-    {
-      "id": "mk.opt-terms.020",
-      "format": "mc",
-      "prompt": "Vega measures sensitivity to:",
-      "options": [
-        "Volatility",
-        "Time",
-        "The underlying price",
-        "Interest rates"
-      ],
-      "answer": 0,
-      "explanation": "Vega captures how much the premium changes for a change in implied volatility. Long option positions are long volatility.",
-      "citation": "Options pricing conventions",
-      "difficulty": 2
-    },
-    {
-      "id": "mk.opt-terms.021",
-      "format": "mc",
-      "prompt": "Gamma measures:",
-      "options": [
-        "The rate at which delta changes",
-        "Time decay",
-        "Volatility sensitivity",
-        "Intrinsic value"
-      ],
-      "answer": 0,
-      "explanation": "Gamma is the second-order measure: how quickly delta itself moves as the underlying changes. High gamma means a hedge needs frequent rebalancing.",
-      "citation": "Options pricing conventions",
-      "difficulty": 3
-    },
-    {
       "id": "mk.opt-terms.022",
       "format": "mc",
       "prompt": "A serial option expires:",
@@ -394,13 +349,13 @@
       "format": "mc",
       "prompt": "The grantor of an option is:",
       "options": [
-        "The writer — the party who sells it, takes the premium and carries the obligation",
+        "The writer, who sells the option, receives the premium and carries the obligation",
         "The holder who pays the premium",
         "The clearing organisation",
         "The exchange that lists the series"
       ],
       "answer": 0,
-      "explanation": "Grantor and writer mean the same thing. A question about a grantor's risk is a question about a writer's risk, which is unlimited on a call.",
+      "explanation": "Grantor and writer mean the same party: the seller of the option, who receives the premium and must perform if assigned.",
       "citation": "Options terminology",
       "difficulty": 1
     },
@@ -418,6 +373,66 @@
       "explanation": "The three legs combine into a position with effectively no market exposure, so any mispricing between them is a riskless profit and gets arbitraged away. That is what keeps put and call prices consistent with the futures price.",
       "citation": "Options arbitrage conventions",
       "difficulty": 3
+    },
+    {
+      "id": "mk.opt-terms.030",
+      "format": "mc",
+      "prompt": "December corn futures are $4.50. A December $4.50 corn call is:",
+      "options": [
+        "At the money",
+        "In the money",
+        "Out of the money",
+        "Worthless"
+      ],
+      "answer": 0,
+      "explanation": "An option whose strike equals the current futures price is at the money. It has no intrinsic value but still carries time value.",
+      "citation": "Options terminology",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.opt-terms.031",
+      "format": "mc",
+      "prompt": "An option spread consists of:",
+      "options": [
+        "Buying one option and selling another of the same type on the same underlying",
+        "Buying a call and a put at the same strike",
+        "Buying a call and selling a futures contract",
+        "Buying two calls at the same strike"
+      ],
+      "answer": 0,
+      "explanation": "An option spread combines a long and a short option of the same type (both calls or both puts) that differ in strike or expiry.",
+      "citation": "Options terminology",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.opt-terms.032",
+      "format": "mc",
+      "prompt": "A strangle differs from a straddle in that the call and put:",
+      "options": [
+        "Have different strike prices",
+        "Have different expiry months",
+        "Are on different underlyings",
+        "Are both written rather than bought"
+      ],
+      "answer": 0,
+      "explanation": "A strangle uses an out-of-the-money call and an out-of-the-money put with different strikes; a straddle uses the same strike.",
+      "citation": "Options terminology",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.opt-terms.033",
+      "format": "mc",
+      "prompt": "A corn call option is quoted at 12'4 cents per bushel. The premium for one option is:",
+      "options": [
+        "$625",
+        "$62.50",
+        "$6,250",
+        "$620"
+      ],
+      "answer": 0,
+      "explanation": "12'4 is 12.5 cents per bushel. On a 5,000 bushel contract, 5,000 x $0.125 = $625.",
+      "citation": "CBOT contract specifications",
+      "difficulty": 2
     }
   ]
 }

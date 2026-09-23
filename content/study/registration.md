@@ -26,14 +26,13 @@ examined constantly:
 | | Guaranteed IB | Independent IB |
 |---|---|---|
 | Capital requirement | None | **$45,000** adjusted net capital |
-| Relationship | Guarantee agreement with an FCM, which becomes jointly responsible for the IB's obligations | No guarantor; stands on its own capital |
-| Business routing | Must introduce **all** business to a guarantor FCM | May introduce to any FCM |
+| Relationship | Guarantee agreement with **exactly one** FCM, which becomes responsible for the IB's obligations | No guarantor; stands on its own capital |
+| Business routing | Must introduce **all** business to that guarantor FCM | May introduce to any FCM |
 
-A **guaranteed introducing broker** trades independence for relief from the capital requirement. Under current
-Regulation 1.10 an IB may hold guarantee agreements with more than one FCM, but every account it
-introduces must go to one of its guarantors; historically, and in most prep material, the
-guarantee is described as running to a single FCM. An IB that routes business to a non-guarantor
-FCM has broken the arrangement and must meet the independent capital requirement.
+A **guaranteed introducing broker** trades independence for relief from the capital requirement.
+Under Regulation 1.10(j)(8) an IB may be party to **only one guarantee agreement at a time**, and
+it must introduce every customer account to that guarantor FCM. An IB that routes business to a
+non-guarantor FCM has broken the arrangement and must meet the independent capital requirement.
 
 An IB may **transmit** a customer's cheque made payable to the carrying FCM. It may not accept
 funds payable to itself, deposit customer money, or hold it even briefly — that is FCM activity.
@@ -92,10 +91,11 @@ not solicit need not take the Series 3, but is subject to the same fitness revie
 
 ## Two rules that sit on top of registration
 
-**Rule 2-23 — the FCM carries its guaranteed IBs.** An FCM that guarantees an IB is responsible to
-customers for the guaranteed IB's conduct in its commodity futures business. That responsibility
-is the consideration for the IB being relieved of its own capital requirement, and it is why an
-FCM will not guarantee an IB it cannot supervise.
+**Rule 2-23 — the FCM answers for its guaranteed IBs.** Under the guarantee agreement the FCM is
+liable for the IB's obligations to customers, and under Rule 2-23 it is **jointly and severally
+subject to NFA discipline** for the IB's violations of NFA requirements during the term of the
+guarantee. That exposure is the consideration for the IB being relieved of its own capital
+requirement, and it is why an FCM will not guarantee an IB it cannot supervise.
 
 **Rule 2-24 — proficiency testing.** Associated persons and sole proprietors must satisfy the
 proficiency requirement, which the Series 3 discharges for futures. An applicant who has been out
@@ -126,14 +126,14 @@ audit.
 ## Statutory disqualification
 
 A **statutory disqualification** is a ground on which registration can be refused or taken away
-regardless of how the applicant has behaved since. CEA Section **8a(2)** lists the grounds on which registration may be denied or revoked without a
-full hearing on the merits — a **felony conviction within the preceding ten years** involving
-financial matters or the futures or securities business, an existing bar or injunction from
-another regulator or a court, revocation or suspension of a prior registration, or a false
-statement on the application. Section **8a(3)** lists further grounds — any other felony, a
-misdemeanour involving fraud or the markets, pending charges, or other good cause — on which NFA
-may deny after giving the applicant an opportunity to show why registration should be granted.
-The practical distinction: 8a(2) grounds are treated as automatic; 8a(3) grounds leave discretion.
+regardless of how the applicant has behaved since. CEA Section **8a(2)** lists the grounds on which the Commission may refuse, condition or suspend
+registration **on notice, without a hearing** — a **felony conviction within the preceding ten
+years** involving financial matters or the futures or securities business, an existing bar or
+injunction from another regulator or a court, revocation or suspension of a prior registration, or
+a false statement on the application. Section **8a(3)** lists further grounds — any other felony,
+a misdemeanour involving fraud or the markets, pending charges, or other good cause — on which
+registration may be refused only **after an opportunity for a hearing**. The distinction the
+statute draws is procedural: notice alone under 8a(2), a hearing first under 8a(3).
 
 Registrants have an **ongoing duty to update** Forms 7-R and 8-R. A new disqualifying event does
 not wait for renewal, and a change in principals must be reported.

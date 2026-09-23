@@ -29,16 +29,16 @@
     {
       "id": "reg.disclosure.003",
       "format": "mc",
-      "prompt": "According to the risk disclosure statement, a stop-loss order:",
+      "prompt": "According to the risk disclosure statement, under certain market conditions a customer:",
       "options": [
-        "May not limit losses to the intended amount",
+        "May find it difficult or impossible to liquidate a position, for example at a limit move",
         "Guarantees execution at the stop price",
         "Converts to a limit order when triggered",
         "Is required on every speculative position"
       ],
       "answer": 0,
-      "explanation": "A triggered stop becomes a market order, and in a gapping or limit-locked market there may be no execution near the stop price — or none at all. The statement says so explicitly.",
-      "citation": "CFTC Regulation 1.55(b)",
+      "explanation": "Item (9) of the Regulation 1.55(b) statement warns that under certain market conditions it may be difficult or impossible to liquidate a position, for example when the market reaches a daily price fluctuation limit. The statement also warns that a spread position may not be less risky than an outright position and that leverage can work against the customer.",
+      "citation": "CFTC Regulation 1.55(b)(9)",
       "difficulty": 1
     },
     {
@@ -61,7 +61,7 @@
         "24 months"
       ],
       "answer": 0,
-      "explanation": "A Disclosure Document may not be dated more than 12 months before the date of use. The requirement was formerly nine months; the current figure is 12.",
+      "explanation": "A Disclosure Document may not be dated more than 12 months before the date of use.",
       "citation": "CFTC Regulations 4.26 and 4.36",
       "difficulty": 2
     },
@@ -107,7 +107,7 @@
       ],
       "answer": 0,
       "explanation": "The required presentation covers the past five years or the life of the pool or trading programme, whichever is shorter, using the prescribed rate-of-return methodology.",
-      "citation": "CFTC Regulation 4.25",
+      "citation": "CFTC Regulation 4.25(a)(5)",
       "difficulty": 2
     },
     {
@@ -122,7 +122,7 @@
       ],
       "answer": 0,
       "explanation": "Both the worst monthly percentage drawdown and the worst peak-to-valley drawdown must be disclosed, so an investor can see the depth of historical losses rather than only average returns.",
-      "citation": "CFTC Regulation 4.25(a)(7)",
+      "citation": "CFTC Regulation 4.25(a)(1)(i)(F)–(G)",
       "difficulty": 3
     },
     {
@@ -170,7 +170,7 @@
       ],
       "answer": 0,
       "explanation": "Rule 2-30 requires the customer's true name and address, principal occupation or business, current estimated annual income and net worth, approximate age or date of birth, and previous investment and futures trading experience.",
-      "citation": "NFA Compliance Rule 2-30(b)",
+      "citation": "NFA Compliance Rule 2-30(c)",
       "difficulty": 1
     },
     {
@@ -200,15 +200,15 @@
     {
       "id": "reg.disclosure.016",
       "format": "mc",
-      "prompt": "Which regulation governs the disclosure statement required for options on futures?",
+      "prompt": "A customer opening an options account must receive, in addition to the futures risk disclosure statement:",
       "options": [
-        "Regulation 33.7",
+        "A separate options disclosure statement",
         "Regulation 1.55",
         "Regulation 30.6",
         "Regulation 22.16"
       ],
       "answer": 0,
-      "explanation": "Regulation 33.7 governs the options disclosure statement. Regulation 1.55 is the general futures risk disclosure, 30.6 covers foreign futures and options, and 22.16 covers cleared swaps.",
+      "explanation": "Regulation 33.7 requires a separate options disclosure statement, acknowledged by the customer, before the account trades options. The futures statement under Regulation 1.55 does not cover options.",
       "citation": "CFTC Regulation 33.7",
       "difficulty": 2
     },
@@ -232,14 +232,14 @@
       "format": "mc",
       "prompt": "A Disclosure Document must be delivered to a prospective pool participant:",
       "options": [
-        "At or before the time the operator solicits or accepts funds",
+        "No later than the time it delivers a subscription agreement for the pool",
         "Within 10 days after funds are accepted",
         "At the time of the first account statement",
         "Only on request"
       ],
       "answer": 0,
-      "explanation": "Delivery must occur at or before soliciting or accepting funds, and the operator must obtain an acknowledgement of receipt. Delivering afterwards defeats the purpose of the document.",
-      "citation": "CFTC Regulation 4.21",
+      "explanation": "Regulation 4.21(a)(1) requires a registered CPO to deliver the Disclosure Document no later than the time it delivers a subscription agreement to the prospective participant. A CTA must deliver its document no later than the time it enters into an advisory agreement and, under 4.31(b), obtain a signed acknowledgement of receipt.",
+      "citation": "CFTC Regulations 4.21(a) and 4.31",
       "difficulty": 1
     },
     {
@@ -286,14 +286,14 @@
       "format": "mc",
       "prompt": "For an active individual customer, a Member's obligation regarding Rule 2-30 information is to:",
       "options": [
-        "Periodically attempt to verify and update it",
+        "Contact the customer at least annually to verify the information remains materially accurate",
         "Collect it once at account opening and never revisit it",
         "Re-collect it before every trade",
         "Update it only when the customer moves"
       ],
       "answer": 0,
-      "explanation": "Rule 2-30 requires Members to periodically attempt to verify and update customer information for active individual customers, since income, net worth, and experience change over time.",
-      "citation": "NFA Compliance Rule 2-30(c)",
+      "explanation": "Rule 2-30(b): for an active customer who is an individual, the FCM Member carrying the account must contact the customer at least annually to verify that the Rule 2-30 information remains materially accurate and give the customer an opportunity to correct it. Material changes trigger a fresh determination of whether additional risk disclosure is needed.",
+      "citation": "NFA Compliance Rule 2-30(b)",
       "difficulty": 2
     },
     {
@@ -301,13 +301,13 @@
       "format": "mc",
       "prompt": "Where must principal risk factors appear in a Disclosure Document?",
       "options": [
-        "Prominently, near the front of the document",
+        "A discussion of the principal risk factors of participation, such as volatility, leverage, liquidity and counterparty risk",
         "In an appendix at the end",
         "In the footnotes to the performance tables",
         "In a separate document delivered on request"
       ],
       "answer": 0,
-      "explanation": "Principal risk factors must appear prominently at the front of the document, so that an investor encounters them before the performance presentation rather than after it.",
+      "explanation": "Regulation 4.24(g) requires a discussion of the principal risk factors of participation in the pool, such as volatility, leverage, liquidity and counterparty risk. The regulation prescribes the content, not a page position; only the cover legend, the risk disclosure statement and the table of contents have fixed places.",
       "citation": "CFTC Regulation 4.24(g)",
       "difficulty": 2
     },
@@ -319,21 +319,6 @@
       "explanation": "True. Regulation 1.55 requires the Member to obtain a signed and dated acknowledgement from a non-institutional customer. Delivery alone, without acknowledgement, does not satisfy the rule.",
       "citation": "CFTC Regulation 1.55(a)",
       "difficulty": 1
-    },
-    {
-      "id": "reg.disclosure.025",
-      "format": "mc",
-      "prompt": "A CTA's Disclosure Document requirements are found principally in:",
-      "options": [
-        "Regulations 4.31, 4.34, and 4.36",
-        "Regulations 4.21, 4.24, and 4.26",
-        "Regulation 1.55 only",
-        "Part 33 of the CFTC regulations"
-      ],
-      "answer": 0,
-      "explanation": "The CTA provisions are 4.31 (delivery), 4.34 (content), and 4.36 (use and amendment). The 4.21/4.24/4.26 series is the parallel set for CPOs.",
-      "citation": "CFTC Regulations 4.31, 4.34, 4.36",
-      "difficulty": 3
     },
     {
       "id": "reg.disclosure.026",
@@ -368,10 +353,10 @@
     {
       "id": "reg.disclosure.028",
       "format": "tf",
-      "prompt": "An eligible contract participant is subject to the same Rule 2-30 information-gathering requirements as a retail individual customer.",
+      "prompt": "A corporate customer that is an eligible contract participant is subject to the same Rule 2-30 information-gathering requirements as a retail individual customer.",
       "answer": 1,
-      "explanation": "False. Rule 2-30's information requirements apply to individual customers who are not eligible contract participants. ECPs are treated as sophisticated and the rule applies differently.",
-      "citation": "NFA Compliance Rule 2-30(a); CEA Section 1a(18)",
+      "explanation": "False. Rule 2-30(a) reaches all individual customers and any other customers who are not eligible contract participants. A non-individual ECP, such as a large corporation, is outside the information-gathering requirement; an individual is inside it even if the individual qualifies as an ECP.",
+      "citation": "NFA Compliance Rule 2-30(a)",
       "difficulty": 3
     },
     {
@@ -405,33 +390,18 @@
       "difficulty": 2
     },
     {
-      "id": "reg.disclosure.031",
-      "format": "mc",
-      "prompt": "Which NFA rule governs CPO and CTA Disclosure Documents?",
-      "options": [
-        "Rule 2-35",
-        "Rule 2-29",
-        "Rule 2-30",
-        "Rule 2-45"
-      ],
-      "answer": 0,
-      "explanation": "Rule 2-35 is NFA's rule on CPO and CTA Disclosure Documents, and is the mechanism behind the requirement that documents be filed with NFA and reviewed before use.",
-      "citation": "NFA Compliance Rule 2-35",
-      "difficulty": 3
-    },
-    {
       "id": "reg.disclosure.032",
       "format": "mc",
       "prompt": "Under NFA Compliance Rule 2-34, a CTA publishing performance figures must:",
       "options": [
-        "Be able to substantiate every figure and present it in the prescribed form",
+        "Calculate rate of return using nominal account size as the denominator",
         "Have the figures audited annually",
         "Publish only figures from the past 12 months",
         "Obtain each client's consent before publishing"
       ],
       "answer": 0,
-      "explanation": "Rule 2-34 governs CTA performance reporting and disclosure: figures must be substantiable and presented in the prescribed form rather than in whatever presentation flatters the advisor.",
-      "citation": "NFA Compliance Rule 2-34",
+      "explanation": "Rule 2-34(a)(1) requires a Member CTA to calculate rate of return according to CFTC Regulation 4.35(a)(6), using nominal account size as the denominator, and the rest of the rule governs how partially funded accounts are confirmed and disclosed. The requirement to substantiate performance figures comes from Rule 2-29 and Regulation 4.41.",
+      "citation": "NFA Compliance Rule 2-34(a)",
       "difficulty": 3
     },
     {
@@ -452,9 +422,9 @@
     {
       "id": "reg.disclosure.034",
       "format": "mc",
-      "prompt": "Why must upfront fees be stated plainly in a Disclosure Document?",
+      "prompt": "An upfront fee charged on subscription matters in the break-even analysis because:",
       "options": [
-        "They come straight off the amount put to work, and the break-even analysis must earn them back first",
+        "It reduces the capital actually put to work and must be earned back first",
         "They are the only fee the CFTC regulates",
         "They determine the pool's tax treatment",
         "They set the minimum subscription"

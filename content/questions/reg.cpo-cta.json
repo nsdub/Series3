@@ -57,21 +57,6 @@
       "difficulty": 1
     },
     {
-      "id": "reg.cpo-cta.005",
-      "format": "mc",
-      "prompt": "Regulation 4.13(a)(3), the de minimis CPO exemption, limits commodity interest positions to:",
-      "options": [
-        "5% of liquidation value in initial margin and premiums, or 100% of liquidation value in aggregate notional",
-        "10% of the pool's assets in any single contract",
-        "25 contracts in any one commodity",
-        "No more than 15 participants"
-      ],
-      "answer": 0,
-      "explanation": "The exemption offers alternative tests: initial margin and premiums not exceeding 5% of liquidation value, or aggregate notional not exceeding 100% of liquidation value, alongside the securities-law and marketing conditions.",
-      "citation": "CFTC Regulation 4.13(a)(3)",
-      "difficulty": 3
-    },
-    {
       "id": "reg.cpo-cta.006",
       "format": "tf",
       "prompt": "Claiming a CPO registration exemption under Regulation 4.13 requires filing a notice of exemption with NFA; the exemption is not self-executing.",
@@ -96,21 +81,6 @@
       "difficulty": 2
     },
     {
-      "id": "reg.cpo-cta.008",
-      "format": "mc",
-      "prompt": "The CTA registration exemption under Regulation 4.14(a)(10) requires that the advisor:",
-      "options": [
-        "Advised not more than 15 persons in the preceding 12 months and does not hold out to the public",
-        "Manages less than $25 million",
-        "Advises only eligible contract participants",
-        "Trades only exchange-listed options"
-      ],
-      "answer": 0,
-      "explanation": "Both conditions must be satisfied. Holding out generally to the public destroys the exemption regardless of how few clients the advisor has.",
-      "citation": "CFTC Regulation 4.14(a)(10)",
-      "difficulty": 2
-    },
-    {
       "id": "reg.cpo-cta.009",
       "format": "mc",
       "prompt": "A CTA presents the track record of a programme it managed at a previous firm as its own. This is:",
@@ -122,23 +92,8 @@
       ],
       "answer": 0,
       "explanation": "Performance must be accurately attributed and substantiated. Presenting another entity's record as the advisor's own misrepresents the source, and the advisor must be able to substantiate any claim on demand.",
-      "citation": "CFTC Regulation 4.35; NFA Compliance Rule 2-29",
+      "citation": "CFTC Regulations 4.35(b) and 4.41(a)",
       "difficulty": 3
-    },
-    {
-      "id": "reg.cpo-cta.010",
-      "format": "mc",
-      "prompt": "Regulation 4.7 relief is available for offerings limited to:",
-      "options": [
-        "Qualified eligible persons",
-        "Non-US persons",
-        "Institutional customers of any kind",
-        "Participants investing at least $1 million"
-      ],
-      "answer": 0,
-      "explanation": "Regulation 4.7 relieves much of the disclosure, reporting, and recordkeeping burden where participation is limited to qualified eligible persons, on the premise that sophisticated participants need less protection.",
-      "citation": "CFTC Regulation 4.7",
-      "difficulty": 2
     },
     {
       "id": "reg.cpo-cta.011",
@@ -146,7 +101,7 @@
       "prompt": "A CPO operating under Regulation 4.7 need not provide any account statements to participants.",
       "answer": 1,
       "explanation": "False. Regulation 4.7 reduces the content and frequency burden but does not eliminate participant reporting altogether, and it never relieves the anti-fraud provisions.",
-      "citation": "CFTC Regulation 4.7(b)",
+      "citation": "CFTC Regulations 4.7(b)(3) and 4.15",
       "difficulty": 3
     },
     {
@@ -219,21 +174,6 @@
       "difficulty": 2
     },
     {
-      "id": "reg.cpo-cta.017",
-      "format": "mc",
-      "prompt": "The general partner of a limited partnership commodity pool who solicits investors is acting as:",
-      "options": [
-        "A commodity pool operator",
-        "A commodity trading advisor",
-        "An introducing broker",
-        "A floor broker"
-      ],
-      "answer": 0,
-      "explanation": "Operating the pool and soliciting funds for it is CPO activity, requiring registration unless an exemption has been claimed by notice filing.",
-      "citation": "CEA Section 1a(11)",
-      "difficulty": 1
-    },
-    {
       "id": "reg.cpo-cta.018",
       "format": "mc",
       "prompt": "A CTA managing separate accounts for 40 clients and advertising publicly:",
@@ -244,7 +184,7 @@
         "Is exempt because the accounts are separate"
       ],
       "answer": 0,
-      "explanation": "Forty clients exceeds the fewer-than-15 threshold, and public advertising independently defeats the exemption. Registration as a CTA is required; separate accounts mean it is not a CPO.",
+      "explanation": "Forty clients exceeds the not-more-than-15 threshold, and public advertising independently defeats the exemption. Registration as a CTA is required; separate accounts mean it is not a CPO.",
       "citation": "CFTC Regulation 4.14(a)(10)",
       "difficulty": 2
     },
@@ -253,8 +193,8 @@
       "format": "tf",
       "prompt": "A commodity pool may lend money to its own commodity pool operator if the loan is made on commercial terms and secured.",
       "answer": 1,
-      "explanation": "False. NFA Compliance Rule 2-45 prohibits a pool lending to its CPO or to affiliated or related entities outright. The prohibition does not turn on the rate, the security, or participant consent.",
-      "citation": "NFA Compliance Rule 2-45",
+      "explanation": "False. For a CPO generally, Rule 2-45 bars a pool from lending to its CPO or affiliates except in three narrow cases added in 2026: a CPO that is or is affiliated with an SEC-registered adviser managing at least $1.5 billion, lending from a 4.13 or 4.7 pool on terms that are commercially reasonable and fair to participants, with monitoring and records; pools that are registered investment companies or business development companies; and the transactions listed in Interpretive Notice 9062. Commercial terms alone do not qualify.",
+      "citation": "NFA Compliance Rule 2-45(a); NFA Interpretive Notice 9062",
       "difficulty": 2
     },
     {
@@ -268,24 +208,9 @@
         "A CPO charging both management and incentive fees"
       ],
       "answer": 0,
-      "explanation": "Rule 2-45 bars the pool lending to its operator or related parties. Pool assets belong to the participants, and an operator borrowing from the pool it runs is helping itself to them however the arrangement is documented.",
+      "explanation": "Rule 2-45 bars the pool lending to its operator or related parties. Pool assets belong to the participants, and an operator borrowing from the pool it runs is helping itself to them subject only to the three narrow exceptions in Rule 2-45(a)(1)–(3).",
       "citation": "NFA Compliance Rule 2-45",
       "difficulty": 2
-    },
-    {
-      "id": "reg.cpo-cta.021",
-      "format": "mc",
-      "prompt": "Participants in a pool unanimously consent in writing to the pool lending funds to its operator. The loan is:",
-      "options": [
-        "Still prohibited — Rule 2-45 does not turn on consent",
-        "Permitted, because the participants own the assets",
-        "Permitted if the loan is repaid within 12 months",
-        "Permitted if disclosed in the next account statement"
-      ],
-      "answer": 0,
-      "explanation": "The prohibition in Rule 2-45 is flat. It is not conditioned on consent, on terms, or on disclosure.",
-      "citation": "NFA Compliance Rule 2-45",
-      "difficulty": 3
     },
     {
       "id": "reg.cpo-cta.022",
@@ -353,7 +278,7 @@
       ],
       "answer": 0,
       "explanation": "Exemptions under Regulations 4.13 and 4.14(a)(8) must be affirmed each year within 60 days of the calendar year end. Failing to affirm causes NFA to withdraw the exemption, leaving an operator that still meets every substantive condition doing registrable business unregistered. The 4.14(a)(10) exemption, by contrast, is self-executing and needs no affirmation.",
-      "citation": "NFA Exemption System; CFTC Regulations 4.13, 4.14(a)(8)",
+      "citation": "CFTC Regulations 4.13(b)(4) and 4.14(a)(8)(iii)(D)",
       "difficulty": 2
     },
     {
@@ -388,6 +313,120 @@
       "explanation": "False. The advisor is a commodity trading advisor who is exempt from registering, under CEA Section 4m(1) and Regulation 4.14(a)(10). The exemption relieves the registration requirement only; the advisor remains within the Act's anti-fraud provisions and within the definition.",
       "citation": "CEA Section 4m(1); CFTC Regulation 4.14(a)(10)",
       "difficulty": 3
+    },
+    {
+      "id": "reg.cpo-cta.030",
+      "format": "mc",
+      "prompt": "A Member CPO fails to deliver a Disclosure Document as required by CFTC Regulation 4.21. Under NFA Compliance Rule 2-13, NFA:",
+      "options": [
+        "May discipline the Member, because a violation of Regulations 4.16 through 4.41 is deemed a violation of an NFA requirement",
+        "Must refer the matter to the CFTC, because only the Commission enforces Part 4",
+        "May act only if a participant files an arbitration claim",
+        "Has no authority, because Disclosure Documents are a CFTC filing"
+      ],
+      "answer": 0,
+      "explanation": "Rule 2-13(a) provides that any Member who violates CFTC Regulations 4.1, 4.7, 4.12 or 4.16 through 4.41 is deemed to have violated an NFA requirement, which lets NFA bring its own disciplinary action for a Part 4 breach. Rule 2-13(b) requires a break-even analysis with a tabular presentation of fees, and 2-13(c) requires Part 4 filings to be made electronically through NFA.",
+      "citation": "NFA Compliance Rule 2-13(a)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.cpo-cta.031",
+      "format": "mc",
+      "prompt": "A pool pays a selling commission on each subscription and charges organisational and offering expenses against participants' contributions. In the Disclosure Document these charges must be:",
+      "options": [
+        "Described individually and included in the tabular break-even analysis",
+        "Omitted, because they are paid before trading begins",
+        "Disclosed only as a single aggregate percentage",
+        "Disclosed only if they exceed 10% of the subscription"
+      ],
+      "answer": 0,
+      "explanation": "Regulation 4.24(i)(2) requires a complete description of each fee, commission and other expense of the pool, including commissions paid in connection with soliciting participations and organisational and offering expenses. Regulation 4.24(i)(6) then requires a tabular analysis of how the break-even point was calculated, including all of those fees and expenses.",
+      "citation": "CFTC Regulation 4.24(i)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.cpo-cta.032",
+      "format": "mc",
+      "prompt": "A CTA that is not also registered as an FCM must include in the Risk Disclosure Statement of its Disclosure Document a statement that:",
+      "options": [
+        "It is prohibited by law from accepting client funds in its own name for trading commodity interests",
+        "NFA has reviewed and approved the trading program",
+        "Client funds are insured against trading losses",
+        "It guarantees execution at quoted prices"
+      ],
+      "answer": 0,
+      "explanation": "Regulation 4.34(b)(3) requires a CTA that is not also a registered FCM or retail foreign exchange dealer to add to the prescribed Risk Disclosure Statement that it is prohibited by law from accepting funds in its own name from a client for trading commodity interests, and that the client must place all funds directly with an FCM or RFED.",
+      "citation": "CFTC Regulation 4.34(b)(3)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.cpo-cta.033",
+      "format": "mc",
+      "prompt": "A CTA's Disclosure Document must describe its trading program, including:",
+      "options": [
+        "The types of commodity interests it intends to trade and any restrictions or limitations on that trading",
+        "The names of every client currently in the program",
+        "A guaranteed minimum rate of return",
+        "The personal net worth of the advisor's principals"
+      ],
+      "answer": 0,
+      "explanation": "Regulation 4.34(h) requires a description of the trading program that includes the types of commodity interests and other interests the advisor intends to trade, with any restrictions or limitations on that trading. It must also state the advisor's chosen method for treating offsetting positions under Regulation 1.46 if it is other than first-in, first-out.",
+      "citation": "CFTC Regulation 4.34(h)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.cpo-cta.034",
+      "format": "tf",
+      "prompt": "A CPO's Disclosure Document must state the approximate percentage of the pool's assets that will be used to trade commodity interests.",
+      "answer": 0,
+      "explanation": "True. Regulation 4.24(h)(1)(i) requires disclosure of the types of commodity interests and other interests the pool will trade, including the approximate percentage of the pool's assets that will be used to trade commodity interests, securities and other interests, categorised by type of commodity or market sector.",
+      "citation": "CFTC Regulation 4.24(h)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.cpo-cta.035",
+      "format": "mc",
+      "prompt": "The business background disclosure in a CTA's Disclosure Document covers:",
+      "options": [
+        "The advisor and each principal who makes trading or operational decisions or supervises those who do, for the five years preceding the document's date",
+        "Every employee of the advisor, for the past ten years",
+        "Only the advisor's chief executive, for the past three years",
+        "The advisor's clients, for the life of the program"
+      ],
+      "answer": 0,
+      "explanation": "Regulation 4.34(f) requires the business background, for the five years preceding the date of the Disclosure Document, of the CTA and of each principal who participates in making trading or operational decisions or supervises persons so engaged, giving each employer, business association or venture and the duties performed. The CPO rule in 4.24(f) uses the same five-year period.",
+      "citation": "CFTC Regulation 4.34(f)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.cpo-cta.036",
+      "format": "mc",
+      "prompt": "A CTA receives soft-dollar benefits from the FCM at which its clients are required to maintain their accounts. In the CTA's Disclosure Document this arrangement:",
+      "options": [
+        "Must be described as a conflict of interest",
+        "Need not be disclosed, because the FCM rather than the client pays it",
+        "Must be disclosed only if it exceeds 1% of client assets",
+        "Is prohibited outright"
+      ],
+      "answer": 0,
+      "explanation": "Regulation 4.34(j)(1) requires a full description of any actual or potential conflict of interest regarding the trading program on the part of the advisor, any FCM with which the client must maintain its account, any IB through which the account must be introduced, and their principals. Regulation 4.34(j)(3) specifically includes any arrangement under which the advisor may benefit from the maintenance of the client's account with an FCM, such as payment for order flow or soft dollar arrangements.",
+      "citation": "CFTC Regulation 4.34(j)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.cpo-cta.037",
+      "format": "mc",
+      "prompt": "Which of the following must a registered CTA keep among its required books and records?",
+      "options": [
+        "All powers of attorney and other documents authorising it to direct a client's commodity interest account",
+        "Each client's personal income tax returns",
+        "The trading records of competing advisors",
+        "A copy of each client's will"
+      ],
+      "answer": 0,
+      "explanation": "Regulation 4.33(a) requires a registered CTA to keep the name and address of each client and subscriber, the Disclosure Document acknowledgement under 4.31(b), all powers of attorney and other documents authorising it to direct the client's account, all other written client agreements, a list of accounts directed and transactions effected, copies of confirmations and statements from FCMs, and each promotional piece distributed, all in accordance with Regulation 1.31.",
+      "citation": "CFTC Regulation 4.33(a)",
+      "difficulty": 2
     }
   ]
 }

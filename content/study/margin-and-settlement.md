@@ -108,8 +108,9 @@ The equity-index breakers are set at declines of **7%, 13% and 20%**: the first 
 trading, the third ends it for the day. The purpose is to interrupt a disorderly decline and let
 information reach participants, rather than to bound the price.
 
-Locked-limit markets are the concrete reason the risk disclosure statement warns that a **stop-loss
-order may not limit losses**.
+Locked-limit markets are the concrete reason the risk disclosure statement warns that it may be
+**difficult or impossible to liquidate a position** at a limit move, and why a **stop-loss order
+may not limit losses**.
 
 > [!TESTED] Limit up does not mean trading stops
 > At limit up, trading continues **at or below** the limit price; it is only *above* the limit

@@ -148,7 +148,7 @@
         "Buy stop above, sell stop above, buy MIT below, sell MIT below"
       ],
       "answer": 0,
-      "explanation": "Buy stop above, sell stop below, buy MIT below, sell MIT above. Holding these four placements straight is worth more marks than any other single fact in this section.",
+      "explanation": "Stops rest on the unfavourable side of the market: buy stop above, sell stop below. MIT orders rest on the favourable side: buy MIT below, sell MIT above.",
       "citation": "Exchange order types",
       "difficulty": 2
     },
@@ -308,15 +308,15 @@
     {
       "id": "mk.orders.022",
       "format": "mc",
-      "prompt": "A head and shoulders formation is conventionally read as:",
+      "prompt": "A head and shoulders top is completed when the price:",
       "options": [
-        "A reversal signal when the neckline is broken",
-        "A continuation signal",
-        "A sign of increasing open interest",
-        "A seasonal pattern"
+        "Breaks below the neckline",
+        "Forms a third peak above the head",
+        "Closes above the right shoulder",
+        "Gaps higher on heavy volume"
       ],
       "answer": 0,
-      "explanation": "Three peaks with the middle highest, joined by a neckline. A break below the neckline is the conventional reversal signal, and the pattern inverts for bottoms.",
+      "explanation": "A head and shoulders top has three peaks with the middle one highest. The reversal signal is a break below the neckline joining the two intervening lows.",
       "citation": "Technical analysis conventions",
       "difficulty": 2
     },
@@ -611,15 +611,15 @@
     {
       "id": "mk.orders.043",
       "format": "mc",
-      "prompt": "Which statement about resistance is conventionally accurate?",
+      "prompt": "After price breaks up through a resistance level, that level tends to become:",
       "options": [
-        "Once broken, resistance tends to become support",
-        "Resistance always holds",
-        "Resistance is set by the exchange",
-        "Resistance applies only in downtrends"
+        "Support",
+        "Stronger resistance",
+        "A congestion area",
+        "A gap"
       ],
       "answer": 0,
-      "explanation": "The conventional reading is that a broken resistance level becomes support on a subsequent pullback, and a broken support becomes resistance.",
+      "explanation": "Broken resistance tends to act as support on a later pullback, and broken support tends to act as resistance.",
       "citation": "Technical analysis conventions",
       "difficulty": 2
     },
@@ -751,6 +751,51 @@
       "explanation": "Electronic books match on strict price-time priority, so a replaced order joins the queue at the back unless the change only reduces the quantity. That is the practical cost of amending a working order.",
       "citation": "Exchange order handling",
       "difficulty": 3
+    },
+    {
+      "id": "mk.orders.053",
+      "format": "mc",
+      "prompt": "Political instability in a major oil-exporting region would most likely cause crude oil futures prices to:",
+      "options": [
+        "Rise, as supply becomes uncertain",
+        "Fall, as demand collapses",
+        "Remain unchanged",
+        "Move to limit down"
+      ],
+      "answer": 0,
+      "explanation": "Threats to supply raise prices and volatility. Fundamental analysis weighs such events alongside supply and demand data.",
+      "citation": "Fundamental analysis conventions",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.054",
+      "format": "mc",
+      "prompt": "A government price-support loan rate for corn acts as:",
+      "options": [
+        "An effective floor under cash prices",
+        "A ceiling on futures prices",
+        "A daily price limit",
+        "A position limit for farmers"
+      ],
+      "answer": 0,
+      "explanation": "A farmer can forfeit the crop to the government at the loan rate instead of selling below it, so the loan rate supports cash prices from below.",
+      "citation": "Fundamental analysis conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.055",
+      "format": "mc",
+      "prompt": "Because interest on municipal bonds is exempt from federal income tax, municipal yields are generally:",
+      "options": [
+        "Lower than Treasury yields of similar maturity",
+        "Higher than Treasury yields",
+        "Equal to Treasury yields",
+        "Set by the Federal Reserve"
+      ],
+      "answer": 0,
+      "explanation": "Investors accept a lower pre-tax yield on tax-exempt bonds, so tax policy changes shift the relationship between municipal and taxable yields.",
+      "citation": "Interest rate analysis conventions",
+      "difficulty": 2
     }
   ]
 }
