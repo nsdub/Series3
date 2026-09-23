@@ -92,7 +92,7 @@
       ],
       "answer": 0,
       "explanation": "A farmer hedging an unplanted crop or a processor hedging an order not yet won is hedging anticipatorily. It qualifies as bona fide hedging provided the anticipated position is genuine.",
-      "citation": "CFTC Regulation 1.3(z)",
+      "citation": "CFTC Regulation 150.1 (formerly 150.1 (formerly 1.3(z)))",
       "difficulty": 2
     },
     {
@@ -137,7 +137,7 @@
       ],
       "answer": 0,
       "explanation": "The excess beyond the cash position is a speculative position and is not entitled to hedge margin or position-limit treatment.",
-      "citation": "Hedging theory; CFTC Regulation 1.3(z)",
+      "citation": "Hedging theory; CFTC Regulation 150.1 (formerly 150.1 (formerly 1.3(z)))",
       "difficulty": 2
     },
     {
@@ -251,7 +251,7 @@
       ],
       "answer": 0,
       "explanation": "Claiming hedge treatment without a cash position misrepresents the account to obtain lower margin and position-limit relief to which the trader is not entitled.",
-      "citation": "CFTC Regulation 1.3(z)",
+      "citation": "CFTC Regulation 150.1 (formerly 150.1 (formerly 1.3(z)))",
       "difficulty": 2
     },
     {
@@ -349,7 +349,7 @@
         "It is achievable only with options"
       ],
       "answer": 0,
-      "explanation": "If the ending basis equals the beginning basis, the futures result exactly offsets the cash move relative to the initial futures price. Basis change is the only source of variance.",
+      "explanation": "If the ending basis equals the beginning basis, the futures gain or loss exactly offsets the cash move, and the net price equals the initial futures price plus the unchanged basis. Basis change is the only source of variance.",
       "citation": "Hedging theory",
       "difficulty": 2
     },

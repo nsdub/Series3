@@ -191,7 +191,7 @@
       ],
       "answer": 0,
       "explanation": "Profit sharing requires written authorisation and a capital contribution proportionate to the share taken. Sharing without contributing capital creates an incentive misaligned with the customer's interest.",
-      "citation": "NFA Compliance Rule 2-4; industry conduct standards",
+      "citation": "NFA Compliance Rule 2-3",
       "difficulty": 3
     },
     {
@@ -589,17 +589,17 @@
         "A referral to the CFTC"
       ],
       "answer": 0,
-      "explanation": "A warning letter records that conduct was noticed where a formal complaint is not warranted. It is not a disciplinary action and imposes no penalty. No more than one may be issued for the same course of conduct.",
+      "explanation": "A warning letter records that conduct was noticed where a formal complaint is not warranted. It is not a disciplinary action and imposes no penalty. It is not appealable, but it stays on file and is weighed if the conduct recurs.",
       "citation": "NFA Compliance Rules Part 3",
       "difficulty": 2
     },
     {
       "id": "reg.conduct.044",
       "format": "tf",
-      "prompt": "NFA may issue more than one warning letter for the same course of conduct.",
+      "prompt": "An NFA warning letter is a disciplinary action that the Member may appeal to the Appeals Committee.",
       "answer": 1,
-      "explanation": "False. No more than one warning letter may be issued for the same course of conduct. Repeated conduct is dealt with through the formal disciplinary process rather than repeated warnings.",
-      "citation": "NFA Compliance Rules Part 3",
+      "explanation": "False. A warning letter is issued by NFA compliance staff where a formal complaint is not warranted. It is not a disciplinary action, imposes no sanction and is not appealable, though it stays on file and is weighed if the conduct recurs.",
+      "citation": "NFA Compliance Rules Part 3; NFA disciplinary procedures",
       "difficulty": 3
     },
     {

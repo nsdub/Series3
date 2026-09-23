@@ -296,7 +296,7 @@
       ],
       "answer": 0,
       "explanation": "Anticipatory hedging covers an exposure that does not yet exist but is genuinely expected. It qualifies as bona fide hedging for position-limit purposes provided the anticipated cash position is real.",
-      "citation": "CFTC Regulation 1.3(z)",
+      "citation": "CFTC Regulation 150.1 (formerly 150.1 (formerly 1.3(z)))",
       "difficulty": 2
     },
     {
@@ -347,9 +347,9 @@
     {
       "id": "mk.basis.025",
       "format": "tf",
-      "prompt": "A perfect hedge, in which the basis does not change, locks in exactly the futures price at which the hedge was placed.",
+      "prompt": "A perfect hedge, in which the basis does not change, locks in exactly the cash price prevailing when the hedge was placed (the initial futures price plus the beginning basis).",
       "answer": 0,
-      "explanation": "True. If the basis at lifting equals the basis at placement, the futures gain or loss exactly offsets the cash move relative to that initial futures level. Basis change is the only source of variance.",
+      "explanation": "True. If the basis at lifting equals the basis at placement, net price equals the initial futures price plus the ending basis, which is the initial futures price plus the beginning basis, i.e. the cash price at placement. The futures gain or loss exactly offsets the cash move; basis change is the only source of variance.",
       "citation": "Hedging theory",
       "difficulty": 2
     },
@@ -425,7 +425,7 @@
       ],
       "answer": 0,
       "explanation": "Thirty contracts covers 150,000 bushels against a 100,000 bushel cash position. The 50,000 bushel excess is a speculative short and is not entitled to hedge treatment.",
-      "citation": "Hedging theory; CFTC Regulation 1.3(z)",
+      "citation": "Hedging theory; CFTC Regulation 150.1 (formerly 150.1 (formerly 1.3(z)))",
       "difficulty": 3
     },
     {
@@ -470,7 +470,7 @@
     {
       "id": "mk.basis.034",
       "format": "mc",
-      "prompt": "A short hedger's futures position loses $0.30 while the cash price rises $0.35. The net effect relative to the initial futures price is:",
+      "prompt": "A short hedger's futures position loses $0.30 while the cash price rises $0.35. Relative to the outcome expected when the hedge was placed, the net effect is:",
       "options": [
         "A gain of $0.05, reflecting a strengthening basis",
         "A loss of $0.05",

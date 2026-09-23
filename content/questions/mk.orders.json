@@ -748,7 +748,7 @@
         "Converts the order to a market order"
       ],
       "answer": 0,
-      "explanation": "Electronic books match on strict price-time priority, so a replaced order joins the queue at the back. That is the practical cost of amending a working order.",
+      "explanation": "Electronic books match on strict price-time priority, so a replaced order joins the queue at the back unless the change only reduces the quantity. That is the practical cost of amending a working order.",
       "citation": "Exchange order handling",
       "difficulty": 3
     }

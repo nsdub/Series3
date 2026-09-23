@@ -107,7 +107,7 @@
       ],
       "answer": 0,
       "explanation": "Hedge designation drives margin treatment and position-limit treatment. A bona fide hedger receives lower margin and may exceed speculative position limits, because the futures position offsets a real cash exposure.",
-      "citation": "CFTC Regulation 1.3(z); CEA Section 4a(c)",
+      "citation": "CFTC Regulation 150.1 (formerly 150.1 (formerly 1.3(z))); CEA Section 4a(c)",
       "difficulty": 1
     },
     {
@@ -167,16 +167,16 @@
     {
       "id": "reg.accounts.013",
       "format": "mc",
-      "prompt": "A Member settles a customer complaint on condition that the customer sign a release waiving the right to arbitration. This is:",
+      "prompt": "A Member will open a futures account only if the customer first agrees to arbitrate all future disputes and waives the right to seek CFTC reparations. This is:",
       "options": [
-        "Improper, because a customer may not be required to waive arbitration or reparations rights",
-        "Proper, because settlement terms are freely negotiable",
+        "Improper, because a pre-dispute arbitration agreement may not be a condition of opening the account and may not require waiver of reparations",
+        "Proper, because account terms are freely negotiable",
         "Proper if the customer is represented by counsel",
-        "Proper if the settlement exceeds the claimed loss"
+        "Proper if the agreement is signed separately"
       ],
       "answer": 0,
-      "explanation": "Conditioning settlement on waiver of the right to arbitration or reparations is improper. Those forums exist as a protection that the Member cannot bargain away as a settlement term.",
-      "citation": "NFA Code of Arbitration; NFA Compliance Rule 2-4",
+      "explanation": "Regulation 166.5 requires a pre-dispute arbitration agreement to be voluntary and separately signed, forbids making it a condition of opening the account, and preserves the customer's right to elect CFTC reparations and to choose the forum. An agreement that fails any of these is unenforceable and the demand itself is a violation.",
+      "citation": "CFTC Regulation 166.5",
       "difficulty": 2
     },
     {
@@ -239,7 +239,7 @@
       "prompt": "An account may be designated as a hedge account solely on the customer's assertion, without any ability to demonstrate a cash position.",
       "answer": 1,
       "explanation": "False. A trader claiming hedge treatment must be able to demonstrate the underlying cash position. Claiming hedge status without one is a serious violation and is not cured by the designation on the account form.",
-      "citation": "CFTC Regulation 1.3(z); CEA Section 4a(c)",
+      "citation": "CFTC Regulation 150.1 (formerly 150.1 (formerly 1.3(z))); CEA Section 4a(c)",
       "difficulty": 2
     },
     {
@@ -269,7 +269,7 @@
       ],
       "answer": 0,
       "explanation": "When equity falls below maintenance, the call requires restoration to the full initial margin level, not merely back up to maintenance. This is the single most tested margin mechanic on the exam.",
-      "citation": "Exchange margin rules; CFTC Regulation 1.17",
+      "citation": "Exchange margin rules",
       "difficulty": 1
     },
     {
@@ -431,7 +431,7 @@
       ],
       "answer": 0,
       "explanation": "FCMs and IBs must disclose the costs associated with futures transactions before the account trades. Where a figure cannot be given in advance, the method of calculation must be. A cost first discovered on the confirmation was not disclosed.",
-      "citation": "NFA Compliance Rule 2-26; NFA account documentation requirements",
+      "citation": "NFA Compliance Rule 2-4; NFA Interpretive Notice on disclosure of costs associated with futures transactions",
       "difficulty": 2
     },
     {
@@ -440,7 +440,7 @@
       "prompt": "Commissions, fees and any mark-up the firm takes must be disclosed to the customer before the account trades.",
       "answer": 0,
       "explanation": "True. Disclosure by FCMs and IBs of the costs associated with futures transactions is required up front, not on the first confirmation.",
-      "citation": "NFA Compliance Rule 2-26",
+      "citation": "NFA Compliance Rule 2-4; NFA Interpretive Notice on disclosure of costs associated with futures transactions",
       "difficulty": 1
     },
     {

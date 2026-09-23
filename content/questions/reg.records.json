@@ -44,7 +44,7 @@
       ],
       "answer": 0,
       "explanation": "Regulation 1.33 requires a confirmation for each transaction no later than the business day following execution.",
-      "citation": "CFTC Regulation 1.33(a)",
+      "citation": "CFTC Regulation 1.33(b)",
       "difficulty": 2
     },
     {
@@ -59,7 +59,7 @@
       ],
       "answer": 0,
       "explanation": "Regulation 1.33 permits quarterly statements where the account has had no activity during the period and holds no open positions. Any activity or any open position restores the monthly requirement.",
-      "citation": "CFTC Regulation 1.33(b)",
+      "citation": "CFTC Regulation 1.33(a)",
       "difficulty": 2
     },
     {
@@ -83,7 +83,7 @@
       "prompt": "For promotional material, the five-year retention period runs from the date of last use rather than the date of creation.",
       "answer": 0,
       "explanation": "True. This is the one prominent exception to the general rule that retention runs from creation, and it means a long-running advertisement's clock does not start until it comes down.",
-      "citation": "CFTC Regulation 1.31; NFA Compliance Rule 2-29(j)",
+      "citation": "CFTC Regulation 1.31; NFA Compliance Rule 2-29(f)",
       "difficulty": 2
     },
     {
@@ -97,7 +97,7 @@
         "A CPO distributing a Disclosure Document"
       ],
       "answer": 0,
-      "explanation": "Form 40 identifies a large trader, the nature of its business, and whether its positions are hedging or speculative. It is triggered by reaching the reportable level.",
+      "explanation": "Form 40 identifies a large trader, the nature of its business, and whether its positions are hedging or speculative. It is filed when the CFTC calls for it after the trader becomes reportable.",
       "citation": "CFTC Regulation 18.04",
       "difficulty": 2
     },
@@ -244,14 +244,14 @@
       "format": "mc",
       "prompt": "An order ticket must record whether the order:",
       "options": [
-        "Opens or closes a position",
+        "The account identification and the date and time, to the nearest minute, the order was received",
         "Was recommended or unsolicited by the AP's own judgement",
-        "Will be held overnight",
+        "The customer's net worth",
         "Is for a profitable or losing account"
       ],
       "answer": 0,
-      "explanation": "Regulation 1.35 requires the ticket to show whether the order is to open or close a position, along with account identification, quantity, contract and month, price, and the required time stamps.",
-      "citation": "CFTC Regulation 1.35(a)",
+      "explanation": "Regulation 1.35(b)(1) requires an immediate written record showing the account identification and order number, time-stamped to the nearest minute on receipt (and on transmission for options). Exchange rules add buy/sell, contract, delivery month, quantity and price or order type. Whether the order was solicited, and the customer's finances, are not ticket fields.",
+      "citation": "CFTC Regulation 1.35(b)(1)",
       "difficulty": 2
     },
     {

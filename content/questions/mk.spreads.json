@@ -233,15 +233,15 @@
     {
       "id": "mk.spreads.017",
       "format": "mc",
-      "prompt": "In an inverted market, the conventional normal-market bull and bear spread definitions:",
+      "prompt": "In an inverted market, a trader long the nearby and short the deferred profits when:",
       "options": [
-        "Should be set aside in favour of the general rule about the long leg gaining",
-        "Apply unchanged",
-        "Reverse exactly",
-        "Do not apply because spreads are prohibited"
+        "The nearby premium widens",
+        "The nearby premium narrows",
+        "Both months fall equally",
+        "The deferred rises above the nearby"
       ],
       "answer": 0,
-      "explanation": "There is no arbitrage bound on how far an inversion can extend, because a commodity cannot be stored backwards in time. Reasoning from the general rule is reliable; reasoning from the normal-market convention is not.",
+      "explanation": "The bull spread is still long nearby / short deferred. In an inverted market the nearby already carries the premium, so the long leg gains on the short leg when that premium widens. There is no arbitrage bound on the inversion, which is why the general rule (the long leg must gain on the short leg) is safer than memorising narrow/widen tables.",
       "citation": "Market structure principles",
       "difficulty": 3
     },

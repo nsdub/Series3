@@ -95,7 +95,7 @@
     {
       "id": "mk.speculating.007",
       "format": "mc",
-      "prompt": "The same trader instead deposits only $3,000. After the $2,100 loss, the call is for:",
+      "prompt": "A trader deposits $3,000 and buys 1 contract with initial margin $3,000 and maintenance $2,200. The position loses $2,100. The margin call is for:",
       "options": [
         "$2,100",
         "$1,300",
@@ -269,7 +269,7 @@
     {
       "id": "mk.speculating.019",
       "format": "mc",
-      "prompt": "A trader long 2 Eurodollar contracts sees the rate implied by the price fall by 12 basis points in their favour. The result is:",
+      "prompt": "A trader long 2 three-month SOFR contracts sees the rate implied by the price fall by 12 basis points in their favour. The result is:",
       "options": [
         "A profit of $600",
         "A profit of $300",
@@ -277,7 +277,7 @@
         "A loss of $600"
       ],
       "answer": 0,
-      "explanation": "One basis point is $25 on a Eurodollar contract. Twelve basis points is $300 per contract, and two contracts gives $600.",
+      "explanation": "One basis point is $25 on a three-month SOFR contract, as it was on the Eurodollar contract it replaced. Twelve basis points is $300 per contract, and two contracts gives $600.",
       "citation": "CME contract specifications",
       "difficulty": 3
     },

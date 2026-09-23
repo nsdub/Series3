@@ -89,7 +89,7 @@
     {
       "id": "mk.margin.007",
       "format": "mc",
-      "prompt": "Maintenance margin is always:",
+      "prompt": "For a speculative account, maintenance margin is typically:",
       "options": [
         "Lower than initial margin",
         "Higher than initial margin",
@@ -97,7 +97,7 @@
         "Set by the CFTC"
       ],
       "answer": 0,
-      "explanation": "Maintenance sits below initial, creating a band within which ordinary price movement does not trigger a call. Margin levels are set by exchanges and clearing organisations, not the CFTC.",
+      "explanation": "Maintenance sits below initial for speculative accounts, creating a band within which ordinary price movement does not trigger a call. Hedge and member accounts are often margined at initial equal to maintenance. Margin levels are set by exchanges and clearing organisations, not the CFTC.",
       "citation": "Exchange margin rules",
       "difficulty": 1
     },
@@ -451,13 +451,13 @@
       "format": "mc",
       "prompt": "Which statement about margin calls is accurate?",
       "options": [
-        "They must be met promptly and in cash",
+        "They must be met promptly, in cash or other acceptable collateral",
         "They may be met by depositing additional contracts",
         "They may be deferred for five business days",
         "They are waived for hedge accounts"
       ],
       "answer": 0,
-      "explanation": "Calls must be met promptly and in cash. Failure permits liquidation, and hedge accounts receive lower margin but are not exempt from calls.",
+      "explanation": "Calls must be met promptly. Initial margin may be posted in cash or acceptable collateral such as Treasury bills; losses settled through marking to market are paid in cash. Failure permits liquidation, and hedge accounts receive lower margin but are not exempt from calls.",
       "citation": "Exchange margin rules; customer agreement terms",
       "difficulty": 1
     },

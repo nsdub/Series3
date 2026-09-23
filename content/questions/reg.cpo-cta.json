@@ -14,7 +14,7 @@
       ],
       "answer": 0,
       "explanation": "Regulation 4.22 requires monthly account statements for a pool with net assets of more than $500,000 at the beginning of its fiscal year; smaller pools report at least quarterly. The threshold is measured at the start of the year, not continuously.",
-      "citation": "CFTC Regulation 4.22(a)",
+      "citation": "CFTC Regulation 4.22(b)",
       "difficulty": 2
     },
     {
@@ -38,7 +38,7 @@
       "prompt": "A commodity pool's Annual Report must be certified by an independent public accountant.",
       "answer": 0,
       "explanation": "True. Certification by an independent public accountant is required, which distinguishes the Annual Report from the periodic account statements the operator prepares itself.",
-      "citation": "CFTC Regulation 4.22(c)",
+      "citation": "CFTC Regulation 4.22(d)",
       "difficulty": 2
     },
     {
@@ -74,10 +74,10 @@
     {
       "id": "reg.cpo-cta.006",
       "format": "tf",
-      "prompt": "Claiming a CPO or CTA exemption requires filing a notice; the exemption is not self-executing.",
+      "prompt": "Claiming a CPO registration exemption under Regulation 4.13 requires filing a notice of exemption with NFA; the exemption is not self-executing.",
       "answer": 0,
-      "explanation": "True. An operator who satisfies every condition but never files the notice has not perfected the exemption and is operating without registration.",
-      "citation": "CFTC Regulations 4.13 and 4.14",
+      "explanation": "True. Regulation 4.13(b) requires a notice of exemption to be filed with NFA before the operator may rely on any 4.13 exemption. An operator who satisfies every condition but never files has not perfected the exemption and is operating unregistered. Contrast the CTA exemption in Regulation 4.14(a)(10), which is self-executing and requires no filing.",
+      "citation": "CFTC Regulation 4.13(b); contrast Regulation 4.14(a)(10)",
       "difficulty": 2
     },
     {
@@ -100,7 +100,7 @@
       "format": "mc",
       "prompt": "The CTA registration exemption under Regulation 4.14(a)(10) requires that the advisor:",
       "options": [
-        "Advised fewer than 15 persons in the preceding 12 months and does not hold out to the public",
+        "Advised not more than 15 persons in the preceding 12 months and does not hold out to the public",
         "Manages less than $25 million",
         "Advises only eligible contract participants",
         "Trades only exchange-listed options"
@@ -206,7 +206,7 @@
       ],
       "answer": 0,
       "explanation": "The monthly requirement attaches to pools with net assets of more than $500,000 at the beginning of the fiscal year. A $300,000 pool falls below that and reports at least quarterly.",
-      "citation": "CFTC Regulation 4.22(a)",
+      "citation": "CFTC Regulation 4.22(b)",
       "difficulty": 2
     },
     {
@@ -285,6 +285,108 @@
       "answer": 0,
       "explanation": "The prohibition in Rule 2-45 is flat. It is not conditioned on consent, on terms, or on disclosure.",
       "citation": "NFA Compliance Rule 2-45",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.cpo-cta.022",
+      "format": "mc",
+      "prompt": "The trading condition in Regulation 4.13(a)(3) imposes:",
+      "options": [
+        "Either a 5% initial-margin-and-premiums ceiling or a 100% aggregate-notional ceiling, at the operator's election",
+        "Both a 5% initial-margin-and-premiums ceiling and a 100% aggregate-notional ceiling",
+        "A 5% aggregate-notional ceiling and a 100% initial-margin ceiling",
+        "A single 5% ceiling on aggregate notional value"
+      ],
+      "answer": 0,
+      "explanation": "The condition is a choice of two ceilings and the operator need satisfy only one: initial margin plus premiums at or below 5% of liquidation value, or aggregate net notional at or below 100%. A pool outside both has no 4.13(a)(3).",
+      "citation": "CFTC Regulation 4.13(a)(3)(ii)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.cpo-cta.023",
+      "format": "mc",
+      "prompt": "A pool with $10,000,000 in liquidation value holds futures with $7,000,000 of aggregate net notional value, against which it has posted $600,000 of initial margin. Under Regulation 4.13(a)(3) the operator:",
+      "options": [
+        "May claim the exemption, because the notional test is satisfied at 70%",
+        "May claim the exemption, because the margin test is satisfied at 6%",
+        "May not claim the exemption, because the margin test is failed at 6%",
+        "May not claim the exemption, because both tests must be satisfied"
+      ],
+      "answer": 0,
+      "explanation": "Notional of $7,000,000 against $10,000,000 of liquidation value is 70%, inside the 100% ceiling. Margin of $600,000 is 6%, outside the 5% ceiling. The two are alternatives, so satisfying the notional test alone is enough.",
+      "citation": "CFTC Regulation 4.13(a)(3)(ii)",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.cpo-cta.024",
+      "format": "tf",
+      "prompt": "A pool relying on Regulation 4.13(a)(3) loses the exemption the moment a market move carries its positions past the applicable ceiling.",
+      "answer": 1,
+      "explanation": "False. Both ceilings are measured at the time the most recent position was established, not continuously. A pool carried past the limit by a market move has not lost the exemption; a pool that establishes a new position while past it has.",
+      "citation": "CFTC Regulation 4.13(a)(3)(ii)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.cpo-cta.025",
+      "format": "mc",
+      "prompt": "A notice claiming an exemption from commodity pool operator registration under Regulation 4.13 is filed with:",
+      "options": [
+        "NFA, electronically, through its Exemption System",
+        "The CFTC, in paper, at its Washington headquarters",
+        "The designated contract market on which the pool trades",
+        "The SEC, together with the Securities Act filing"
+      ],
+      "answer": 0,
+      "explanation": "The exemptions are CFTC regulations, but the notice goes to NFA, which operates the electronic Exemption System on the Commission's behalf. Nothing is filed with an exchange or with the SEC.",
+      "citation": "CFTC Regulations 4.13 and 4.14; NFA Exemption System",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.cpo-cta.026",
+      "format": "mc",
+      "prompt": "An operator relying on the Regulation 4.13(a)(3) exemption must affirm it:",
+      "options": [
+        "Every year, within 60 days of the calendar year end",
+        "Every year, within 90 days of the pool's fiscal year end",
+        "Only when the pool's trading programme changes materially",
+        "Never; the notice stands until the operator withdraws it"
+      ],
+      "answer": 0,
+      "explanation": "Exemptions under Regulations 4.13 and 4.14(a)(8) must be affirmed each year within 60 days of the calendar year end. Failing to affirm causes NFA to withdraw the exemption, leaving an operator that still meets every substantive condition doing registrable business unregistered. The 4.14(a)(10) exemption, by contrast, is self-executing and needs no affirmation.",
+      "citation": "NFA Exemption System; CFTC Regulations 4.13, 4.14(a)(8)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.cpo-cta.027",
+      "format": "tf",
+      "prompt": "Relief from most disclosure, reporting and recordkeeping requirements for a pool limited to Qualified Eligible Persons takes effect only once the notice has been reviewed and approved.",
+      "answer": 1,
+      "explanation": "False. The 4.7 notice is filed with NFA and takes effect on filing. It is a notice rather than an application, so there is nothing to approve, and unlike the 4.13 and 4.14(a)(8) exemptions it carries no annual affirmation.",
+      "citation": "CFTC Regulation 4.7(d)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.cpo-cta.028",
+      "format": "mc",
+      "prompt": "An advisor has furnished trading advice to 11 persons in the past 12 months and does not hold itself out generally to the public. To rely on the exemption the advisor must:",
+      "options": [
+        "Do nothing — the statute exempts the advisor from registration and requires no filing",
+        "File a notice with NFA and affirm it every year",
+        "File a notice with NFA, effective on filing, with no annual affirmation",
+        "Apply to the CFTC and wait for the application to be granted"
+      ],
+      "answer": 0,
+      "explanation": "An advisor who has furnished advice to not more than 15 persons in the preceding 12 months and does not hold out generally to the public is exempt from registration by CEA Section 4m(1), which Regulation 4.14(a)(10) implements. The advisor is still a commodity trading advisor and is simply relieved of registering, so nothing is filed and nothing is affirmed. The exemptions that do require a notice to NFA are the pool operator exemptions under Regulation 4.13 and the advisor exemption under 4.14(a)(8).",
+      "citation": "CEA Section 4m(1); CFTC Regulation 4.14(a)(10)",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.cpo-cta.029",
+      "format": "tf",
+      "prompt": "An advisor relying on the not-more-than-15-persons exemption is not a commodity trading advisor at all.",
+      "answer": 1,
+      "explanation": "False. The advisor is a commodity trading advisor who is exempt from registering, under CEA Section 4m(1) and Regulation 4.14(a)(10). The exemption relieves the registration requirement only; the advisor remains within the Act's anti-fraud provisions and within the definition.",
+      "citation": "CEA Section 4m(1); CFTC Regulation 4.14(a)(10)",
       "difficulty": 3
     }
   ]

@@ -196,13 +196,13 @@
       "format": "mc",
       "prompt": "The general rule that removes the need to memorise all four vertical spreads is:",
       "options": [
-        "A debit spread profits when the market moves toward the long option's strike; a credit spread profits from the market not moving",
+        "A debit spread needs the market to move in the direction the long leg favours, past the short strike for maximum profit; a credit spread profits from the market not moving",
         "All spreads profit from rising volatility",
         "Credit spreads always have unlimited risk",
         "Debit spreads always expire worthless"
       ],
       "answer": 0,
-      "explanation": "Debit spreads need movement in the direction of the long leg; credit spreads profit from the market staying put, with maximum profit equal to the credit received.",
+      "explanation": "Debit spreads need movement in the direction of the long leg, with maximum profit once the market is through the short strike; credit spreads profit from the market staying put, with maximum profit equal to the credit received.",
       "citation": "Options strategy conventions",
       "difficulty": 3
     },
@@ -254,7 +254,7 @@
     {
       "id": "mk.options.018",
       "format": "mc",
-      "prompt": "The trader above sees the market at $4.95 at expiry. The result on one 5,000 bushel contract is:",
+      "prompt": "A trader buys a $4.50 straddle, paying $0.15 for the call and $0.13 for the put. At expiry the market is $4.95. The result on one 5,000 bushel contract is:",
       "options": [
         "A profit of $850",
         "A profit of $2,250",
@@ -382,7 +382,7 @@
         "Buying a put and selling a call"
       ],
       "answer": 0,
-      "explanation": "The bear put spread buys the higher strike and sells the lower, producing a net debit that profits as the market falls toward the long strike.",
+      "explanation": "The bear put spread buys the higher strike and sells the lower, producing a net debit. It profits as the market falls, with maximum profit once the market is at or below the lower (short) strike.",
       "citation": "Options strategy conventions",
       "difficulty": 2
     },
@@ -419,7 +419,7 @@
     {
       "id": "mk.options.029",
       "format": "mc",
-      "prompt": "In the spread above, maximum loss is:",
+      "prompt": "A bull call spread buys a $5.00 call for $0.30 and sells a $5.40 call for $0.12. Maximum loss is:",
       "options": [
         "$0.18 per unit, the net debit",
         "$0.22 per unit",
@@ -427,14 +427,14 @@
         "Unlimited"
       ],
       "answer": 0,
-      "explanation": "A debit spread's maximum loss is the debit paid, which occurs when both options expire worthless.",
+      "explanation": "The net debit is $0.30 − $0.12 = $0.18 per bushel, and that is the most a debit spread can lose: both options expire worthless at or below $5.00. On 5,000 bushels the maximum loss is $900.",
       "citation": "Options strategy conventions",
       "difficulty": 2
     },
     {
       "id": "mk.options.030",
       "format": "mc",
-      "prompt": "The break-even for the bull call spread above is:",
+      "prompt": "A bull call spread buys a $5.00 call for $0.30 and sells a $5.40 call for $0.12. Break-even at expiry is:",
       "options": [
         "$5.18",
         "$5.22",

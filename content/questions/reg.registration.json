@@ -50,9 +50,9 @@
     {
       "id": "reg.registration.004",
       "format": "tf",
-      "prompt": "A guaranteed introducing broker may maintain guarantee agreements with more than one futures commission merchant at the same time.",
+      "prompt": "A guaranteed introducing broker may introduce customer accounts to a futures commission merchant that has not guaranteed it.",
       "answer": 1,
-      "explanation": "False. A guaranteed IB may have a guarantee agreement with exactly one FCM and must introduce all of its business to that FCM. A firm wanting to deal with multiple FCMs must register as an independent IB and meet the $45,000 capital requirement.",
+      "explanation": "False. A guaranteed IB must introduce every customer account to a guarantor FCM. Introducing to a non-guarantor breaks the arrangement, and a firm wanting to deal with FCMs that have not guaranteed it must register as an independent IB and meet the $45,000 capital requirement. Historically an IB could hold only one guarantee agreement at a time; current Regulation 1.10(j) permits more than one, but every account must still go to a guarantor.",
       "citation": "CFTC Regulation 1.10(j); NFA Guaranteed IB Requirements",
       "difficulty": 1
     },
@@ -91,13 +91,13 @@
       "format": "mc",
       "prompt": "A trading advisor has provided commodity trading advice to 11 persons in the past 12 months and does not hold itself out generally to the public as a CTA. This advisor:",
       "options": [
-        "May claim an exemption from CTA registration",
+        "Is exempt from CTA registration, with nothing to file",
         "Must register as a CTA regardless",
         "Must register as a CPO",
         "Must register as an associated person"
       ],
       "answer": 0,
-      "explanation": "Regulation 4.14(a)(10) exempts an advisor who has advised fewer than 15 persons in the preceding 12 months AND does not hold itself out generally to the public as a CTA. Both conditions must hold; holding out to the public destroys the exemption at any client count.",
+      "explanation": "CEA Section 4m(1), implemented by Regulation 4.14(a)(10), exempts from registration an advisor who has advised not more than 15 persons (15 or fewer) in the preceding 12 months AND does not hold itself out generally to the public as a CTA. Both conditions must hold; holding out to the public destroys the exemption at any client count. The exemption is self-executing: the advisor remains a CTA but files nothing.",
       "citation": "CFTC Regulation 4.14(a)(10)",
       "difficulty": 2
     },
@@ -289,7 +289,7 @@
         "NFA waives capital for firms with fewer than 10 employees"
       ],
       "answer": 0,
-      "explanation": "The guarantee agreement makes the FCM responsible for the IB's obligations arising from customer business, which is what relieves the IB of maintaining its own adjusted net capital. In exchange the IB must route all business to that FCM.",
+      "explanation": "The guarantee agreement makes the FCM responsible for the IB's obligations arising from customer business, which is what relieves the IB of maintaining its own adjusted net capital. In exchange the IB must route all its business to a guarantor FCM.",
       "citation": "CFTC Regulation 1.10(j)",
       "difficulty": 2
     },
@@ -311,9 +311,9 @@
     {
       "id": "reg.registration.023",
       "format": "tf",
-      "prompt": "A firm that solicits futures orders and, on one occasion, holds a customer's cheque for two days before forwarding it to the carrying FCM has acted only as an introducing broker.",
+      "prompt": "A firm that solicits futures orders and, on one occasion, accepts a customer's cheque made payable to the firm itself, deposits it, and forwards the funds to the carrying FCM two days later has acted only as an introducing broker.",
       "answer": 1,
-      "explanation": "False. Accepting customer funds — even briefly, even once — is FCM activity. The IB category is defined by the absence of that function, so an IB that takes customer money has acted outside its registration.",
+      "explanation": "False. Accepting customer funds — even briefly, even once — is FCM activity. The IB category is defined by the absence of that function, so an IB that takes customer money has acted outside its registration. An IB may transmit a cheque made payable to the FCM; it may not accept funds payable to itself.",
       "citation": "CEA Section 1a(28); CFTC Regulation 1.57",
       "difficulty": 3
     },
@@ -335,16 +335,16 @@
     {
       "id": "reg.registration.025",
       "format": "mc",
-      "prompt": "An exemption from CPO or CTA registration:",
+      "prompt": "The de minimis CPO exemption under Regulation 4.13(a)(3):",
       "options": [
-        "Must be claimed by filing a notice; it is not self-executing",
+        "Must be claimed by filing a notice with NFA; it is not self-executing",
         "Applies automatically once the conditions are met",
         "Is granted only by the CFTC after a hearing",
         "Is available only to firms with no US clients"
       ],
       "answer": 0,
-      "explanation": "Exemptions require a notice filing. An operator who meets the conditions but never files has not perfected the exemption and is operating without registration.",
-      "citation": "CFTC Regulations 4.13 and 4.14",
+      "explanation": "Regulation 4.13(b) requires a notice of exemption to be filed with NFA before the exemption is effective. An operator who meets the conditions but never files has not perfected the exemption and is operating without registration. By contrast, the CTA exemption in Regulation 4.14(a)(10) is self-executing and needs no filing.",
+      "citation": "CFTC Regulation 4.13(a)(3), 4.13(b)",
       "difficulty": 3
     },
     {
@@ -460,13 +460,13 @@
       "format": "mc",
       "prompt": "An advisor publishes a newsletter recommending specific futures trades and advertises it widely to the general public, but has only 8 subscribers. The advisor:",
       "options": [
-        "Cannot rely on the fewer-than-15-persons exemption because it holds out to the public",
-        "May rely on the exemption because it has fewer than 15 clients",
+        "Cannot rely on the 15-person exemption because it holds out to the public",
+        "May rely on the exemption because it has 15 or fewer clients",
         "Must register as a CPO",
         "Is exempt because newsletters are excluded entirely"
       ],
       "answer": 0,
-      "explanation": "Regulation 4.14(a)(10) requires both conditions: fewer than 15 persons advised in the preceding 12 months AND no holding out generally to the public. Advertising widely destroys the exemption regardless of subscriber count.",
+      "explanation": "Regulation 4.14(a)(10) requires both conditions: not more than 15 persons advised in the preceding 12 months AND no holding out generally to the public. Advertising widely destroys the exemption regardless of subscriber count.",
       "citation": "CFTC Regulation 4.14(a)(10)",
       "difficulty": 3
     },
@@ -538,6 +538,21 @@
       "explanation": "The guaranteed IB has no adjusted net capital requirement of its own; the FCM's guarantee stands in its place, and Rule 2-23 makes that guarantee meaningful by attaching responsibility for conduct.",
       "citation": "NFA Compliance Rule 2-23; CFTC Regulation 1.10(j)",
       "difficulty": 3
+    },
+    {
+      "id": "reg.registration.040",
+      "format": "mc",
+      "prompt": "An operator satisfies every condition of the Regulation 4.13 pool operator exemption but has never filed anything with NFA. The operator is:",
+      "options": [
+        "Operating unregistered in violation, because the notice filing is what perfects the exemption",
+        "Exempt, because satisfying the conditions is what the regulation requires",
+        "Exempt for 60 days, after which the notice falls due",
+        "Required to register only once the pool exceeds $500,000 in net assets"
+      ],
+      "answer": 0,
+      "explanation": "The 4.13 exemptions are not self-executing. Satisfying the conditions does not create the exemption; the notice filed with NFA does. An operator that never files has perfected nothing and is carrying on registrable business unregistered.",
+      "citation": "CFTC Regulation 4.13(b); NFA Exemption System",
+      "difficulty": 2
     }
   ]
 }

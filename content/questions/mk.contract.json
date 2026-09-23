@@ -50,7 +50,7 @@
     {
       "id": "mk.contract.004",
       "format": "mc",
-      "prompt": "A Eurodollar futures contract has a notional of $1,000,000 and a three-month term. One basis point is worth:",
+      "prompt": "A three-month SOFR futures contract (formerly the Eurodollar contract) has a notional of $1,000,000 and a three-month term. One basis point is worth:",
       "options": [
         "$25.00",
         "$12.50",
@@ -181,7 +181,7 @@
       "format": "tf",
       "prompt": "A cash-settled contract has a first notice day.",
       "answer": 1,
-      "explanation": "False. Cash-settled contracts such as stock index and Eurodollar futures have no physical delivery, so there is no notice process and no first notice day. Final settlement is a cash payment against a reference index.",
+      "explanation": "False. Cash-settled contracts such as stock index and three-month SOFR futures have no physical delivery, so there is no notice process and no first notice day. Final settlement is a cash payment against a reference index.",
       "citation": "Exchange contract specifications",
       "difficulty": 2
     },
