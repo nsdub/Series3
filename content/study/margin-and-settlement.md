@@ -80,7 +80,9 @@ a cash position. **Spread margins** are lower again, because the two legs partly
 
 Every position is **marked to market daily** against the settlement price. Gains are credited and
 losses debited to the account that same day. **Variation margin** is the cash that moves as a
-result. This daily settlement is what keeps clearinghouse exposure to a single day's move.
+result. Some older material uses "variation margin" for the deposit a customer makes to answer
+a maintenance call; the outline lists "maintenance/variation" as one item, so read the term from
+context. This daily settlement is what keeps clearinghouse exposure to a single day's move.
 
 Account **equity** is therefore cash deposited plus or minus every day's settlement, which is the
 same thing as deposits plus or minus open-trade profit and loss. A long who bought at $4.50 with

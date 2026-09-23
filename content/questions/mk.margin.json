@@ -901,6 +901,69 @@
       "explanation": "Once exercised, the option becomes a futures position and is margined as any other futures position.",
       "citation": "Exchange options rules",
       "difficulty": 2
+    },
+    {
+      "id": "mk.margin.066",
+      "format": "mc",
+      "prompt": "An exchange margins short options as the premium plus the greater of (a) the futures margin minus half the out-of-the-money amount or (b) half the futures margin. Futures margin is $2,400. A trader sells a $5.00 corn call for $0.12 ($600) when December corn is $4.80. The margin required is:",
+      "options": [
+        "$2,500",
+        "$3,000",
+        "$1,800",
+        "$600"
+      ],
+      "answer": 0,
+      "explanation": "The call is $0.20 out of the money, which on 5,000 bushels is $1,000; half is $500. Test (a) gives $2,400 minus $500, or $1,900. Test (b) gives $1,200. The greater is $1,900, plus the $600 premium equals $2,500.",
+      "citation": "Exchange margin rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.margin.067",
+      "format": "mc",
+      "prompt": "A clearing member owes variation margin to the clearinghouse on the day's settlement. The payment is due:",
+      "options": [
+        "Before the opening of the next trading session, with the clearinghouse able to call for more intraday",
+        "Within five business days",
+        "At the end of the calendar month",
+        "Only when the position is closed"
+      ],
+      "answer": 0,
+      "explanation": "Clearing members settle with the clearinghouse before the next session opens. In volatile markets the clearinghouse may issue intraday calls that must be met within hours.",
+      "citation": "Exchange margin rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.068",
+      "format": "tf",
+      "prompt": "An FCM may accept a new order from a customer whose account is below maintenance if the customer states that funds sufficient to fully margin the account have already been sent.",
+      "answer": 0,
+      "explanation": "True. Exchange margin rules let a firm treat a customer's representation that funds are in transit as adequate for a reasonable period, so a new position may be established while the deposit arrives.",
+      "citation": "Exchange margin rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.069",
+      "format": "tf",
+      "prompt": "A customer must maintain a minimum margin deposit to keep a futures account open even when it holds no positions.",
+      "answer": 1,
+      "explanation": "False. Margin secures open positions. An account with no positions has no margin requirement; equity may be withdrawn or left on deposit.",
+      "citation": "Exchange margin rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.margin.070",
+      "format": "mc",
+      "prompt": "The closing range of a futures contract is:",
+      "options": [
+        "The range of prices at which trades occurred during the exchange's designated closing period, from which the settlement price is derived",
+        "The daily price limit",
+        "The difference between the day's high and low",
+        "The bid-ask spread at the last trade"
+      ],
+      "answer": 0,
+      "explanation": "The exchange derives the settlement price from trading in the closing range. It is therefore not necessarily the last trade of the session.",
+      "citation": "Exchange rules",
+      "difficulty": 2
     }
   ]
 }

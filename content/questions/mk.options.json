@@ -643,6 +643,21 @@
       "explanation": "The call caps the purchase price at the $4.50 strike plus the 20-cent premium, $4.70, while leaving the benefit of a price decline available.",
       "citation": "Options strategy conventions",
       "difficulty": 2
+    },
+    {
+      "id": "mk.options.046",
+      "format": "mc",
+      "prompt": "A speculator expects the U.S. dollar to weaken against the yen. Which position profits if that view is correct?",
+      "options": [
+        "A long yen call",
+        "A long yen put",
+        "A short yen futures position",
+        "A short yen call"
+      ],
+      "answer": 0,
+      "explanation": "Currency futures are quoted in dollars per unit of foreign currency, so a weaker dollar is a higher yen price. The right to buy yen at a fixed strike gains value.",
+      "citation": "Options strategy conventions",
+      "difficulty": 2
     }
   ]
 }

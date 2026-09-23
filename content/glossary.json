@@ -246,5 +246,13 @@
   "RBOB": {
     "term": "Reformulated Blendstock for Oxygenate Blending",
     "meaning": "The gasoline grade underlying the NYMEX gasoline futures contract, 42,000 gallons, quoted in dollars per gallon."
+  },
+  "RCR": {
+    "term": "Registered Commodity Representative",
+    "meaning": "An older name for an associated person, still used in some practice material."
+  },
+  "OTC": {
+    "term": "Over The Counter",
+    "meaning": "Traded privately between two parties rather than on an exchange. Forwards and most swaps trade over the counter; futures may not."
   }
 }

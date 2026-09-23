@@ -31,9 +31,10 @@ the futures-specific usage is what to check.
 
 - **Carrying charges** — the cost of holding the physical: storage, insurance, interest.
 - **Normal market / contango** — deferred months trade **above** nearby, reflecting carry. Also
-  called a **carrying-charge market**.
+  called a **carrying-charge market** or, in older prep material, a **premium market**.
 - **Inverted market / backwardation** — deferred months trade **below** nearby. Signals immediate
-  scarcity: the market pays a premium for the commodity now.
+  scarcity: the market pays a premium for the commodity now. Older material calls it a **discount
+  market**.
 - **Full carry** — the deferred premium equals the full cost of carry. It cannot durably exceed
   full carry, because arbitrage — buy cash, sell deferred, store — becomes profitable.
 - **Convergence** — cash and futures converge as delivery approaches, because at delivery they are
@@ -85,6 +86,13 @@ the futures-specific usage is what to check.
 - **Bid / ask / spread** — the quoted buying price, selling price, and the gap between them.
 - **Volatility** — magnitude of price variation, and the primary driver of option premiums.
 - **Thin market** — low volume and open interest, so a modest order moves the price.
+- **Liquidating market** — prices falling with open interest falling: longs selling out with no
+  new buyers. Older material calls this **technically weak**; rising prices on rising open
+  interest is **technically strong**.
+- **Contingency order** — the older collective name for any order that executes only when a
+  condition is met: stops, market-if-touched, market-on-close.
+- **Registered commodity representative (RCR)** — an older name for an associated person that
+  some practice material still uses.
 
 ## Commonly confused pairs
 

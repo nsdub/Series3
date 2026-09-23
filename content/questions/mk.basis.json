@@ -910,6 +910,21 @@
       "explanation": "Ending basis is −$10. $1,850 − $10 = $1,840. Check: $1,800 cash plus $40 futures gain.",
       "citation": "Standard futures calculations",
       "difficulty": 2
+    },
+    {
+      "id": "mk.basis.066",
+      "format": "mc",
+      "prompt": "A U.S. importer must pay 2,500,000 euros in three months. When the exposure arises the euro is $1.0800 in the cash market and June euro futures are $1.0850. Three months later the cash euro is $1.1000. Using 125,000-euro contracts, the importer's cash-market cost has risen by:",
+      "options": [
+        "$50,000, which a long hedge in 20 contracts would have offset",
+        "$50,000, which a short hedge in 20 contracts would have offset",
+        "$5,000",
+        "$62,500"
+      ],
+      "answer": 0,
+      "explanation": "The cash euro rose $0.0200. On 2,500,000 euros that is $50,000 more to buy the currency. The importer is short the basis and would have bought 20 futures (2,500,000 / 125,000), whose gain offsets the cash-side loss.",
+      "citation": "Standard futures calculations",
+      "difficulty": 2
     }
   ]
 }

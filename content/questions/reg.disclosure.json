@@ -442,6 +442,39 @@
       "explanation": "True. Relationships between the operator and the brokers, advisors or affiliates the pool deals with, and any payment to a connected party out of pool assets, must be disclosed.",
       "citation": "CFTC Regulation 4.24(j)",
       "difficulty": 2
+    },
+    {
+      "id": "reg.disclosure.036",
+      "format": "tf",
+      "prompt": "A Member opening an account must independently verify the income and net worth figures the customer supplies under Rule 2-30.",
+      "answer": 1,
+      "explanation": "False. Rule 2-30 entitles a Member to rely on the customer as the sole source of the information and states that the Member is not required to verify it, apart from the security futures provisions.",
+      "citation": "NFA Compliance Rule 2-30(f)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.disclosure.037",
+      "format": "mc",
+      "prompt": "A CTA wants to show the results of an account that is 60% owned by its principals alongside its client accounts in the Disclosure Document. The proprietary results:",
+      "options": [
+        "May appear only if prominently labelled as proprietary and set out separately after all required disclosures",
+        "May be combined with client results in the required capsule",
+        "Are prohibited in every case",
+        "Must be shown first, before client performance"
+      ],
+      "answer": 0,
+      "explanation": "Regulation 4.35(a)(8) defines proprietary trading results as accounts in which 50 percent or more of the beneficial interest is owned or controlled by the advisor or its principals, and permits them only if prominently labelled and presented separately after all required disclosures, with a discussion of any differences from client accounts.",
+      "citation": "CFTC Regulation 4.35(a)(8)",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.disclosure.038",
+      "format": "tf",
+      "prompt": "The Regulation 1.55 risk disclosure statement opens by telling the customer to consider whether futures trading is suitable in light of the customer's circumstances and financial resources.",
+      "answer": 0,
+      "explanation": "True. The statement begins by warning that the risk of loss can be substantial and that the customer should carefully consider whether such trading is suitable in light of their circumstances and financial resources. Money needed for living expenses, savings, or insurance is not risk capital.",
+      "citation": "CFTC Regulation 1.55(b)",
+      "difficulty": 1
     }
   ]
 }

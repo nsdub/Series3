@@ -469,6 +469,15 @@
       "explanation": "False. CEA Section 1a(23) defines a floor trader as a person who purchases or sells solely for such person's own account. Purchasing or selling for any other person is floor broker activity under Section 1a(22), whoever the other person is.",
       "citation": "CEA Sections 1a(22) and 1a(23)",
       "difficulty": 2
+    },
+    {
+      "id": "reg.registration.043",
+      "format": "tf",
+      "prompt": "A pool sold to U.S. investors that trades only futures listed on foreign exchanges is exempt from CPO registration.",
+      "answer": 1,
+      "explanation": "False. CEA Section 1a(11) defines a CPO by reference to trading in any commodity for future delivery, with no restriction to U.S. contract markets. The pool's operator must register unless a specific exemption is claimed.",
+      "citation": "CEA Section 1a(11)",
+      "difficulty": 2
     }
   ]
 }

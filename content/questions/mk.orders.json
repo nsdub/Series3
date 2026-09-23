@@ -796,6 +796,120 @@
       "explanation": "Investors accept a lower pre-tax yield on tax-exempt bonds, so tax policy changes shift the relationship between municipal and taxable yields.",
       "citation": "Interest rate analysis conventions",
       "difficulty": 2
+    },
+    {
+      "id": "mk.orders.056",
+      "format": "mc",
+      "prompt": "A sell stop is entered at $6.20 with wheat trading at $6.30. The market is offered at $6.20 but no trade occurs there. The order:",
+      "options": [
+        "Is elected, because a sell stop is triggered by a trade or an offer at or below the stop price",
+        "Is not elected until a trade prints at $6.20",
+        "Is cancelled",
+        "Converts to a limit order at $6.20"
+      ],
+      "answer": 0,
+      "explanation": "In futures a sell stop is elected by a trade or an offer at or below the stop price, and a buy stop by a trade or a bid at or above it. This differs from the securities convention, which requires a trade.",
+      "citation": "Exchange order types",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.orders.057",
+      "format": "mc",
+      "prompt": "Which of the following is a contingency order?",
+      "options": [
+        "A buy stop at $4.60",
+        "A market order to buy 5 December corn",
+        "A day order to buy at the market",
+        "A cancel of a working order"
+      ],
+      "answer": 0,
+      "explanation": "A contingency order executes only when a condition of price, time, or both is met. Stops, MITs, and market-on-close orders are all contingency orders; a plain market order carries no condition.",
+      "citation": "Exchange order types",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.058",
+      "format": "mc",
+      "prompt": "A trader bought crude at $72.00 and it now trades at $78.50. The trader expects further gains but wants to keep most of the open profit if wrong. The most appropriate order is:",
+      "options": [
+        "A sell stop at $77.50",
+        "A sell stop at $72.00",
+        "A sell limit at $80.00",
+        "A buy stop at $79.00"
+      ],
+      "answer": 0,
+      "explanation": "A protective stop sits below the market. A stop at $72.00 surrenders the whole gain, a sell limit above the market takes profit rather than protecting it, and a buy stop adds to the position. $77.50 preserves most of the $6.50 gain.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.059",
+      "format": "tf",
+      "prompt": "A head-and-shoulders bottom is read as a bullish reversal pattern.",
+      "answer": 0,
+      "explanation": "True. The inverse of the head-and-shoulders top, it forms after a decline and is confirmed by a break above the neckline. A descending triangle, by contrast, is a bearish formation.",
+      "citation": "Technical analysis conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.060",
+      "format": "mc",
+      "prompt": "A speculator expects a recession to deepen. The consistent trade in interest-rate futures is to:",
+      "options": [
+        "Buy T-Bond futures, because falling rates raise bond prices",
+        "Sell T-Bond futures, because falling rates lower bond prices",
+        "Sell 3-month SOFR futures",
+        "Take no position, since rates are unaffected"
+      ],
+      "answer": 0,
+      "explanation": "A slowdown lowers credit demand and invites central-bank easing, so rates fall. Bond prices move inversely to yields, so the trader buys interest-rate futures.",
+      "citation": "Fundamental analysis conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.061",
+      "format": "mc",
+      "prompt": "Coupon interest on U.S. Treasury notes and bonds is paid:",
+      "options": [
+        "Semiannually",
+        "Monthly",
+        "Annually",
+        "At maturity only"
+      ],
+      "answer": 0,
+      "explanation": "Treasury notes and bonds pay a fixed coupon twice a year. Treasury bills pay no coupon and are sold at a discount instead.",
+      "citation": "Fundamental analysis conventions",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.062",
+      "format": "mc",
+      "prompt": "Federal funds are best described as:",
+      "options": [
+        "Reserve balances that banks lend to one another, usually overnight",
+        "Treasury securities held by the Federal Reserve",
+        "Deposits insured by the federal government",
+        "Loans the Federal Reserve makes to the Treasury"
+      ],
+      "answer": 0,
+      "explanation": "Banks with excess reserves lend them to banks that are short, and the rate on those loans is the fed funds rate, the central bank's principal policy target.",
+      "citation": "Fundamental analysis conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.063",
+      "format": "mc",
+      "prompt": "The money market is the market for:",
+      "options": [
+        "Short-term debt instruments such as Treasury bills and commercial paper",
+        "Long-term corporate bonds",
+        "Common stocks",
+        "Physical commodities"
+      ],
+      "answer": 0,
+      "explanation": "Money market instruments mature within a year. Short-term interest-rate futures such as 3-month SOFR track this market; T-Bond futures track the long end.",
+      "citation": "Fundamental analysis conventions",
+      "difficulty": 1
     }
   ]
 }

@@ -475,6 +475,21 @@
       "explanation": "Short-term rate futures are priced at 100 minus the rate, so rising rates mean falling prices; a bearish view is expressed by selling.",
       "citation": "Trading conventions",
       "difficulty": 2
+    },
+    {
+      "id": "mk.speculating.034",
+      "format": "mc",
+      "prompt": "A trader long 4 soybean contracts uses the open profit to margin 2 more, then later adds 1 more. This technique is called:",
+      "options": [
+        "Pyramiding",
+        "Averaging down",
+        "Spreading",
+        "Scalping"
+      ],
+      "answer": 0,
+      "explanation": "Pyramiding adds to a winning position using open-trade profit as margin, conventionally in decreasing increments so the position does not become top-heavy. A reversal then hits a larger position than the trader started with.",
+      "citation": "Standard futures calculations",
+      "difficulty": 2
     }
   ]
 }

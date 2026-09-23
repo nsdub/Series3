@@ -661,6 +661,69 @@
       "explanation": "False. Rule 3-14(a) lists an order to cease and desist among the penalties the Business Conduct Committee, a Hearing Panel or the Appeals Committee may impose, alongside expulsion or suspension from membership, a bar or suspension from association with a Member, censure or reprimand, a fine of up to $500,000 per violation, and any other fitting penalty. One or more may be imposed together.",
       "citation": "NFA Compliance Rule 3-14(a)",
       "difficulty": 1
+    },
+    {
+      "id": "reg.conduct.053",
+      "format": "mc",
+      "prompt": "In an administrative proceeding for a non-manipulation violation, the Commodity Exchange Act lets the CFTC assess a civil penalty of up to:",
+      "options": [
+        "The greater of $140,000 or triple the monetary gain, per violation",
+        "$500,000 per violation",
+        "$10,000 per violation",
+        "Triple the monetary gain only"
+      ],
+      "answer": 0,
+      "explanation": "CEA Section 6(c)(10)(C) sets the administrative penalty at the greater of $140,000 or triple the monetary gain for each violation, rising to the greater of $1,000,000 or triple the gain for manipulation. The statutory figures are adjusted for inflation in practice.",
+      "citation": "CEA Section 6(c)(10)(C)",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.054",
+      "format": "tf",
+      "prompt": "NFA must obtain a court order before it can subpoena documents from a Member during an investigation.",
+      "answer": 1,
+      "explanation": "False. Rule 3-1(a) gives the Member Oversight Department authority to compel testimony, subpoena documents and require statements under oath from any Member, Associate or person connected therewith, without court involvement.",
+      "citation": "NFA Compliance Rule 3-1(a)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.055",
+      "format": "tf",
+      "prompt": "An NFA disciplinary hearing must be conducted under the formal rules of evidence that apply in federal court.",
+      "answer": 1,
+      "explanation": "False. Rule 3-9(a) provides that the formal rules of evidence need not apply. The Respondent may still appear, call and examine witnesses, and present evidence.",
+      "citation": "NFA Compliance Rule 3-9(a)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.056",
+      "format": "mc",
+      "prompt": "A Member under NFA investigation files a Form 7-W to withdraw from membership. NFA:",
+      "options": [
+        "May deny the withdrawal because the Member is the subject of an investigation",
+        "Must accept the withdrawal on the 30th day",
+        "Must accept it immediately",
+        "May accept it only if the Member pays a fee"
+      ],
+      "answer": 0,
+      "explanation": "Bylaw 301(h)(iv) makes a withdrawal effective on the 30th day unless NFA notifies the Member that the request is denied, and one listed ground is that the Member is currently the subject of an investigation into possible violations of NFA requirements.",
+      "citation": "NFA Bylaw 301(h)(iv)",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.057",
+      "format": "mc",
+      "prompt": "Under NFA's supervision guidance, a Member that supervises branch offices and guaranteed IBs must inspect each of them on-site:",
+      "options": [
+        "At least annually, subject to a documented risk-based exception permitting every other calendar year",
+        "Only when a customer complains",
+        "Every five years",
+        "Never, provided daily surveillance is in place"
+      ],
+      "answer": 0,
+      "explanation": "Interpretive Notice 9019 requires an on-site inspection of every branch office and guaranteed IB on at least an annual calendar-year basis, with a prompt inspection on any indication of irregularity and a documented risk-based option to move a location to every other year with a remote inspection in between.",
+      "citation": "NFA Interpretive Notice 9019; NFA Compliance Rule 2-9",
+      "difficulty": 3
     }
   ]
 }

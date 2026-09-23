@@ -433,6 +433,60 @@
       "explanation": "12'4 is 12.5 cents per bushel. On a 5,000 bushel contract, 5,000 x $0.125 = $625.",
       "citation": "CBOT contract specifications",
       "difficulty": 2
+    },
+    {
+      "id": "mk.opt-terms.034",
+      "format": "mc",
+      "prompt": "A $78 crude oil call trades at $2.40 with a delta of 0.35. Crude futures rise $1.00. The call's premium is approximately:",
+      "options": [
+        "$2.75",
+        "$3.40",
+        "$2.05",
+        "$2.40"
+      ],
+      "answer": 0,
+      "explanation": "Delta gives the premium change per unit move in the futures: 0.35 times $1.00 is $0.35. The new premium is $2.40 plus $0.35, or $2.75, before any change in time value.",
+      "citation": "Options terminology",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.opt-terms.035",
+      "format": "mc",
+      "prompt": "A T-Bond option is quoted at 1-40. On a $100,000 contract the premium is:",
+      "options": [
+        "$1,625",
+        "$1,400",
+        "$2,250",
+        "$1,040"
+      ],
+      "answer": 0,
+      "explanation": "T-Bond options are quoted in 64ths of a point, unlike the futures, which trade in 32nds. 1-40 is 1 and 40/64, or 1.625% of $100,000, which is $1,625.",
+      "citation": "Exchange contract specifications",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.opt-terms.036",
+      "format": "tf",
+      "prompt": "A trader who is long a December $5.00 corn call can close the position by buying a December $5.00 corn put.",
+      "answer": 1,
+      "explanation": "False. An option position is offset by selling the identical option. Buying a put adds a second position and leaves the call open.",
+      "citation": "Options terminology",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.opt-terms.037",
+      "format": "mc",
+      "prompt": "Put-call parity states that a put and a call on the same futures contract with the same strike and expiry must be priced so that:",
+      "options": [
+        "Neither can be combined with the futures to earn a riskless profit",
+        "The put premium equals the call premium in every case",
+        "Both premiums equal intrinsic value",
+        "The call is always worth more than the put"
+      ],
+      "answer": 0,
+      "explanation": "If the premiums drift out of line with the futures price, a conversion or reverse conversion locks in a riskless profit. Arbitrage removes the mispricing, which is what holds the relationship together.",
+      "citation": "Options terminology",
+      "difficulty": 3
     }
   ]
 }

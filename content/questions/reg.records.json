@@ -316,6 +316,21 @@
       "explanation": "Regulation 1.10(b)(2)(i) requires an IB not operating under a guarantee agreement to file Form 1-FR-IB semiannually, as of the middle and the close of each fiscal year, within 17 business days of the report date. An FCM files Form 1-FR-FCM monthly under 1.10(b)(1)(i), plus a certified year-end report.",
       "citation": "CFTC Regulation 1.10(b)",
       "difficulty": 2
+    },
+    {
+      "id": "reg.records.028",
+      "format": "mc",
+      "prompt": "A guaranteed IB opens an account and obtains the customer's signed risk-disclosure acknowledgment. The acknowledgment must be retained by:",
+      "options": [
+        "The FCM or, for an introduced account, the introducing broker, under Regulation 1.31",
+        "NFA",
+        "The customer",
+        "The exchange on which the customer trades"
+      ],
+      "answer": 0,
+      "explanation": "Regulation 1.55(e) requires the acknowledgment to be retained by the futures commission merchant or introducing broker in accordance with Regulation 1.31. The IB that opened the account keeps it; passing it to the FCM does not discharge the IB.",
+      "citation": "CFTC Regulation 1.55(e)",
+      "difficulty": 2
     }
   ]
 }

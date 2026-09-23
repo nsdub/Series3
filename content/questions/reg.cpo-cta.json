@@ -427,6 +427,15 @@
       "explanation": "Regulation 4.33(a) requires a registered CTA to keep the name and address of each client and subscriber, the Disclosure Document acknowledgement under 4.31(b), all powers of attorney and other documents authorising it to direct the client's account, all other written client agreements, a list of accounts directed and transactions effected, copies of confirmations and statements from FCMs, and each promotional piece distributed, all in accordance with Regulation 1.31.",
       "citation": "CFTC Regulation 4.33(a)",
       "difficulty": 2
+    },
+    {
+      "id": "reg.cpo-cta.038",
+      "format": "tf",
+      "prompt": "The financial statements in a commodity pool's Annual Report must be presented and computed in accordance with generally accepted accounting principles.",
+      "answer": 0,
+      "explanation": "True. Regulation 4.22(d)(1) requires the Annual Report's financial statements to be presented and computed in accordance with U.S. GAAP consistently applied and certified by an independent public accountant. Net asset value is likewise determined under GAAP.",
+      "citation": "CFTC Regulation 4.22(d)(1)",
+      "difficulty": 2
     }
   ]
 }

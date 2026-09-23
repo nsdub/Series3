@@ -481,6 +481,36 @@
       "explanation": "NFA Interpretive Notice 9019, issued under Compliance Rule 2-9, requires regular reviews of account activity and states that unusual patterns of position transfers or error trades should be investigated to ensure the transactions were legitimate and properly effected, with escalation to supervisory personnel where appropriate.",
       "citation": "NFA Compliance Rule 2-9; NFA Interpretive Notice 9019",
       "difficulty": 2
+    },
+    {
+      "id": "reg.accounts.038",
+      "format": "mc",
+      "prompt": "A customer signed a power of attorney over a futures account three years ago. The authorisation:",
+      "options": [
+        "Remains in effect until the customer revokes it in writing",
+        "Expired after twelve months",
+        "Must be renewed every six months",
+        "Must be re-signed each time a new contract month is traded"
+      ],
+      "answer": 0,
+      "explanation": "Rule 2-8 requires that discretionary authority be granted in writing; neither NFA nor CFTC rules impose a renewal period. The authorisation stands until revoked, or until an event such as the customer's death terminates it.",
+      "citation": "NFA Compliance Rule 2-8(a)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.accounts.039",
+      "format": "mc",
+      "prompt": "A customer whose account is under an AP's written trading authorisation telephones and places an order herself. Under Rule 2-8 the AP should:",
+      "options": [
+        "Mark the order in writing at the time it is placed as the customer's own, because trades in the account are otherwise presumed discretionary",
+        "Refuse the order, since the account is discretionary",
+        "Treat it as discretionary regardless",
+        "Obtain a new power of attorney"
+      ],
+      "answer": 0,
+      "explanation": "Rule 2-8(b): each trade in an account that a Member or Associate has written authorisation to trade is presumed to have been made under that authorisation unless otherwise indicated, in writing, at the time the trade was placed.",
+      "citation": "NFA Compliance Rule 2-8(b)",
+      "difficulty": 3
     }
   ]
 }
