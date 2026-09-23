@@ -5,6 +5,8 @@ import SectionQuiz from '../components/SectionQuiz'
 import { marked } from 'marked'
 import { STUDY, type StudySection } from '../content/study'
 import { GLOSSARY, GLOSSARY_KEYS, annotateHtml } from '../content/glossary'
+import { renderCallouts } from '../content/callouts'
+import { TERMS, TERM_KEYS, annotateTerms } from '../content/terms'
 import { PART_LABEL } from '../lib/blueprint'
 import { SIGNAL_COLOUR, topicMastery, topicSignal } from '../lib/mastery'
 import { useStore } from '../state/store'
@@ -15,7 +17,10 @@ export default function Learn() {
   const [open, setOpen] = useState<StudySection | null>(null)
   const mastery = useMemo(() => topicMastery(state, bank), [state, bank])
   const html = useMemo(
-    () => (open ? annotateHtml(marked.parse(open.body, { async: false }) as string) : ''),
+    () =>
+      open
+        ? annotateHtml(annotateTerms(renderCallouts(marked.parse(open.body, { async: false }) as string)))
+        : '',
     [open],
   )
   const [glossaryOpen, setGlossaryOpen] = useState(false)
@@ -107,11 +112,14 @@ export default function Learn() {
   const readCount = STUDY.filter((s) => state.readSections[s.slug]).length
   const proseRef = useRef<HTMLDivElement>(null)
 
+  // Acronyms and terms of art share one reveal: tapping one opens it and
+  // closes whichever other was open, so only one definition shows at a time.
+  const REVEALABLE = 'abbr[data-acronym], strong[data-def]'
   const toggleAcronym = useCallback((target: Element) => {
     const container = proseRef.current
     if (!container) return
     const wasOpen = target.getAttribute('data-open') === 'true'
-    container.querySelectorAll('abbr[data-open="true"]').forEach((node) => {
+    container.querySelectorAll('[data-open="true"]').forEach((node) => {
       node.removeAttribute('data-open')
     })
     if (!wasOpen) target.setAttribute('data-open', 'true')
@@ -121,12 +129,12 @@ export default function Learn() {
     const container = proseRef.current
     if (!container) return
     const onClick = (event: Event) => {
-      const target = (event.target as HTMLElement).closest('abbr[data-acronym]')
+      const target = (event.target as HTMLElement).closest(REVEALABLE)
       if (target) toggleAcronym(target)
     }
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Enter' && event.key !== ' ') return
-      const target = (event.target as HTMLElement).closest('abbr[data-acronym]')
+      const target = (event.target as HTMLElement).closest(REVEALABLE)
       if (target) {
         event.preventDefault()
         toggleAcronym(target)
@@ -178,8 +186,9 @@ export default function Learn() {
           </button>
           <h1 className="display mb-1 text-[30px]">Glossary</h1>
           <p className="mb-5 text-[15px] text-[var(--text-2)]">
-            Every abbreviation used in the questions and the guide.
+            Every abbreviation used in the questions and the guide, and the guide's terms of art.
           </p>
+          <h2 className="display mb-3 text-[21px]">Abbreviations</h2>
           <dl className="grid gap-2">
             {GLOSSARY_KEYS.map((key) => (
               <div key={key} className="card p-4">
@@ -189,6 +198,20 @@ export default function Learn() {
                 </dt>
                 <dd className="mt-1 text-[14px] leading-[1.5] text-[var(--text-3)]">
                   {GLOSSARY[key]!.meaning}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <h2 className="display mb-1 mt-8 text-[21px]">Terms of art</h2>
+          <p className="mb-3 text-[15px] text-[var(--text-2)]">
+            Bold words in the guide. Tap one while reading to see its definition in place.
+          </p>
+          <dl className="grid gap-2">
+            {TERM_KEYS.map((key) => (
+              <div key={key} className="card p-4">
+                <dt className="text-[16px] font-semibold">{key}</dt>
+                <dd className="mt-1 text-[14px] leading-[1.5] text-[var(--text-3)]">
+                  {TERMS[key]}
                 </dd>
               </div>
             ))}
@@ -280,7 +303,7 @@ export default function Learn() {
           <span className="flex-1">
             <span className="block text-[15px] font-semibold">Glossary</span>
             <span className="block text-[13px] text-[var(--text-3)]">
-              {GLOSSARY_KEYS.length} abbreviations, defined
+              {GLOSSARY_KEYS.length} abbreviations and {TERM_KEYS.length} terms, defined
             </span>
           </span>
           <span className="text-[var(--text-3)]">

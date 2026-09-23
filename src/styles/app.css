@@ -386,4 +386,140 @@ input { font: inherit; color: inherit; }
   font-style: normal;
 }
 
+/* Terms of art. The bold is the author's mark that a phrase is vocabulary;
+   the dotted rule under it says a definition is a tap away, and the tap
+   prints the definition in place rather than in a tooltip nobody on a phone
+   can reach. */
+.prose strong.term {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.prose strong.term[data-open='true']::after {
+  content: attr(data-def);
+  display: block;
+  margin: 6px 0 4px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--accent);
+  background: var(--surface-3);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  color: var(--text-2);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.5;
+  animation: fade-up var(--fast) var(--ease) both;
+}
+.callout-body strong.term { text-decoration-color: var(--hue); }
+
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: var(--s6) 0; }
+
+/* ── Call-outs ────────────────────────────────────────────────────────── */
+/* The two places a study section raises its voice. A GOTCHA is a trap: a
+   rule that reads one way and is tested the other, so it carries the warm
+   hue and a slow-moving hazard stripe down its edge. An exam favourite is a
+   fact the paper keeps coming back to, in the accent with a breathing ring.
+   Both sit on the next elevation up from the prose, and both hold still
+   under prefers-reduced-motion. */
+.callout {
+  --hue: var(--accent);
+  --wash: var(--accent-wash);
+  position: relative;
+  margin: var(--s4) 0 var(--s5);
+  padding: var(--s4) var(--s4) var(--s4) 22px;
+  background:
+    radial-gradient(140% 90% at 0% 0%, var(--wash), transparent 62%),
+    var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--lift-1);
+  overflow: hidden;
+  animation: callout-in 520ms var(--ease) both;
+}
+.callout::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 6px;
+  background: var(--hue);
+}
+.callout-gotcha { --hue: var(--warm); --wash: rgba(255, 180, 77, 0.13); }
+.callout-gotcha::before {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--hue) 0 7px,
+    rgba(255, 180, 77, 0.22) 7px 14px
+  );
+  background-size: 100% 20px;
+  animation: hazard-crawl 1.6s linear infinite;
+}
+.callout-tested { --hue: var(--accent); --wash: var(--accent-wash); }
+
+.callout-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+}
+.callout-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 22px; height: 22px;
+  color: var(--hue);
+  flex: none;
+}
+.callout-icon svg { width: 18px; height: 18px; }
+.callout-gotcha .callout-icon { animation: gotcha-nudge 3.2s var(--ease) infinite; }
+.callout-tested .callout-icon::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid var(--hue);
+  opacity: 0;
+  animation: ring-breathe 2.6s ease-out infinite;
+}
+.callout-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hue);
+}
+.callout-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.2;
+  color: var(--text);
+  flex-basis: 100%;
+}
+.callout-body p, .callout-body li { color: var(--text); }
+.callout-body p { margin: 0 0 var(--s2); }
+.callout-body p:last-child, .callout-body ul:last-child, .callout-body ol:last-child { margin-bottom: 0; }
+.callout-body ul, .callout-body ol { margin: 0 0 var(--s2); }
+.callout-body strong { color: var(--hue); }
+
+@keyframes callout-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes hazard-crawl {
+  to { background-position: 0 20px; }
+}
+@keyframes gotcha-nudge {
+  0%, 82%, 100% { transform: rotate(0); }
+  86% { transform: rotate(-9deg); }
+  90% { transform: rotate(8deg); }
+  94% { transform: rotate(-5deg); }
+}
+@keyframes ring-breathe {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  70% { transform: scale(1.5); opacity: 0; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .callout, .callout::before, .callout-icon, .callout-icon::after { animation: none !important; }
+}

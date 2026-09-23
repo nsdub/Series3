@@ -23,6 +23,9 @@ export const NOT_ACRONYMS = new Set([
   'USA',     // part of "USA PATRIOT Act"
   'NOT', 'EXCEPT', 'LAST', 'AND', 'OR', 'US',
   'TRUE', 'FALSE',
+  'UK',      // a place, not an abbreviation the reader needs defined
+  // Call-out markers in the study markdown, see content/callouts.ts.
+  'GOTCHA', 'TESTED',
   // The prescribed hypothetical-performance disclaimer is quoted in capitals.
   'HYPOTHETICAL', 'PERFORMANCE', 'RESULTS', 'HAVE', 'MANY', 'INHERENT',
   'LIMITATIONS', 'REPRESENTATION', 'BEING', 'MADE', 'THAT', 'ANY', 'ACCOUNT',
