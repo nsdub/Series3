@@ -28,7 +28,7 @@ object is the only thing that needs changing.
 
 ## What is in it
 
-- **821 original questions** — 299 Regulations, 522 Market Knowledge, 141 true/false. Every
+- **821 original questions** — 304 Regulations, 517 Market Knowledge, 141 true/false. Every
   question carries a topic tag, a difficulty, a written explanation, and a citation to the NFA rule
   or CFTC regulation it derives from, so a disputed answer can be checked against the source rather
   than argued. The sources themselves are in the repository: `scripts/fetch-sources.ts` pulls the
