@@ -17,14 +17,26 @@ Before the first trade, the firm must have:
    and net worth, age or date of birth, prior investment and futures experience
 4. Any product-specific disclosure — options (Reg 33.7), foreign futures (Reg 30.6), security
    futures
+5. The **Customer Identification Program** record required by the anti-money-laundering rules
 
-Additional documents by account type: a **corporate resolution** for a corporate account, the
-partnership agreement for a partnership, the trust instrument for a trust, and for a **joint
-account** a statement of whether it is held with rights of survivorship or as tenants in common.
+Additional documents by account type: a **corporate resolution** for a corporate account, naming
+the persons authorised to trade; the partnership agreement for a partnership; the trust instrument
+for a trust, showing the trustee's power to trade futures; and for a **joint account** a statement
+of whether it is held with rights of survivorship or as tenants in common, signed by every owner.
+Every owner of a joint account may usually give orders, but each must sign the account papers and
+the risk disclosure acknowledgement.
 
 Accounts are designated **hedge** or **speculative**. The designation is not cosmetic: it drives
 margin treatment and position-limit treatment. A bona fide hedger receives lower margin and may
-exceed speculative position limits.
+exceed speculative position limits. A hedge account is opened on the customer's **written
+representation** that the trades will be bona fide hedges, and the firm must keep that
+representation.
+
+An account may be controlled by someone other than its owner — a CTA, a relative, a friend. That
+person is a **third-party controller**, the account is a controlled account, and the firm needs a
+written **power of attorney** from the owner, the controller's identity on file, and, where the
+controller is a CTA, evidence that the CTA is registered or exempt and that the customer received
+the CTA's Disclosure Document.
 
 ## There is no suitability rule in futures
 
@@ -32,7 +44,7 @@ This is the single most important conceptual point in the section, and it trips 
 a securities background.
 
 Securities regulation imposes an affirmative **suitability** obligation — the recommendation must
-be suitable for that customer. Futures regulation does **not**. NFA Rule 2-30 imposes a
+be suitable for that customer. Commodity futures regulation does **not**. NFA Rule 2-30 imposes a
 **disclosure** obligation: gather the information, and where the customer's circumstances warrant
 it, provide additional risk disclosure. Having done so, the Member **may open the account** even
 if the customer appears poorly suited to futures trading.
@@ -42,6 +54,13 @@ approach. The protection is informational, not paternalistic.
 
 For an **active individual customer**, the firm must periodically attempt to verify and update the
 2-30 information.
+
+> [!GOTCHA] Disclose, then open — do not refuse
+> A retired teacher with a modest income wants to trade crude oil. The right answer is never
+> "refuse the account because it is unsuitable". It is: gather the Rule 2-30 information, judge
+> whether **additional risk disclosure** is warranted, provide it, and open the account if the
+> customer still wants it. Options that import the securities suitability standard are wrong in
+> futures.
 
 ## Discretionary accounts — NFA Compliance Rule 2-8
 
@@ -54,14 +73,24 @@ Requirements, each independently examinable:
   Verbal authorisation is never sufficient.
 - The Associate exercising discretion must have been **continuously registered for at least two
   years** and have worked in that registered capacity for that period. NFA may **waive** this on a
-  showing of equivalent experience, decided by a three-member panel.
-- The two-year requirement **does not apply to a registered CTA**.
-- Discretionary accounts must be **reviewed by a supervisory employee**, and the firm must keep a
-  record identifying every discretionary account.
+  showing of equivalent experience.
+- The two-year requirement **does not apply to a registered CTA** exercising discretion under its
+  advisory agreement.
+- Discretionary accounts must be **reviewed frequently by a supervisory employee** other than the
+  person exercising the discretion, and the firm must keep a record identifying every discretionary
+  account.
+- Every discretionary order must be **marked as such** on the order ticket.
 
 **Time and price discretion** is narrower and is not "discretion" in this sense: a customer who
 orders "buy one December corn, you pick the moment today" has given a day-limited instruction, not
-trading authority. It expires at the end of the trading session unless given in writing.
+trading authority. It needs no written power of attorney and lapses at the end of the session.
+
+> [!TESTED] Two years registered, in writing, reviewed
+> The discretionary-account question has three moving parts and the exam varies which one is
+> missing. An AP with 18 months' registration cannot take discretion. A customer who gave
+> discretion by phone has not given it. A firm whose discretionary accounts are reviewed only
+> by the AP running them has no review. Any one of these is the answer to "which requirement has
+> not been met".
 
 ## Orders and allocation
 
@@ -72,6 +101,11 @@ identification, order type, quantity, contract, and whether the order is to open
 allocation methodology is established **before** the order is placed, is fair and equitable over
 time, and is documented. Allocating after seeing the fills, so that good fills go to favoured
 accounts, is **cherry-picking** and is fraud.
+
+**Offsetting positions.** Under Regulation 1.46, when a customer holds a long and a short in the
+same contract month in the same account, the FCM must **offset** them rather than carry both,
+applying the new trade against the oldest open position first, unless the customer instructs
+otherwise for a bona fide hedge, a spread, or a specific different lot.
 
 ## Complaints
 
@@ -88,6 +122,13 @@ only what is genuinely needed to secure positions still open at the transferring
 
 Rule **2-11** carries the general customer account obligations, including that a Member deal fairly
 with the customer whose account it carries.
+
+## Cost disclosure
+
+NFA's interpretive notice under Rule 2-4 requires FCMs and IBs to disclose, before the account is
+opened, the **costs** the customer will bear — commissions, fees and charges, including any
+up-front or per-trade fee an IB adds on top of the FCM's commission — so a customer can see what a
+round turn actually costs.
 
 ## Margin calls
 

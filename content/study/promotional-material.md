@@ -18,21 +18,30 @@ made available to more than one person:
 - Advertisements in any medium — print, radio, television, internet
 - Websites and social media content
 - Standardised letters, emails, and form correspondence sent to two or more persons
-- Sales scripts and seminar text
+- Sales scripts, the text of a standardised oral presentation, and seminar text
 - Research reports and market letters circulated to prospects
 - Performance tables and track records
+- Reprints of articles about the Member, once the Member distributes them
 
 A genuinely individual letter to one customer is **not** promotional material. The moment the same
-text goes to a second person, it is.
+text goes to a second person, it is. And Rule 2-29 reaches further than promotional material:
+its general prohibitions apply to **any communication with the public**, including a one-off
+phone call.
 
 ## Prohibitions
 
-Rule 2-29(b) forbids material that:
+Rule 2-29 forbids any communication with the public that:
 
 - **Operates as a fraud or deceit**
 - Contains a **material misstatement**, or omits a fact making the material misleading
 - Employs or is part of a **high-pressure approach**
 - States or implies that commodity futures trading is **appropriate for all persons**
+- Claims or implies that the Member's registration or NFA membership is an **endorsement** by
+  NFA or the CFTC (Rule 2-22 says the same for every context). A Member may state that it is a
+  Member of NFA; it may not present that as approval.
+
+A Member must be able to **substantiate** any statistical, factual or performance claim on
+request, and must keep the supporting material with the promotional material itself.
 
 ## Balanced presentation
 
@@ -42,6 +51,12 @@ risk language in smaller type at the foot of a page does not satisfy it.
 
 Any presentation of **past results** must state that **"past results are not necessarily
 indicative of future results."**
+
+> [!TESTED] Equally prominent, and the exact past-results phrase
+> Two mechanics the exam checks every time. Profit potential must be balanced by an **equally
+> prominent** statement of risk — same page, same type size, not a footnote. Past performance
+> must carry the phrase that it is **not necessarily indicative of future results**; "past
+> results do not guarantee future results" and other paraphrases are the standard wrong options.
 
 ## Hypothetical performance
 
@@ -54,9 +69,13 @@ Simulated or hypothetical results carry a prescribed disclaimer, which must conv
   on actual decision-making
 - The programme was designed **with the benefit of hindsight**
 
-Where a Member has actual trading results, NFA interpretive guidance restricts presenting
-hypothetical results alongside or instead of them. The rationale: a real track record exists, so a
-simulated one is at best redundant and at worst a way of burying a poor record.
+Where a Member has **actual trading results**, NFA restricts presenting hypothetical results:
+a programme with an actual track record may not be promoted with hypothetical results for that
+same programme, and where hypothetical results for a different programme are shown, the Member's
+actual results must be presented at least as prominently. The rationale: a real track
+record exists, so a simulated one is at best redundant and at worst a way of burying a poor
+record. Hypothetical results may never be shown to a customer who is not an eligible contract
+participant without the disclaimer.
 
 ## Supervisory review
 
@@ -64,6 +83,11 @@ Promotional material must be reviewed and **approved in writing by a supervisory
 first use** — an officer, general partner, sole proprietor, branch office manager, or other
 supervisory employee. That reviewer must be someone **other than the person who prepared it**.
 Self-approval is not approval.
+
+> [!GOTCHA] Approved in writing, before first use, by someone else
+> All three conditions, every time. A sole proprietor with no employees cannot approve their own
+> material and must arrange for another Member's supervisory person to do it. Approval after the
+> material has run, or oral approval, or approval by the author, each fails on its own.
 
 ## The 10-day filing rule
 
@@ -83,6 +107,12 @@ supporting any statistical or performance claim, must be kept under **CFTC Regul
 **five years**, with the first **two years readily accessible**. The clock runs from the **date of
 last use**, not the date of creation.
 
+## Forex and pools
+
+Forex promotional material carries additional requirements under Rule 2-36, and material for a
+pool or a CTA programme is also subject to the Disclosure Document rules: the promotional piece
+may not contradict the document or be used in place of it.
+
 ## Traps
 
 - The disclaimer requirement attaches to the **material**, not to the medium.
@@ -90,3 +120,4 @@ last use**, not the date of creation.
   the other.
 - Retention runs from last use.
 - A website is promotional material, and updating it restarts the retention clock for that version.
+- "Member NFA" is permitted; "approved by NFA" is not.

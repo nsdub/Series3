@@ -18,6 +18,10 @@ execution.
 - A **buy limit** is placed **below** the market — you will pay no more than the limit.
 - A **sell limit** is placed **above** the market — you will receive no less than the limit.
 
+A limit order may go unfilled even when the market **touches** the limit price: others ahead in
+the queue may absorb all the volume at that price. Only a trade **through** the limit guarantees
+a fill.
+
 **Stop order.** Dormant until the market trades at or through the stop price, then becomes a
 **market order**.
 
@@ -25,14 +29,17 @@ execution.
 - A **sell stop** is placed **below** the market.
 
 Uses: a sell stop protects a long position; a buy stop protects a short. A buy stop above the
-market also enters a long position on an upside breakout.
+market also enters a long position on an upside breakout, and a sell stop below enters a short on
+a downside break.
 
 Because a triggered stop becomes a market order, **the fill may be far from the stop price** in a
 fast or gapping market, and in a locked-limit market there may be no fill at all. This is the
 mechanical reason behind the risk disclosure warning.
 
 **Stop-limit order.** Triggers like a stop, then becomes a **limit** order rather than a market
-order. Protects against a bad fill, at the cost of possibly getting **no fill**.
+order. Protects against a bad fill, at the cost of possibly getting **no fill**. The stop price
+and the limit price may differ: "sell 1 December corn 4.40 stop, 4.38 limit" is elected at 4.40
+and will not sell below 4.38.
 
 **Market-if-touched (MIT).** The mirror image of a stop. Becomes a market order when the price is
 touched, but is placed on the opposite side:
@@ -40,28 +47,58 @@ touched, but is placed on the opposite side:
 - A **buy MIT** is placed **below** the market.
 - A **sell MIT** is placed **above** the market.
 
-MIT is used to enter at a better price; stop is used to protect or to chase a breakout. Getting
-the four placements straight — buy stop above, sell stop below, buy MIT below, sell MIT above — is
-worth more marks than any other single fact in this section.
+MIT is used to enter at a better price; stop is used to protect or to chase a breakout.
+
+> [!TESTED] The four placements
+> **Buy stop above**, **sell stop below**, **buy MIT below**, **sell MIT above**. Buy limit
+> below, sell limit above. Getting these straight is worth more marks than any other single fact
+> in this section. The test: a stop is on the side where the market is moving *against* you; an
+> MIT or a limit is on the side where it is moving *for* you.
+
+| Order | Placed | Becomes | Guarantees |
+|---|---|---|---|
+| Buy limit | Below market | — | Price |
+| Sell limit | Above market | — | Price |
+| Buy stop | Above market | Market order | Execution once elected |
+| Sell stop | Below market | Market order | Execution once elected |
+| Buy MIT | Below market | Market order | Execution once touched |
+| Sell MIT | Above market | Market order | Execution once touched |
+| Stop-limit | Like a stop | Limit order | Price, once elected |
 
 **Orders on electronic markets.** Most futures now trade on electronic order books rather than a
 floor. The order types are the same, but two differences are examined: a stop on an electronic
 market is held by the exchange's matching engine rather than by a floor broker, so it is elected
-automatically the moment the trigger trades; and orders are matched by strict price-time priority,
-so a cancel-replace loses the queue position the original order had earned.
+automatically the moment the trigger trades; and orders are matched by strict price-time priority
+on most contracts, so a cancel-replace that changes the price or increases the quantity loses the
+queue position the original order had earned.
 
 **Duration and qualifiers.**
 
 - **Day order** — expires at the end of the session. This is the **default**.
-- **GTC / open order** — good until cancelled or filled.
+- **GTC / open order** — good until cancelled or filled. Most exchanges and FCMs also cancel open
+  orders at contract expiry, and the customer should confirm which remain.
 - **Fill or Kill (FOK)** — fill immediately and completely, or cancel.
+- **Immediate or Cancel (IOC)** — fill whatever can be filled immediately, cancel the rest.
 - **All or None (AON)** — the entire quantity or nothing, but may wait.
-- **One Cancels the Other (OCO)** — two orders linked; executing one cancels the other.
+- **One Cancels the Other (OCO)** — two orders linked; executing one cancels the other. A
+  profit-taking limit and a protective stop on the same position are the classic pair.
 - **Market on Close (MOC)** — executed during the closing period.
 - **Market on Open (MOO)** — executed during the opening.
+- **Stop close only** — a stop that can be elected only by the closing range, so an intraday spike
+  does not trigger it.
+- **Not held / discretionary** — the broker may use judgement on time and price; a form of limited
+  discretion that lasts for the day.
 - **Spread order** — buy one month and sell another simultaneously, at a specified **price
   difference** rather than at absolute prices.
 - **Cancel / Replace** — modifies an existing order; the original loses its place in the queue.
+- **Straight cancel** — withdraws the order; the customer must confirm it was not already filled.
+
+> [!GOTCHA] A stop is not a guarantee, and a limit is not a guarantee either
+> A stop guarantees that the order **becomes** a market order; it says nothing about the fill
+> price, and in a locked-limit market there is no fill. A limit guarantees the price **if** it
+> fills; it may never fill. Only a market order guarantees execution, and it guarantees nothing
+> about price. Questions that say an order "guarantees" something are testing which of the two
+> guarantees it carries.
 
 ## Technical analysis
 
@@ -80,11 +117,18 @@ already reflected in price.
 - **Moving averages** — trend-following and lagging by construction. A short average crossing above
   a long average is a conventional buy signal.
 - **Gaps** — a session's range entirely away from the previous session's.
-- **Chart types** — bar, point-and-figure (which ignores time entirely and plots only price
-  reversals), candlestick.
+- **Chart types** — bar (open, high, low, close), point-and-figure (which ignores time entirely
+  and plots only price reversals), candlestick.
 
 Volume and open interest confirm: rising price with rising volume **and** rising open interest is
 the strongest bullish confirmation, since it implies new money entering rather than shorts covering.
+
+| Price | Open interest | Reading |
+|---|---|---|
+| Rising | Rising | New longs entering; **strong** uptrend |
+| Rising | Falling | Short covering; **weak** uptrend |
+| Falling | Rising | New shorts entering; **strong** downtrend |
+| Falling | Falling | Longs liquidating; **weak** downtrend |
 
 ## Fundamental analysis
 
@@ -103,6 +147,8 @@ Fundamental analysis studies **supply and demand**.
   carryover is bearish.
 - **Stocks-to-use ratio** — inventory relative to consumption. Low ratios imply price sensitivity
   to any supply disruption.
+- **Seasonals** — harvest lows and pre-harvest highs in grains; the analogous cycles in livestock
+  and heating fuels.
 - USDA reports — **Prospective Plantings**, **Acreage**, **Crop Production**, **WASDE**, **Grain
   Stocks**, **Cattle on Feed** — move agricultural markets on release.
 - Energy: **EIA** weekly inventories. Metals: mine supply, industrial demand, inventories.
@@ -128,4 +174,5 @@ Remember throughout that **prices and yields move opposite**, so an expectation 
 an expectation of falling interest-rate futures prices.
 
 Neither discipline is presented as correct on the exam. Expect questions that ask which discipline
-a described activity belongs to.
+a described activity belongs to: anything about charts, patterns, volume or open interest is
+technical; anything about weather, stocks, policy, or rates is fundamental.

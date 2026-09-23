@@ -226,5 +226,25 @@
   "MRA": {
     "term": "Member Responsibility Action",
     "meaning": "An emergency NFA action taken before any hearing, where a Member's conduct threatens customer funds, the market, or NFA's ability to investigate. The Member may request a prompt hearing afterwards."
+  },
+  "IOC": {
+    "term": "Immediate Or Cancel",
+    "meaning": "Fills whatever part of the order can be executed at once and cancels the remainder. Unlike fill or kill, a partial fill is accepted."
+  },
+  "FDIC": {
+    "term": "Federal Deposit Insurance Corporation",
+    "meaning": "Insures bank deposits. It does not insure futures accounts, and neither does anything else."
+  },
+  "NOB": {
+    "term": "Notes Over Bonds",
+    "meaning": "An intercommodity spread between 10-year Treasury note futures and T-Bond futures, trading the shape of the yield curve."
+  },
+  "TED": {
+    "term": "Treasury-Eurodollar",
+    "meaning": "A spread between a Treasury bill rate and a private short-term rate, historically Eurodollar. Trades credit risk in the banking system rather than rate direction."
+  },
+  "RBOB": {
+    "term": "Reformulated Blendstock for Oxygenate Blending",
+    "meaning": "The gasoline grade underlying the NYMEX gasoline futures contract, 42,000 gallons, quoted in dollars per gallon."
   }
 }
