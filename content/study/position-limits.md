@@ -82,5 +82,5 @@ the CEA, and the CFTC retains authority to direct an exchange to act, including 
 
 Spot-month limits are tight precisely because a trader holding a large long position into delivery
 against a small deliverable supply can force shorts to buy back at artificial prices — a
-**squeeze**, or in the extreme a **corner**. Manipulation and attempted manipulation are
+**squeeze**, or in the extreme a **corner**. **Manipulation** and attempted manipulation are
 violations of the Act regardless of whether any position limit was breached.

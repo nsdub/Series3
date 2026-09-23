@@ -39,7 +39,7 @@ describe('terms of art', () => {
       'break-even analysis', 'corporate resolution', 'qualified eligible person',
       'complaint file', 'debit balance', 'hearing panel', 'appeals committee',
       'seller\'s option', 'residual interest', 'secured amount', 'reportable level',
-      'exercise by exception', 'locked limit', 'bunched order',
+      'exercise by exception', 'locked limit', 'bunched order', 'squeeze', 'corner',
     ]
     expect(required.filter((t) => !TERMS[t])).toEqual([])
   })
@@ -62,6 +62,18 @@ describe('annotateTerms', () => {
   it('leaves bold emphasis that is not a term alone', () => {
     const html = '<p>Deposit to the <strong>full initial level</strong>.</p>'
     expect(annotateTerms(html)).toBe(html)
+  })
+
+  it('leaves a headword that opens its own definition alone', () => {
+    const html = '<li><strong>Open interest</strong> — contracts outstanding, not yet offset.</li>'
+    expect(annotateTerms(html)).toBe(html)
+    const colon = '<p><strong>Convergence</strong>: cash and futures meet at delivery.</p>'
+    expect(annotateTerms(colon)).toBe(colon)
+  })
+
+  it('still annotates the same term used in running prose', () => {
+    const out = annotateTerms('<p>Rising <strong>open interest</strong> confirms the trend.</p>')
+    expect(out).toContain('data-term-key="open interest"')
   })
 
   it('escapes quotes in the definition attribute', () => {

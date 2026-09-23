@@ -92,5 +92,8 @@
   "commodity pool": "A collective investment vehicle that pools participants' money to trade commodity interests. The pool is not registered; its operator is.",
   "de minimis exemption": "Regulation 4.13(a)(3), which exempts a pool operator from registration where the pool's commodity trading is small relative to its size, measured by a 5% margin test or a 100% notional test.",
   "annual affirmation": "The yearly filing, within 60 days of the calendar year end, by which an operator or advisor confirms that a claimed Part 4 exemption still applies.",
-  "eligible contract participant": "A sophisticated party defined in the Commodity Exchange Act, such as a large institution or a wealthy individual, to whom several customer-protection rules apply differently."
+  "eligible contract participant": "A sophisticated party defined in the Commodity Exchange Act, such as a large institution or a wealthy individual, to whom several customer-protection rules apply differently.",
+  "squeeze": "A market condition in which a large long position faces tight deliverable supply as delivery approaches, so shorts must pay artificial prices to buy back or deliver. Spot-month limits exist to prevent it.",
+  "corner": "The extreme of a squeeze: one party controls the deliverable supply itself, so shorts have no source but the long and there is no price left to discover. Manipulation under the Act.",
+  "manipulation": "Intentionally creating an artificial price, by a squeeze, a corner, fictitious trades or false information. A violation of the Act whether or not any position limit was breached."
 }

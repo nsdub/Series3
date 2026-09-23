@@ -30,7 +30,12 @@ export function termKey(text: string): string {
     .trim()
 }
 
-const STRONG = /<strong>([^<]+)<\/strong>/g
+/**
+ * A bolded phrase and what immediately follows it. A headword that opens its
+ * own definition, as in "**Open interest** — contracts outstanding", is not
+ * annotated: tapping it would print a definition beside the definition.
+ */
+const STRONG = /<strong>([^<]+)<\/strong>(\s*(?:—|&mdash;|:)?)/g
 
 /**
  * A crude stem so that "bunched orders" finds "bunched order" and "churn"
@@ -74,7 +79,8 @@ export function termFor(bolded: string): string | null {
  * twice, and a reader may want the definition wherever they meet the word.
  */
 export function annotateTerms(html: string): string {
-  return html.replace(STRONG, (whole, inner: string) => {
+  return html.replace(STRONG, (whole, inner: string, after: string) => {
+    if (/(?:—|&mdash;|:)$/.test(after)) return whole
     const key = termFor(inner)
     if (!key) return whole
     const meaning = TERMS[key]!
@@ -83,7 +89,7 @@ export function annotateTerms(html: string): string {
       ` data-def="${escapeAttribute(meaning)}"` +
       ` title="${escapeAttribute(meaning)}"` +
       ` tabindex="0" role="button" aria-label="${escapeAttribute(`${inner}: definition`)}"` +
-      `>${inner}</strong>`
+      `>${inner}</strong>${after}`
     )
   })
 }
