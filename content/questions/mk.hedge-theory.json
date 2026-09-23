@@ -331,6 +331,78 @@
       "explanation": "True. Reduced risk lowers the margin merchants require, benefiting both producers and consumers.",
       "citation": "Hedging theory",
       "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.029",
+      "format": "tf",
+      "prompt": "A grain elevator that buys grain and sells futures against it generally intends to deliver that grain against each futures contract it has sold.",
+      "answer": 1,
+      "explanation": "False. The elevator sells futures to protect the value of its inventory against a price decline, not to sell the grain through the futures market. When the cash grain is sold to a commercial buyer the hedge is lifted by buying back the futures; delivery remains available but is rarely the intention.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.hedge-theory.030",
+      "format": "mc",
+      "prompt": "A soybean oil exporter is confident that the price of soybeans, the demand for soybean oil, and currency exchange rates will all remain stable. The exporter's remaining principal exposure is to:",
+      "options": [
+        "Increases in shipping costs",
+        "Increases in the cost of soybeans",
+        "Falling demand for soybean oil",
+        "Fluctuations in foreign exchange rates"
+      ],
+      "answer": 0,
+      "explanation": "Input cost, product demand and currency are each assumed stable, which removes three of the exporter's four main risks. What remains is the cost of moving the product to the buyer, and a rise in freight rates would eat directly into the margin. That exposure can be hedged by buying freight futures.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.031",
+      "format": "tf",
+      "prompt": "A futures hedge is effective only for short periods, because the futures contract used will eventually expire.",
+      "answer": 1,
+      "explanation": "False. A hedge can be maintained for as long as the cash exposure lasts. When the futures month used approaches expiry, the hedger rolls the position forward by offsetting the expiring month and re-establishing the hedge in a more distant month. The additional commission and roll spread are costs, but they do not make the hedge any less effective.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.hedge-theory.032",
+      "format": "tf",
+      "prompt": "Because a hedge protects against adverse price movement, hedging gives a merchant greater flexibility in timing cash-market purchases and sales.",
+      "answer": 0,
+      "explanation": "True. An unhedged merchant who is long inventory after a price fall may be unable to sell without an unsustainable loss and must hold on hoping for a recovery. A hedged merchant can sell at the current price whenever it suits the business, because the futures gain approximately offsets the cash loss. The hedge decouples the timing of cash transactions from the direction of prices.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.hedge-theory.033",
+      "format": "mc",
+      "prompt": "A futures hedge is best described as:",
+      "options": [
+        "A temporary substitute for a cash-market transaction that will be made later",
+        "A position taken only when prices are expected to move in the hedger's favour",
+        "A position that is always placed in the nearby contract month",
+        "A permanent replacement for the cash-market transaction"
+      ],
+      "answer": 0,
+      "explanation": "A hedge stands in for a cash transaction the hedger intends to make later: a merchant who will sell grain later sells futures now, and a processor who will buy later buys futures now. When the cash transaction takes place, the futures position is lifted. It is placed to protect against an adverse move, not in expectation of a favourable one, and it may use any month that best matches the cash timing.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.hedge-theory.034",
+      "format": "mc",
+      "prompt": "A merchant has made a cash forward sale of grain that it does not yet own. To hedge the commitment, the merchant should:",
+      "options": [
+        "Buy futures, because the forward sale leaves the merchant short the cash commodity",
+        "Sell futures, because the merchant has sold grain",
+        "Make a second forward sale to a different buyer",
+        "Buy the cash grain immediately and sell futures against it"
+      ],
+      "answer": 0,
+      "explanation": "Selling forward at a fixed price without owning the grain makes the merchant short the basis: if cash prices rise, the grain must be bought at a higher price to fill the commitment. Buying futures offsets that risk, since the futures gain on a rise approximately matches the higher cost of the cash grain. This is a long hedge, the same position as any buyer of the commodity who fears a price advance.",
+      "citation": "Hedging theory",
+      "difficulty": 2
     }
   ]
 }

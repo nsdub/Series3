@@ -724,6 +724,15 @@
       "explanation": "Interpretive Notice 9019 requires an on-site inspection of every branch office and guaranteed IB on at least an annual calendar-year basis, with a prompt inspection on any indication of irregularity and a documented risk-based option to move a location to every other year with a remote inspection in between.",
       "citation": "NFA Interpretive Notice 9019; NFA Compliance Rule 2-9",
       "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.058",
+      "format": "tf",
+      "prompt": "The CFTC may bring an action in federal district court to enjoin a violation of the Commodity Exchange Act without first referring the matter to the Attorney General.",
+      "answer": 0,
+      "explanation": "True. Section 6c(a) of the Act authorises the Commission, whenever it appears that any person has engaged or is about to engage in a violation of the Act or its rules, to bring an action in the proper United States district court to enjoin the conduct or enforce compliance. The Commission may seek civil penalties, restitution and disgorgement in that action. Referral to the Attorney General arises only if a penalty imposed by the court goes unpaid.",
+      "citation": "CEA Section 6c(a)",
+      "difficulty": 2
     }
   ]
 }

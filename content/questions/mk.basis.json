@@ -925,6 +925,36 @@
       "explanation": "The cash euro rose $0.0200. On 2,500,000 euros that is $50,000 more to buy the currency. The importer is short the basis and would have bought 20 futures (2,500,000 / 125,000), whose gain offsets the cash-side loss.",
       "citation": "Standard futures calculations",
       "difficulty": 2
+    },
+    {
+      "id": "mk.basis.067",
+      "format": "mc",
+      "prompt": "A cash grain market is quoted as '5 cents under.' This means:",
+      "options": [
+        "The cash price is 5 cents below the nearby futures price",
+        "The nearby futures month is 5 cents below the next futures month",
+        "The cash price is 5 cents below its normal price for the time of year",
+        "The nearby futures month is 5 cents below the cash price"
+      ],
+      "answer": 0,
+      "explanation": "Cash grain is commonly quoted as a basis relative to the nearby futures month rather than as a flat price. 'Under' means cash is below futures and 'over' means above, so with futures at $4.55 a quote of 5 under puts cash at $4.50.",
+      "citation": "Market structure principles",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.068",
+      "format": "mc",
+      "prompt": "A short hedge has the best prospect of a basis gain when it is placed in:",
+      "options": [
+        "A normal market at full carrying charges",
+        "A normal market at less than full carrying charges",
+        "An inverted market",
+        "A market in which cash and futures are at the same price"
+      ],
+      "answer": 0,
+      "explanation": "In a normal market the basis (cash minus futures) is negative, and at full carry it is as negative as arbitrage allows. As delivery approaches and cash and futures converge, that basis can only strengthen, and a short hedger (long cash, short futures) gains from a strengthening basis. In an inverted market the basis is positive and tends to weaken toward zero, which works against the short hedger.",
+      "citation": "Hedging theory",
+      "difficulty": 3
     }
   ]
 }

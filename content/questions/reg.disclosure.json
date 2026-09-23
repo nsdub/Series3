@@ -475,6 +475,21 @@
       "explanation": "True. The statement begins by warning that the risk of loss can be substantial and that the customer should carefully consider whether such trading is suitable in light of their circumstances and financial resources. Money needed for living expenses, savings, or insurance is not risk capital.",
       "citation": "CFTC Regulation 1.55(b)",
       "difficulty": 1
+    },
+    {
+      "id": "reg.disclosure.039",
+      "format": "mc",
+      "prompt": "A commodity pool that has traded for two years is being offered to new participants. In its Disclosure Document the operator must present:",
+      "options": [
+        "The pool's own performance for its entire history plus the performance of each other pool operated and account traded by the operator",
+        "The pool's performance for the most recent year only",
+        "Projected returns for the next twelve months",
+        "Testimonials from existing participants"
+      ],
+      "answer": 0,
+      "explanation": "Regulation 4.25(c) governs a pool with less than a three-year operating history. The operator must disclose the offered pool's own performance and, in addition, the performance of each other pool operated by and account traded by the operator (and trading manager, if any) for the period required by 4.25(a)(5), which is five years or the life of the pool if shorter. Projections and testimonials have no place in the required performance disclosure.",
+      "citation": "CFTC Regulation 4.25(c)",
+      "difficulty": 2
     }
   ]
 }

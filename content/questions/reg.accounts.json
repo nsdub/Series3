@@ -511,6 +511,15 @@
       "explanation": "Rule 2-8(b): each trade in an account that a Member or Associate has written authorisation to trade is presumed to have been made under that authorisation unless otherwise indicated, in writing, at the time the trade was placed.",
       "citation": "NFA Compliance Rule 2-8(b)",
       "difficulty": 3
+    },
+    {
+      "id": "reg.accounts.040",
+      "format": "tf",
+      "prompt": "A customer tells an associated person that she might want to buy wheat if it reaches $6.00. Two weeks later wheat reaches $6.00 and the AP cannot reach her. Because the AP expects to reach her shortly after execution, the AP may enter the order.",
+      "answer": 1,
+      "explanation": "False. Regulation 166.2 allows a transaction for a customer's account only if the customer specifically authorised it, meaning the precise contract and the exact quantity, or has given written authorisation to trade without specific instructions. An expression of interest is neither, and without a written power of attorney the AP has no discretion. The AP must wait for an actual order.",
+      "citation": "CFTC Regulation 166.2; NFA Compliance Rule 2-8(a)",
+      "difficulty": 2
     }
   ]
 }

@@ -964,6 +964,111 @@
       "explanation": "The exchange derives the settlement price from trading in the closing range. It is therefore not necessarily the last trade of the session.",
       "citation": "Exchange rules",
       "difficulty": 2
+    },
+    {
+      "id": "mk.margin.071",
+      "format": "tf",
+      "prompt": "Each day the clearinghouse determines the margin that every speculative and hedge customer of its member firms must deposit.",
+      "answer": 1,
+      "explanation": "False. The clearinghouse sets and collects margin from its clearing members on the positions they carry, settling each day before the next open. Determining and collecting margin from individual customers is the carrying FCM's responsibility, subject to the exchange minimums; the clearinghouse never deals with the customer.",
+      "citation": "Exchange margin rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.072",
+      "format": "mc",
+      "prompt": "A trader buys one soybean oil contract at 45.00 cents per pound. The contract covers 60,000 pounds and the initial margin is $2,160. The margin deposit is approximately what percentage of the contract's value?",
+      "options": [
+        "9%",
+        "8%",
+        "6%",
+        "5%"
+      ],
+      "answer": 1,
+      "explanation": "Contract value is 60,000 pounds times $0.45, or $27,000. A $2,160 deposit is $2,160 divided by $27,000, which is 8%. Margin is a small performance bond against the full contract value, which is the source of futures leverage.",
+      "citation": "Standard futures calculations",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.073",
+      "format": "tf",
+      "prompt": "A customer is long one contract with the required margin on deposit and instructs the firm to sell it and simultaneously buy one contract of the same commodity in a later delivery month. Provided the requirement for the new month is the same, the margin already on deposit covers the new position and no additional deposit is required.",
+      "answer": 0,
+      "explanation": "True. Rolling (switching) a position into a deferred month offsets one contract and opens another of the same size. The margin released by the offset is applied to the new position, so the customer need not send new funds unless the account is otherwise below its requirement.",
+      "citation": "Exchange margin rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.074",
+      "format": "tf",
+      "prompt": "Exchanges set higher margin requirements on short futures positions than on long positions.",
+      "answer": 1,
+      "explanation": "False. Margin is sized to the contract's expected daily price move, which is the same whichever side the trader holds. Long and short positions in the same contract carry the same initial and maintenance requirements.",
+      "citation": "Exchange margin rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.margin.075",
+      "format": "mc",
+      "prompt": "A trader buys one live cattle contract (40,000 pounds) at $1.85 per pound and deposits initial margin of $2,220. This means that:",
+      "options": [
+        "Margin represents approximately 3% of the contract value",
+        "Margin represents approximately 4% of the contract value",
+        "The trader will be called for more margin if the price advances",
+        "The trader gains excess equity if the price declines"
+      ],
+      "answer": 0,
+      "explanation": "Contract value is 40,000 pounds times $1.85, or $74,000. Margin of $2,220 divided by $74,000 is 3.0%. A long position gains equity when the price rises and loses it when the price falls, so a margin call would follow a decline, not an advance.",
+      "citation": "Standard futures calculations",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.076",
+      "format": "mc",
+      "prompt": "Soybean margin is $0.70 per bushel and soybeans settled today at $12.50 per bushel. Margin represents what percentage of the value of the position?",
+      "options": [
+        "5.6%",
+        "3.3%",
+        "7.0%",
+        "7.6%"
+      ],
+      "answer": 0,
+      "explanation": "Margin per bushel divided by price per bushel gives the percentage directly: $0.70 divided by $12.50 is 5.6%. The same answer follows from the whole contract: 5,000 bushels means $3,500 of margin against a $62,500 position.",
+      "citation": "Standard futures calculations",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.077",
+      "format": "tf",
+      "prompt": "An FCM that is unable to reach a customer whose account has fallen below the maintenance margin level may not liquidate any part of the position until the customer has been contacted.",
+      "answer": 1,
+      "explanation": "False. An FCM will normally try to contact the customer when a margin call arises, and doing so is sound practice. But the customer agreement gives the FCM the right to liquidate positions when required margin is not deposited, and that right does not depend on the customer having been reached. Inability to make contact does not shield the position from liquidation.",
+      "citation": "Exchange margin rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.margin.078",
+      "format": "tf",
+      "prompt": "Daily price limits on futures contracts are established by the CFTC.",
+      "answer": 1,
+      "explanation": "False. Daily price limits, the maximum a contract may trade above or below the previous session's settlement price, are set by the exchange that lists the contract, not by the CFTC. The exchange also decides whether limits expand after a limit move and whether they are removed in the spot month.",
+      "citation": "Exchange rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.margin.079",
+      "format": "mc",
+      "prompt": "A clearing FCM carries an omnibus account for a non-clearing FCM. Which of the following is accurate?",
+      "options": [
+        "The non-clearing FCM collects margin from its own customers; the clearing FCM margins the omnibus account without knowing each customer's margin status",
+        "The clearing FCM must verify that each of the non-clearing FCM's customers has met margin before accepting their trades",
+        "The omnibus account is exempt from margin because the positions belong to other customers",
+        "The clearing FCM must obtain a customer agreement from each customer of the non-clearing FCM"
+      ],
+      "answer": 0,
+      "explanation": "In an omnibus account the positions of many customers are combined, and the identities of the individual account holders are not generally disclosed to the carrying firm. The originating FCM is responsible for collecting margin from its own customers. The carrying FCM margins the omnibus account itself, on a gross basis, and need not concern itself with whether each underlying customer has deposited margin.",
+      "citation": "CFTC Regulations 15.00 and 17.04; exchange margin rules",
+      "difficulty": 2
     }
   ]
 }

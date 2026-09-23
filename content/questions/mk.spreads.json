@@ -580,6 +580,21 @@
       "explanation": "Long July lost $0.10 and short November lost $0.05, a net $0.15 loss × 5,000 bushels = $750.",
       "citation": "Standard futures calculations",
       "difficulty": 3
+    },
+    {
+      "id": "mk.spreads.044",
+      "format": "mc",
+      "prompt": "Stock index futures are in a normal market, with the deferred month at a premium to the nearby. A spread trader expects a strong bull market and therefore expects the spread to widen. The trader should:",
+      "options": [
+        "Sell the nearby month and buy the deferred month",
+        "Buy the nearby month and sell the deferred month",
+        "Buy both months",
+        "Sell both months"
+      ],
+      "answer": 0,
+      "explanation": "For a stock index future the deferred premium reflects the cost of carrying the index (financing cost less dividends) and is therefore proportional to the index level. When the index rises, the deferred month gains more than the nearby and the spread widens. A trader who expects widening buys the higher-priced deferred and sells the nearby. This is the reverse of a storable commodity, where the deferred premium is capped at full carry and a bull spreader buys the nearby.",
+      "citation": "Market structure principles",
+      "difficulty": 3
     }
   ]
 }

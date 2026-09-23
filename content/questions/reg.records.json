@@ -331,6 +331,15 @@
       "explanation": "Regulation 1.55(e) requires the acknowledgment to be retained by the futures commission merchant or introducing broker in accordance with Regulation 1.31. The IB that opened the account keeps it; passing it to the FCM does not discharge the IB.",
       "citation": "CFTC Regulation 1.55(e)",
       "difficulty": 2
+    },
+    {
+      "id": "reg.records.029",
+      "format": "tf",
+      "prompt": "A speculator can avoid becoming a reportable trader by opening accounts at several FCMs and making sure that no single account reaches the reporting level.",
+      "answer": 1,
+      "explanation": "False. A reportable position is defined by the size of the position a trader owns, holds or controls in a futures contract on a reporting market, whatever accounts it is spread across. The trader who holds a reportable position must file a Form 40 on special call and keep books and records of all positions on all markets under Regulation 18.05, and Regulation 18.00 subjects the trader to special calls for reports. Splitting the position across firms does not change the trader's obligations.",
+      "citation": "CFTC Regulations 15.00, 18.00, 18.04 and 18.05",
+      "difficulty": 3
     }
   ]
 }

@@ -490,6 +490,21 @@
       "explanation": "Pyramiding adds to a winning position using open-trade profit as margin, conventionally in decreasing increments so the position does not become top-heavy. A reversal then hits a larger position than the trader started with.",
       "citation": "Standard futures calculations",
       "difficulty": 2
+    },
+    {
+      "id": "mk.speculating.035",
+      "format": "mc",
+      "prompt": "A customer sells 6 E-mini S&P 500 contracts at 4,500.00. The multiplier is $50 and initial margin is $11,000 per contract. If the index settles at 4,481.00, the customer's total equity is:",
+      "options": [
+        "$71,700",
+        "$60,300",
+        "$66,950",
+        "$5,700"
+      ],
+      "answer": 0,
+      "explanation": "The customer deposited $66,000 (6 times $11,000). The index fell 19.00 points, which favours a short: 19.00 times $50 is $950 per contract, or $5,700 on six. Equity is the deposit plus the open-trade gain, $66,000 plus $5,700, or $71,700.",
+      "citation": "Standard futures calculations",
+      "difficulty": 3
     }
   ]
 }

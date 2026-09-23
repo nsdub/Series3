@@ -910,6 +910,63 @@
       "explanation": "Money market instruments mature within a year. Short-term interest-rate futures such as 3-month SOFR track this market; T-Bond futures track the long end.",
       "citation": "Fundamental analysis conventions",
       "difficulty": 1
+    },
+    {
+      "id": "mk.orders.064",
+      "format": "tf",
+      "prompt": "Supply elasticity describes a commodity whose producers increase output as its price rises.",
+      "answer": 0,
+      "explanation": "True. Supply is elastic when the quantity produced responds to price: more is produced as prices rise and less as they fall. Demand elasticity is the mirror image on the buying side, where higher prices reduce the quantity purchased.",
+      "citation": "Fundamental analysis conventions",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.065",
+      "format": "tf",
+      "prompt": "A chartist who sees an ascending triangle forming expects a breakout from the pattern to carry prices lower.",
+      "answer": 1,
+      "explanation": "False. An ascending triangle has a flat resistance line and a series of rising lows, showing buyers becoming more aggressive. It is read as a bullish formation, and a breakout is expected to carry prices upward through the resistance. A descending triangle is the bearish counterpart.",
+      "citation": "Technical analysis conventions",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.066",
+      "format": "mc",
+      "prompt": "A customer offsets a position in the nearby delivery month and simultaneously establishes the same position in a deferred month of the same contract. This is called a:",
+      "options": [
+        "Switch order",
+        "Give-up order",
+        "Market-if-touched order",
+        "One-cancels-the-other order"
+      ],
+      "answer": 0,
+      "explanation": "A switch, also called a roll, liquidates a contract in one delivery month and replaces it with the same position in a later month of the same commodity. It is used to keep a position alive past the nearby month's expiry without going through delivery.",
+      "citation": "Exchange order types",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.067",
+      "format": "tf",
+      "prompt": "A double bottom formation is read by chartists as a signal that prices are likely to break sharply lower.",
+      "answer": 1,
+      "explanation": "False. A double bottom forms when price twice falls to the same support level and rebounds each time. Chartists read it as a bullish reversal pattern: the decline has been tested and held, and the next major move is expected to be upward. Its bearish counterpart is the double top.",
+      "citation": "Technical analysis conventions",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.068",
+      "format": "mc",
+      "prompt": "Which of the following is NOT something a chartist expects to identify from a price chart?",
+      "options": [
+        "The size of next season's carryover",
+        "A major trend",
+        "The reversal of a major trend",
+        "A price objective"
+      ],
+      "answer": 0,
+      "explanation": "Chartists use the record of past prices to identify the direction of a major trend, to spot the point at which a trend reverses, and in some cases to estimate how far a move may carry, which is a price objective. Carryover, the stock remaining at the end of a marketing year, is a supply figure and belongs to fundamental analysis.",
+      "citation": "Technical analysis conventions",
+      "difficulty": 1
     }
   ]
 }
