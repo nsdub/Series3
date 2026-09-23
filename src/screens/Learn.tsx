@@ -315,7 +315,7 @@ export default function Learn() {
           <section key={part} className="mb-6">
             <h2 className="display mb-3 text-[21px]">{PART_LABEL[part]}</h2>
             <div className="grid gap-2">
-              {STUDY.filter((s) => s.part === part).map((section) => {
+              {STUDY.filter((s) => s.part === part).map((section, index) => {
                 // Combine the section's topics into one record, then read it
                 // the way a person would: what you got, out of what you tried.
                 const combined = section.topics
@@ -351,6 +351,9 @@ export default function Learn() {
                       {state.readSections[section.slug] ? (
                         <Icon name="check" size={12} strokeWidth={3} />
                       ) : null}
+                    </span>
+                    <span className="num w-5 shrink-0 text-[13px] text-[var(--text-3)]" aria-hidden="true">
+                      {index + 1}
                     </span>
                     <span className="flex-1 text-[15px] font-semibold leading-tight">
                       {section.title}

@@ -27,13 +27,18 @@ export const PART_LABEL: Record<Part, string> = {
  * Topic taxonomy, mapped to the NFA study outline. `weight` is that topic's
  * estimated share of its own part (weights sum to 1 within each part), and it
  * drives both mock-exam composition and adaptive selection priority.
+ *
+ * The order is the reading order. It follows the outline, which builds each
+ * idea on the one before it (contract, then margin, then hedging, then basis
+ * arithmetic), with one change: options terminology sits directly before the
+ * options strategies that use it, rather than among the futures vocabulary.
+ * The study guide is listed in this order, not alphabetically.
  */
 export const TOPICS: Topic[] = [
   // ---- Part 1: Market Knowledge -------------------------------------------
   { id: 'mk.theory', part: 'market', weight: 0.08, study: 'futures-markets', label: 'Market structure & general theory' },
   { id: 'mk.contract', part: 'market', weight: 0.08, study: 'the-futures-contract', label: 'The futures contract & specifications' },
   { id: 'mk.terms', part: 'market', weight: 0.07, study: 'futures-terminology', label: 'Futures terminology' },
-  { id: 'mk.opt-terms', part: 'market', weight: 0.06, study: 'options-terminology', label: 'Options terminology' },
   { id: 'mk.margin', part: 'market', weight: 0.13, study: 'margin-and-settlement', label: 'Margin, settlement, delivery, exercise' },
   { id: 'mk.orders', part: 'market', weight: 0.10, study: 'orders-and-accounts', label: 'Order types & price analysis' },
   { id: 'mk.hedge-theory', part: 'market', weight: 0.06, study: 'hedging-theory', label: 'Hedging theory' },
@@ -41,6 +46,7 @@ export const TOPICS: Topic[] = [
   { id: 'mk.spec-theory', part: 'market', weight: 0.05, study: 'speculative-theory', label: 'Speculative theory' },
   { id: 'mk.speculating', part: 'market', weight: 0.07, study: 'speculating', label: 'Speculating in futures' },
   { id: 'mk.spreads', part: 'market', weight: 0.09, study: 'spreads', label: 'Spreading' },
+  { id: 'mk.opt-terms', part: 'market', weight: 0.06, study: 'options-terminology', label: 'Options terminology' },
   { id: 'mk.options', part: 'market', weight: 0.09, study: 'options-strategies', label: 'Options: hedging, speculating, spreading' },
 
   // ---- Part 2: Regulations -------------------------------------------------
@@ -65,7 +71,7 @@ export const TOPICS_BY_PART: Record<Part, Topic[]> = {
 }
 
 /**
- * The study sections, by slug, derived from the topic taxonomy.
+ * The study sections, by slug, in reading order, derived from the topic taxonomy.
  *
  * Deliberately not read from the markdown: importing the sections to count
  * them would pull all 23 of them into whatever bundle did the counting, which

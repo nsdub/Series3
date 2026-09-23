@@ -1,4 +1,5 @@
 import type { Part, TopicId } from '../lib/types'
+import { STUDY_SLUGS } from '../lib/blueprint'
 
 /**
  * The study guide, deliberately kept out of `content/index`.
@@ -46,8 +47,16 @@ function parseSection(path: string, raw: string): StudySection {
   }
 }
 
+/**
+ * In reading order, not alphabetical. An earlier version sorted by title,
+ * which put Customer Accounts above Margin and Basis above Hedging Theory:
+ * the reader met "performance bond" and "basis" before the sections that
+ * teach them. The order is the outline's, held in one place in the blueprint.
+ */
+const ORDER = new Map(STUDY_SLUGS.map((slug, i) => [slug, i]))
+
 export const STUDY: StudySection[] = Object.entries(studyModules)
   .map(([path, raw]) => parseSection(path, raw))
-  .sort((a, b) => a.title.localeCompare(b.title))
+  .sort((a, b) => (ORDER.get(a.slug) ?? 99) - (ORDER.get(b.slug) ?? 99))
 
 export const STUDY_BY_SLUG = new Map(STUDY.map((s) => [s.slug, s]))
