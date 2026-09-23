@@ -71,6 +71,12 @@ export const TOPICS_BY_PART: Record<Part, Topic[]> = {
 }
 
 /**
+ * Sections that belong to no topic: how to study and how to sit the exam.
+ * They come first in the guide and carry no section quiz.
+ */
+export const GENERAL_STUDY_SLUGS: string[] = ['exam-strategy']
+
+/**
  * The study sections, by slug, in reading order, derived from the topic taxonomy.
  *
  * Deliberately not read from the markdown: importing the sections to count
@@ -78,7 +84,10 @@ export const TOPICS_BY_PART: Record<Part, Topic[]> = {
  * is exactly how the Learn chunk's content leaked into the main bundle and
  * added 125 KB to the path to the first question.
  */
-export const STUDY_SLUGS: string[] = [...new Set(TOPICS.map((t) => t.study))]
+export const STUDY_SLUGS: string[] = [
+  ...GENERAL_STUDY_SLUGS,
+  ...new Set(TOPICS.map((t) => t.study)),
+]
 
 export function topicLabel(id: TopicId): string {
   return TOPIC_BY_ID.get(id)?.label ?? id

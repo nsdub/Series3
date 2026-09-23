@@ -3,14 +3,12 @@ import Icon from '../components/Icon'
 import { useBackDismiss } from '../lib/history'
 import SectionQuiz from '../components/SectionQuiz'
 import { marked } from 'marked'
-import { STUDY, type StudySection } from '../content/study'
+import { STUDY, STUDY_PART_LABEL, type StudyPart, type StudySection } from '../content/study'
 import { GLOSSARY, GLOSSARY_KEYS, annotateHtml } from '../content/glossary'
 import { renderCallouts } from '../content/callouts'
 import { TERMS, TERM_KEYS, annotateTerms } from '../content/terms'
-import { PART_LABEL } from '../lib/blueprint'
 import { SIGNAL_COLOUR, topicMastery, topicSignal } from '../lib/mastery'
 import { useStore } from '../state/store'
-import type { Part } from '../lib/types'
 
 export default function Learn() {
   const { state, bank, markRead, markUnread } = useStore()
@@ -232,15 +230,20 @@ export default function Learn() {
             {/* Repository-authored markdown, bundled at build time. */}
             <div ref={proseRef} className="prose" dangerouslySetInnerHTML={{ __html: html }} />
             <div ref={setEndNode} aria-hidden="true" className="h-px" />
-            <div className="mt-8 border-t pt-6" style={{ borderColor: 'var(--line)' }}>
-              <p className="display mb-1 text-[21px]">Check yourself</p>
-              <p className="mb-4 text-[15px] text-[var(--text-2)]">
-                Five questions on this section. They count toward your score and your misses.
-              </p>
-              <button type="button" onClick={startQuiz} className="btn btn-accent mb-5">
-                Start the quiz
-              </button>
-            </div>
+            {/* A general section tests nothing, so it offers no quiz. */}
+            {open.topics.length > 0 ? (
+              <div className="mt-8 border-t pt-6" style={{ borderColor: 'var(--line)' }}>
+                <p className="display mb-1 text-[21px]">Check yourself</p>
+                <p className="mb-4 text-[15px] text-[var(--text-2)]">
+                  Five questions on this section. They count toward your score and your misses.
+                </p>
+                <button type="button" onClick={startQuiz} className="btn btn-accent mb-5">
+                  Start the quiz
+                </button>
+              </div>
+            ) : (
+              <div className="mt-8" />
+            )}
 
             <div className="border-t pt-5" style={{ borderColor: 'var(--line)' }}>
               {state.readSections[open.slug] ? (
@@ -311,9 +314,9 @@ export default function Learn() {
           </span>
         </button>
 
-        {(['regulations', 'market'] as Part[]).map((part) => (
+        {(['general', 'regulations', 'market'] as StudyPart[]).map((part) => (
           <section key={part} className="mb-6">
-            <h2 className="display mb-3 text-[21px]">{PART_LABEL[part]}</h2>
+            <h2 className="display mb-3 text-[21px]">{STUDY_PART_LABEL[part]}</h2>
             <div className="grid gap-2">
               {STUDY.filter((s) => s.part === part).map((section, index) => {
                 // Combine the section's topics into one record, then read it
@@ -352,9 +355,11 @@ export default function Learn() {
                         <Icon name="check" size={12} strokeWidth={3} />
                       ) : null}
                     </span>
-                    <span className="num w-5 shrink-0 text-[13px] text-[var(--text-3)]" aria-hidden="true">
-                      {index + 1}
-                    </span>
+                    {part !== 'general' ? (
+                      <span className="num w-5 shrink-0 text-[13px] text-[var(--text-3)]" aria-hidden="true">
+                        {index + 1}
+                      </span>
+                    ) : null}
                     <span className="flex-1 text-[15px] font-semibold leading-tight">
                       {section.title}
                       <span className="sr-only">

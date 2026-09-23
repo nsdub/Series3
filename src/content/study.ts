@@ -16,12 +16,25 @@ const studyModules = import.meta.glob<string>('../../content/study/*.md', {
   import: 'default',
 })
 
+/** A section is either part of the exam's two scored parts, or general advice. */
+export type StudyPart = Part | 'general'
+
 export interface StudySection {
   slug: string
   title: string
-  part: Part
+  part: StudyPart
   topics: TopicId[]
   body: string
+}
+
+export const STUDY_PART_LABEL: Record<StudyPart, string> = {
+  general: 'The exam',
+  regulations: 'Regulations',
+  market: 'Market Knowledge',
+}
+
+function parsePart(value: string): StudyPart {
+  return value === 'regulations' || value === 'general' ? value : 'market'
 }
 
 /** Minimal front-matter reader. The study files are ours, so the format is fixed. */
@@ -41,7 +54,7 @@ function parseSection(path: string, raw: string): StudySection {
   return {
     slug: field('slug') || slugFromPath,
     title: field('title') || slugFromPath,
-    part: (field('part') === 'regulations' ? 'regulations' : 'market') as Part,
+    part: parsePart(field('part')),
     topics: topicsRaw ? topicsRaw.split(',').map((t) => t.trim()).filter(Boolean) : [],
     body: (body ?? '').trim(),
   }

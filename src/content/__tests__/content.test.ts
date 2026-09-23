@@ -185,13 +185,18 @@ describe('question bank integrity', () => {
     expect([...STUDY_SLUGS].sort()).toEqual(onDisk)
   })
 
+  it('puts the exam-strategy section first, outside both parts', () => {
+    expect(STUDY_SLUGS[0]).toBe('exam-strategy')
+    expect(TOPICS.some((t) => t.study === 'exam-strategy')).toBe(false)
+  })
+
   it('lists the study guide in reading order, not alphabetically', () => {
-    const market = STUDY_SLUGS.filter((s) => TOPICS.find((t) => t.study === s)!.part === 'market')
+    const market = STUDY_SLUGS.filter((s) => TOPICS.find((t) => t.study === s)?.part === 'market')
     expect(market.slice(0, 3)).toEqual(['futures-markets', 'the-futures-contract', 'futures-terminology'])
     expect(market.indexOf('hedging-theory')).toBeLessThan(market.indexOf('basis-and-hedging'))
     expect(market.indexOf('margin-and-settlement')).toBeLessThan(market.indexOf('speculating'))
     expect(market.indexOf('options-terminology')).toBe(market.indexOf('options-strategies') - 1)
-    const regs = STUDY_SLUGS.filter((s) => TOPICS.find((t) => t.study === s)!.part === 'regulations')
+    const regs = STUDY_SLUGS.filter((s) => TOPICS.find((t) => t.study === s)?.part === 'regulations')
     expect(regs[0]).toBe('registration')
     expect(regs.indexOf('disclosure')).toBeLessThan(regs.indexOf('cpo-cta'))
   })

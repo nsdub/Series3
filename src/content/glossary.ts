@@ -21,7 +21,7 @@ export const NOT_ACRONYMS = new Set([
   'FR',      // part of "Form 1-FR"
   'IV',      // roman numeral, as in Bankruptcy Code Subchapter IV
   'USA',     // part of "USA PATRIOT Act"
-  'NOT', 'EXCEPT', 'LAST', 'AND', 'OR', 'US',
+  'NOT', 'EXCEPT', 'LEAST', 'ALWAYS', 'LAST', 'AND', 'OR', 'US',
   'TRUE', 'FALSE',
   'UK',      // a place, not an abbreviation the reader needs defined
   // Call-out markers in the study markdown, see content/callouts.ts.
