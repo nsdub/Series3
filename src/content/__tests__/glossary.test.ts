@@ -133,6 +133,11 @@ describe('annotateHtml and expansions already in the text', () => {
     expect(text(out)).toBe('A Commodity Pool Operator (CPO) runs a pool.')
   })
 
+  it('uses a dash instead of nesting parentheses inside the author\'s own', () => {
+    const out = annotateHtml('<p>Part 22 (LSOC) governs cleared swaps.</p>')
+    expect(text(out)).toBe('Part 22 (LSOC — Legally Segregated, Operationally Commingled) governs cleared swaps.')
+  })
+
   it('matches the expansion regardless of case', () => {
     const out = annotateHtml('<p>An exchange for physical (EFP) is an ex-pit trade.</p>')
     expect(out).not.toContain('(EFP (Exchange for Physical))')

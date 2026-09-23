@@ -117,7 +117,11 @@ function annotateBody(html: string, seen: Set<string>): string {
       // would print it twice in the same breath.
       if (!seen.has(token)) {
         seen.add(token)
-        return `<abbr title="${title}">${token}</abbr> (${escapeText(entry.term)})`
+        // Inside the author's own parentheses, "(LSOC)", a parenthesised
+        // expansion would nest; a dash reads cleanly there.
+        const parenthesised = /\(\s*$/.test(before) && /^\s*\)/.test(after)
+        const expansion = parenthesised ? ` — ${escapeText(entry.term)}` : ` (${escapeText(entry.term)})`
+        return `<abbr title="${title}">${token}</abbr>${expansion}`
       }
 
       // Later uses carry data-term, which a delegated handler reveals on tap.
