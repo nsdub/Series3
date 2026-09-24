@@ -13,7 +13,7 @@
         "Neither execution nor price"
       ],
       "answer": 0,
-      "explanation": "A market order is executed immediately at the best available price. It guarantees that the trade happens, never at what price.",
+      "explanation": "A market order is executed immediately at the best available price: it guarantees that the trade happens, never at what price. That is the answer the exam expects. The one exception is a locked-limit market, where nothing trades at all, so even a market order waits.",
       "citation": "Exchange order types",
       "difficulty": 1
     },

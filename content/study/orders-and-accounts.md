@@ -9,8 +9,10 @@ topics: [mk.orders]
 
 ## The order types
 
-**Market order.** Executed immediately at the best available price. Guarantees **execution**, never
-**price**.
+**Market order.** Executed immediately at the best available price. The exam's phrasing is that
+it guarantees **execution**, never **price**. The one exception is a **locked-limit** market: with
+the price at the daily limit and nobody on the other side, nothing trades, and a market order waits
+like any other.
 
 **Limit order.** Executed at the specified price **or better**. Guarantees **price**, never
 execution.
@@ -97,9 +99,10 @@ queue position the original order had earned.
 > [!GOTCHA] A stop is not a guarantee, and a limit is not a guarantee either
 > A stop guarantees that the order **becomes** a market order; it says nothing about the fill
 > price, and in a locked-limit market there is no fill. A limit guarantees the price **if** it
-> fills; it may never fill. Only a market order guarantees execution, and it guarantees nothing
-> about price. Questions that say an order "guarantees" something are testing which of the two
-> guarantees it carries.
+> fills; it may never fill. A market order is the one built to fill, and it guarantees nothing
+> about price; even it cannot fill in a locked-limit market. Questions that say an order
+> "guarantees" something are testing which of the two guarantees it carries, and "a market order
+> guarantees execution, not price" is the answer they expect.
 
 ## Technical analysis
 
