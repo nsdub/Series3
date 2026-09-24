@@ -62,7 +62,9 @@ export default function Memorize({ onBack }: { onBack: () => void }) {
         </div>
 
         <div className="mb-8 grid gap-2">
-          {unknown.length > 0 ? (
+          {/* Until something is known, "the ones you don't know" is every card,
+              and two buttons that do the same thing is a choice with no content. */}
+          {unknown.length > 0 && unknown.length < MEMORIZE_CARDS.length ? (
             <button
               type="button"
               onClick={() => setRun(orderDeck(unknown, state.cards))}
@@ -74,9 +76,15 @@ export default function Memorize({ onBack }: { onBack: () => void }) {
           <button
             type="button"
             onClick={() => setRun(orderDeck(MEMORIZE_CARDS, state.cards))}
-            className={unknown.length > 0 ? 'btn btn-quiet' : 'btn btn-accent'}
+            className={
+              unknown.length > 0 && unknown.length < MEMORIZE_CARDS.length
+                ? 'btn btn-quiet'
+                : 'btn btn-accent'
+            }
           >
-            Flashcards: all {MEMORIZE_CARDS.length}
+            {knownCount === 0
+              ? `Start flashcards: all ${MEMORIZE_CARDS.length}`
+              : `Flashcards: all ${MEMORIZE_CARDS.length}`}
           </button>
         </div>
 
@@ -199,7 +207,7 @@ function FlashcardRun({
           <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[var(--text-3)]">
             {groupLabel.get(current.group)}
           </span>
-          <span className="display mt-3 text-[22px] leading-snug">{current.front}</span>
+          <span className="mt-3 text-[20px] font-semibold leading-snug">{current.front}</span>
           {revealed ? (
             <span
               className="mt-5 border-t pt-5 text-[17px] leading-[1.55] text-[var(--text)]"

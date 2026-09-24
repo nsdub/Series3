@@ -40,8 +40,9 @@ describe('Memorize', () => {
     const user = userEvent.setup()
     render(<StoreProvider><Memorize onBack={() => {}} /></StoreProvider>)
 
-    // Every card is unseen, so the run offers only the unknown set first.
-    await user.click(await screen.findByRole('button', { name: /the 3 you don't know yet/ }))
+    // Nothing is known yet, so there is one way in: all the cards.
+    expect(screen.queryByRole('button', { name: /you don't know yet/ })).toBeNull()
+    await user.click(await screen.findByRole('button', { name: /Start flashcards: all 3/ }))
 
     const first = front()
     expect(screen.queryByText(`Back of ${first}`)).toBeNull()
