@@ -1,4 +1,4 @@
-import type { AppState, ExamAttempt, QuestionRecord } from './types.js'
+import type { AppState, CardRecord, ExamAttempt, QuestionRecord } from './types.js'
 
 /**
  * Merge two app states into one.
@@ -44,12 +44,26 @@ export function mergeState(a: AppState, b: AppState): AppState {
     readSections[slug] = Math.max(readSections[slug] ?? 0, at)
   }
 
+  // Flashcards are last-write-wins per card, like questions. A document
+  // stored before flashcards existed has no `cards` at all.
+  const cards: Record<string, CardRecord> = {}
+  const aCards = a.cards ?? {}
+  const bCards = b.cards ?? {}
+  for (const cid of new Set([...Object.keys(aCards), ...Object.keys(bCards)])) {
+    const left = aCards[cid]
+    const right = bCards[cid]
+    if (!left) { cards[cid] = right!; continue }
+    if (!right) { cards[cid] = left; continue }
+    cards[cid] = pickCard(left, right)
+  }
+
   return {
     version: 1,
     syncCode: a.syncCode ?? b.syncCode,
     questions,
     attempts,
     readSections,
+    cards,
     ...pickExamDate(a, b),
     lastSyncedAt: maxNullable(a.lastSyncedAt, b.lastSyncedAt),
   }
@@ -80,6 +94,14 @@ function pickRecord(left: QuestionRecord, right: QuestionRecord): QuestionRecord
   return left.qid <= right.qid ? left : right
 }
 
+function pickCard(left: CardRecord, right: CardRecord): CardRecord {
+  if (left.lastAt !== right.lastAt) return left.lastAt > right.lastAt ? left : right
+  if (left.seen !== right.seen) return left.seen > right.seen ? left : right
+  // Same moment, same count: prefer "not known", the verdict that keeps the
+  // card in rotation, so a collision never hides a card you missed.
+  return left.known ? right : left
+}
+
 function pickAttempt(left: ExamAttempt, right: ExamAttempt): ExamAttempt {
   const leftDone = left.finishedAt !== null
   const rightDone = right.finishedAt !== null
@@ -98,7 +120,7 @@ function maxNullable(a: number | null, b: number | null): number | null {
 
 export function emptyState(examDate: string): AppState {
   return {
-    version: 1, syncCode: null, questions: {}, attempts: {}, readSections: {},
+    version: 1, syncCode: null, questions: {}, attempts: {}, readSections: {}, cards: {},
     examDate, examDateAt: 0, lastSyncedAt: null,
   }
 }
@@ -120,4 +142,16 @@ export function recordAnswer(
     lastAt: now,
   }
   return { ...state, questions: { ...state.questions, [qid]: next } }
+}
+
+/** Record a flashcard review, returning a new state. */
+export function recordCard(
+  state: AppState,
+  cid: string,
+  known: boolean,
+  now: number = Date.now(),
+): AppState {
+  const prev = state.cards[cid]
+  const next: CardRecord = { cid, seen: (prev?.seen ?? 0) + 1, known, lastAt: now }
+  return { ...state, cards: { ...state.cards, [cid]: next } }
 }

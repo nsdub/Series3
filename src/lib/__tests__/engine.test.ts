@@ -3,7 +3,7 @@ import {
   ENOUGH_TO_JUDGE, partWorthColouring, projectedPartScore, topicMastery, topicSignal,
   wilsonLowerBound,
 } from '../mastery'
-import { mergeState, emptyState, recordAnswer } from '../merge'
+import { mergeState, emptyState, recordAnswer, recordCard } from '../merge'
 import { scoreAttempt } from '../score'
 import { composeMockExam, sectionQuiz, selectNextQuestion, shuffle } from '../select'
 import { generateSyncCode, normaliseSyncCode, isValidSyncCode } from '../sync-code'
@@ -92,6 +92,22 @@ describe('mergeState', () => {
     const newer = stateWith([[bank[0]!.id, true, 5000]])
     expect(mergeState(older, newer).questions[bank[0]!.id]!.lastAt).toBe(5000)
     expect(mergeState(newer, older).questions[bank[0]!.id]!.lastAt).toBe(5000)
+  })
+
+  it('merges flashcard reviews per card, commutatively', () => {
+    const phone = recordCard(recordCard(emptyState('2026-10-07'), 'c1', true, 1000), 'c2', false, 2000)
+    const laptop = recordCard(emptyState('2026-10-07'), 'c2', true, 3000)
+    const merged = mergeState(phone, laptop)
+    expect(merged).toEqual(mergeState(laptop, phone))
+    expect(merged.cards.c1!.known).toBe(true)
+    expect(merged.cards.c2).toMatchObject({ known: true, lastAt: 3000 })
+  })
+
+  it('merges a document stored before flashcards existed', () => {
+    const withCards = recordCard(emptyState('2026-10-07'), 'c1', true, 1000)
+    const { cards: _dropped, ...legacy } = emptyState('2026-10-07')
+    const merged = mergeState(legacy as ReturnType<typeof emptyState>, withCards)
+    expect(merged.cards.c1!.known).toBe(true)
   })
 
   it('prefers a finished attempt over an unfinished one regardless of order', () => {

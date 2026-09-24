@@ -1,0 +1,424 @@
+{
+  "groups": [
+    { "id": "math", "label": "Contract arithmetic" },
+    { "id": "hedging", "label": "Hedging and basis" },
+    { "id": "margin", "label": "Margin, limits and delivery" },
+    { "id": "spreads", "label": "Market shape and spreads" },
+    { "id": "options", "label": "Options" },
+    { "id": "orders", "label": "Orders and markets" },
+    { "id": "numbers", "label": "Regulatory numbers" },
+    { "id": "rules", "label": "Regulatory rules of thumb" }
+  ],
+  "cards": [
+    {
+      "id": "math.grains",
+      "group": "math",
+      "front": "Corn, wheat, soybeans: how big is one contract, and what is 1¢ a bushel worth?",
+      "back": "5,000 bushels. 1¢ = $50 per contract. The ¼¢ tick is $12.50.",
+      "section": "speculating"
+    },
+    {
+      "id": "math.treasuries",
+      "group": "math",
+      "front": "T-bond and T-note futures: what is 1/32 of a point worth?",
+      "back": "$31.25 per contract ($100,000 face). A full point is $1,000.",
+      "section": "speculating"
+    },
+    {
+      "id": "math.sofr",
+      "group": "math",
+      "front": "Three-month SOFR futures: what is one basis point worth?",
+      "back": "$25 per contract ($1,000,000 × 0.0001 × ¼ year). Quoted as 100 minus the rate.",
+      "section": "the-futures-contract"
+    },
+    {
+      "id": "math.crude",
+      "group": "math",
+      "front": "Crude oil: how big is one contract, and what is 1¢ a barrel worth?",
+      "back": "1,000 barrels. 1¢ = $10 per contract.",
+      "section": "speculating"
+    },
+    {
+      "id": "math.gold",
+      "group": "math",
+      "front": "Gold: how big is one contract, and what is a 10¢ move worth?",
+      "back": "100 troy ounces. 10¢ = $10 per contract; $1 = $100.",
+      "section": "speculating"
+    },
+    {
+      "id": "math.emini",
+      "group": "math",
+      "front": "S&P 500 E-mini: what is one index point worth?",
+      "back": "$50 per point. The 0.25-point tick is $12.50.",
+      "section": "speculating"
+    },
+    {
+      "id": "math.method",
+      "group": "math",
+      "front": "The order of work for any profit, loss or hedge calculation",
+      "back": "Direction first (long or short, which hedge). Then the move in the contract's units, then dollars per contract, then × contracts. Check the sign the other way round.",
+      "section": "exam-strategy"
+    },
+    {
+      "id": "math.rates",
+      "group": "math",
+      "front": "A trader expects interest rates to rise. Buy or sell SOFR or T-bond futures?",
+      "back": "Sell. Rates up means prices down, for both.",
+      "section": "the-futures-contract"
+    },
+
+    {
+      "id": "hedging.short",
+      "group": "hedging",
+      "front": "Owns the commodity or will produce it, and fears a fall. Which hedge?",
+      "back": "Short hedge: sell futures. The farmer, the elevator, the inventory holder.",
+      "section": "hedging-theory"
+    },
+    {
+      "id": "hedging.long",
+      "group": "hedging",
+      "front": "Needs the commodity later, and fears a rise. Which hedge?",
+      "back": "Long hedge: buy futures. The processor, and the exporter who has already sold forward at a fixed price.",
+      "section": "hedging-theory"
+    },
+    {
+      "id": "hedging.basis",
+      "group": "hedging",
+      "front": "Basis: the formula",
+      "back": "Basis = cash − futures. Cash $3.80, futures $4.00: basis is −20, or \"20 under\".",
+      "section": "basis-and-hedging"
+    },
+    {
+      "id": "hedging.strengthen",
+      "group": "hedging",
+      "front": "Basis strengthens (20 under becomes 10 under). Who benefits?",
+      "back": "The short hedger, the seller of the cash commodity. A weakening basis helps the long hedger, the buyer.",
+      "section": "basis-and-hedging"
+    },
+    {
+      "id": "hedging.net",
+      "group": "hedging",
+      "front": "A hedger's net price, in one line",
+      "back": "Futures price when the hedge was placed + basis when it is lifted. Short at $4.50, lifted at 20 under: nets $4.30.",
+      "section": "basis-and-hedging"
+    },
+    {
+      "id": "hedging.convergence",
+      "group": "hedging",
+      "front": "Normal market, short hedger holds into the delivery month. What does the basis do?",
+      "back": "Strengthens. It is negative and moves toward zero as delivery approaches.",
+      "section": "basis-and-hedging"
+    },
+    {
+      "id": "hedging.options",
+      "group": "hedging",
+      "front": "Hedging with options: what does a producer buy, and what does a user buy?",
+      "back": "Producer buys a put (a floor). User buys a call (a ceiling). Writing an option is never the protective hedge.",
+      "section": "options-strategies"
+    },
+
+    {
+      "id": "margin.bond",
+      "group": "margin",
+      "front": "What is futures margin?",
+      "back": "A performance bond: a good-faith deposit. Not a down payment, not a loan.",
+      "section": "futures-terminology"
+    },
+    {
+      "id": "margin.call",
+      "group": "margin",
+      "front": "When is there a margin call, and how much is deposited?",
+      "back": "A call when equity falls below maintenance. Deposit enough to restore initial. Between the two, nothing happens.",
+      "section": "margin-and-settlement"
+    },
+    {
+      "id": "margin.who",
+      "group": "margin",
+      "front": "Who sets futures margin?",
+      "back": "The exchange sets the minimum; the FCM may require more. Never the CFTC or NFA.",
+      "section": "margin-and-settlement"
+    },
+    {
+      "id": "margin.option-buyer",
+      "group": "margin",
+      "front": "Can an option buyer get a margin call?",
+      "back": "No. The buyer pays the premium in full and can lose no more. The writer posts margin and can get a call.",
+      "section": "options-terminology"
+    },
+    {
+      "id": "margin.limit",
+      "group": "margin",
+      "front": "The market is limit up. Can it still trade?",
+      "back": "Yes, at or below the limit. Trading stops only when it is locked: bids at the limit and no sellers.",
+      "section": "margin-and-settlement"
+    },
+    {
+      "id": "margin.delivery",
+      "group": "margin",
+      "front": "Who starts delivery, and when must a long get out to avoid it?",
+      "back": "The short issues the notice and the clearinghouse assigns it to a long. A long must offset before first notice day, not last trading day.",
+      "section": "the-futures-contract"
+    },
+    {
+      "id": "margin.negotiated",
+      "group": "margin",
+      "front": "Which term of a futures contract do buyer and seller negotiate?",
+      "back": "Only the price. Size, grade, month, location and tick are set by the exchange.",
+      "section": "the-futures-contract"
+    },
+
+    {
+      "id": "spreads.shape",
+      "group": "spreads",
+      "front": "Normal market vs inverted market",
+      "back": "Normal (contango, carrying charge): deferred above nearby. Inverted (backwardation): nearby above deferred, a sign of immediate scarcity.",
+      "section": "futures-terminology"
+    },
+    {
+      "id": "spreads.cap",
+      "group": "spreads",
+      "front": "How far can each market shape go?",
+      "back": "Normal: the deferred premium cannot exceed full carry. Inverted: no limit.",
+      "section": "spreads"
+    },
+    {
+      "id": "spreads.bull",
+      "group": "spreads",
+      "front": "Bull spread and bear spread: the legs, and when each profits",
+      "back": "Bull: long nearby, short deferred, in any market; profits when the nearby gains on the deferred. Bear: the reverse.",
+      "section": "spreads"
+    },
+    {
+      "id": "spreads.names",
+      "group": "spreads",
+      "front": "Calendar, intermarket and intercommodity spreads",
+      "back": "Calendar (intramarket): same commodity, different months. Intermarket: same commodity, different exchanges. Intercommodity: different commodities.",
+      "section": "spreads"
+    },
+    {
+      "id": "spreads.crush",
+      "group": "spreads",
+      "front": "Crush spread and crack spread",
+      "back": "Crush: soybeans against meal and oil. Crack: crude oil against gasoline and heating oil.",
+      "section": "spreads"
+    },
+    {
+      "id": "spreads.open-interest",
+      "group": "spreads",
+      "front": "Volume vs open interest",
+      "back": "Volume counts every trade. Open interest counts contracts outstanding: up one if both sides open, down one if both close, unchanged if one opens and one closes.",
+      "section": "futures-markets"
+    },
+
+    {
+      "id": "options.intrinsic",
+      "group": "options",
+      "front": "Intrinsic value and time value",
+      "back": "Call: futures − strike. Put: strike − futures. Never below zero. Time value = premium − intrinsic.",
+      "section": "options-terminology"
+    },
+    {
+      "id": "options.breakeven",
+      "group": "options",
+      "front": "Option break-even",
+      "back": "Call: strike + premium. Put: strike − premium. The same point for the buyer and the writer.",
+      "section": "options-strategies"
+    },
+    {
+      "id": "options.verticals",
+      "group": "options",
+      "front": "Debit and credit vertical spreads: which is which, and the maximums",
+      "back": "Debit: bull call, bear put. Max loss is the debit; max gain is the strike gap less the debit. Credit: bear call, bull put. Max gain is the credit; max loss is the strike gap less the credit.",
+      "section": "options-strategies"
+    },
+
+    {
+      "id": "orders.placement",
+      "group": "orders",
+      "front": "Where do stops, MITs and limits sit relative to the market?",
+      "back": "Buy stop above, sell stop below. Buy MIT and buy limit below, sell MIT and sell limit above.",
+      "section": "orders-and-accounts"
+    },
+    {
+      "id": "orders.guarantee",
+      "group": "orders",
+      "front": "What does each order type guarantee?",
+      "back": "Market: a fill, not the price. Limit: the price if it fills, not a fill. Stop: that it becomes a market order, nothing about price.",
+      "section": "orders-and-accounts"
+    },
+    {
+      "id": "orders.functions",
+      "group": "orders",
+      "front": "What do futures markets provide? What do speculators add?",
+      "back": "Markets: price discovery and risk transfer. Speculators: liquidity and risk assumption. Neither stabilises prices.",
+      "section": "futures-markets"
+    },
+
+    {
+      "id": "numbers.records",
+      "group": "numbers",
+      "front": "How long are required records kept?",
+      "back": "5 years. Paper must be readily accessible for the first 2; electronic records throughout.",
+      "section": "recordkeeping",
+      "citation": "CFTC Regulation 1.31"
+    },
+    {
+      "id": "numbers.discretion",
+      "group": "numbers",
+      "front": "Discretionary account: the three requirements",
+      "back": "Written authorisation before trading (time and price alone need none). The AP registered for at least 2 years. Trades reviewed by a supervisor other than the AP trading the account.",
+      "section": "customer-accounts",
+      "citation": "NFA Compliance Rule 2-8"
+    },
+    {
+      "id": "numbers.capital",
+      "group": "numbers",
+      "front": "Minimum adjusted net capital: FCM, independent IB, guaranteed IB",
+      "back": "FCM: $1,000,000 (or 8% of margin, if higher). Independent IB: $45,000. Guaranteed IB: none; its guarantor FCM is responsible.",
+      "section": "registration",
+      "citation": "CFTC Regulation 1.17"
+    },
+    {
+      "id": "numbers.promo-filing",
+      "group": "numbers",
+      "front": "Which promotional material goes to NFA before use, and how far ahead?",
+      "back": "Radio, TV and public audio or video that makes a specific trading recommendation or refers to profits: at least 10 days before first use.",
+      "section": "promotional-material",
+      "citation": "NFA Compliance Rule 2-29"
+    },
+    {
+      "id": "numbers.disclosure-document",
+      "group": "numbers",
+      "front": "How old can a CPO or CTA Disclosure Document be?",
+      "back": "Dated no more than 12 months before use. Filed with NFA; never \"approved\" by NFA or the CFTC.",
+      "section": "disclosure",
+      "citation": "CFTC Regulations 4.26 and 4.36"
+    },
+    {
+      "id": "numbers.pool-reports",
+      "group": "numbers",
+      "front": "Pool account statements, and the annual report",
+      "back": "Monthly if net assets exceed $500,000, otherwise quarterly. Certified annual report within 90 days of year end.",
+      "section": "cpo-cta",
+      "citation": "CFTC Regulation 4.22"
+    },
+    {
+      "id": "numbers.de-minimis",
+      "group": "numbers",
+      "front": "The de minimis CPO exemption, 4.13(a)(3): the trading test and the paperwork",
+      "back": "Margin and premiums at most 5% of liquidation value, or net notional at most 100%. Notice filed with NFA; affirmed yearly within 60 days of year end.",
+      "section": "cpo-cta",
+      "citation": "CFTC Regulation 4.13"
+    },
+    {
+      "id": "numbers.fifteen",
+      "group": "numbers",
+      "front": "The small-CTA exemption",
+      "back": "Advised no more than 15 persons in the preceding 12 months and does not hold out to the public. Nothing to file.",
+      "section": "cpo-cta",
+      "citation": "CEA Section 4m(1)"
+    },
+    {
+      "id": "numbers.disputes",
+      "group": "numbers",
+      "front": "Deadline for NFA arbitration or CFTC reparations, and who picks the forum",
+      "back": "2 years. The customer picks the forum, even after signing a pre-dispute arbitration agreement.",
+      "section": "arbitration",
+      "citation": "NFA Code of Arbitration"
+    },
+    {
+      "id": "numbers.sar",
+      "group": "numbers",
+      "front": "Suspicious activity report for an FCM or IB",
+      "back": "$5,000 threshold. Within 30 days of detection (60 if no suspect). Filed with FinCEN. Never tell the customer.",
+      "section": "aml-and-ethics",
+      "citation": "31 CFR 1026.320"
+    },
+    {
+      "id": "numbers.ctr",
+      "group": "numbers",
+      "front": "Currency transaction report",
+      "back": "Cash over $10,000, filed with FinCEN whether or not anything is suspicious. Splitting deposits to avoid it is structuring.",
+      "section": "aml-and-ethics",
+      "citation": "31 CFR 1010.311"
+    },
+    {
+      "id": "numbers.segregation",
+      "group": "numbers",
+      "front": "An FCM fails 20% short in segregation. A customer had $100,000.",
+      "back": "About $80,000 back, pro rata with every other customer; an unsecured creditor for the rest. No SIPC, no FDIC.",
+      "section": "segregation",
+      "citation": "CFTC Part 190; Bankruptcy Code Subchapter IV"
+    },
+
+    {
+      "id": "rules.register",
+      "group": "rules",
+      "front": "Who do you register with?",
+      "back": "The CFTC. NFA processes the application.",
+      "section": "futures-markets"
+    },
+    {
+      "id": "rules.categories",
+      "group": "rules",
+      "front": "FCM, IB, CPO, CTA, AP: one line each",
+      "back": "FCM takes customer money. IB takes orders, never money. CPO runs a pool. CTA advises for pay. AP solicits for any of them.",
+      "section": "registration"
+    },
+    {
+      "id": "rules.risk-disclosure",
+      "group": "rules",
+      "front": "The risk disclosure statement: when, and what the customer does",
+      "back": "Before the account opens. The customer signs and dates an acknowledgement of receipt. Options and foreign futures need their own statements.",
+      "section": "disclosure",
+      "citation": "CFTC Regulation 1.55"
+    },
+    {
+      "id": "rules.know-your-customer",
+      "group": "rules",
+      "front": "Know your customer (Rule 2-30): what to gather, and what to do with a risky customer",
+      "back": "Name, address, occupation, income, net worth, age, trading experience. Limited means: give extra risk disclosure and open the account if they still want it. Never simply refuse.",
+      "section": "customer-accounts",
+      "citation": "NFA Compliance Rule 2-30"
+    },
+    {
+      "id": "rules.promo",
+      "group": "rules",
+      "front": "Promotional material: approval, risk and past performance",
+      "back": "Approved in writing, before first use, by a supervisor other than the author. Risk as prominent as profit. Past results are \"not necessarily indicative of future results\".",
+      "section": "promotional-material",
+      "citation": "NFA Compliance Rule 2-29"
+    },
+    {
+      "id": "rules.large-trader",
+      "group": "rules",
+      "front": "Large-trader reporting: who files what",
+      "back": "The FCM files the daily report and Form 102. The trader files Form 40. The CFTC sets the reportable levels.",
+      "section": "position-limits",
+      "citation": "CFTC Parts 15-19"
+    },
+    {
+      "id": "rules.supervision",
+      "group": "rules",
+      "front": "An AP breaks a rule. Whom can NFA discipline?",
+      "back": "The AP, and the firm for failing to supervise, whether or not anyone above the AP knew.",
+      "section": "conduct-and-supervision",
+      "citation": "NFA Compliance Rule 2-9"
+    },
+    {
+      "id": "rules.disqualification",
+      "group": "rules",
+      "front": "An applicant has a fraud felony from six years ago",
+      "back": "A statutory disqualification: registration can be refused on notice alone, without a hearing. Older felonies and lesser grounds get a hearing first.",
+      "section": "registration",
+      "citation": "CEA Section 8a"
+    },
+    {
+      "id": "rules.cautious",
+      "group": "rules",
+      "front": "You do not know the rule. Which answer do you pick?",
+      "back": "The cautious one: in writing, before the account opens or the trade, the customer chooses, the firm is liable, nothing is approved by NFA or the CFTC, nobody is guaranteed against loss.",
+      "section": "exam-strategy"
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import {
   type ReactNode,
 } from 'react'
 import type { AppState, ExamAttempt, Question } from '../lib/types'
-import { emptyState, mergeState, recordAnswer } from '../lib/merge'
+import { emptyState, mergeState, recordAnswer, recordCard } from '../lib/merge'
 import { loadState, saveState } from './db'
 import { syncNow, type SyncStatus } from './sync'
 import { BANK } from '../content'
@@ -52,6 +52,7 @@ export type Action =
   | { type: 'setSyncCode'; code: string | null }
   | { type: 'setExamDate'; date: string }
   | { type: 'markRead'; slug: string }
+  | { type: 'reviewCard'; cid: string; known: boolean; at: number }
   | { type: 'markUnread'; slug: string }
   | { type: 'syncStatus'; status: SyncStatus; message?: string }
   | { type: 'merged'; serverState: AppState }
@@ -113,6 +114,13 @@ export function reducer(store: Store, action: Action): Store {
         },
       }
 
+    case 'reviewCard':
+      return {
+        ...store,
+        revision: store.revision + 1,
+        state: recordCard(store.state, action.cid, action.known, action.at),
+      }
+
     case 'markUnread': {
       const readSections = { ...store.state.readSections }
       delete readSections[action.slug]
@@ -165,6 +173,7 @@ interface StoreValue extends Store {
   setExamDate: (date: string) => void
   markRead: (slug: string) => void
   markUnread: (slug: string) => void
+  reviewCard: (cid: string, known: boolean) => void
   setPit: (pit: string) => void
   createSyncCode: () => string
   useSyncCode: (code: string) => Promise<void>
@@ -231,6 +240,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const setExamDate = useCallback((date: string) => dispatch({ type: 'setExamDate', date }), [])
   const markRead = useCallback((slug: string) => dispatch({ type: 'markRead', slug }), [])
   const markUnread = useCallback((slug: string) => dispatch({ type: 'markUnread', slug }), [])
+  const reviewCard = useCallback(
+    (cid: string, known: boolean) => dispatch({ type: 'reviewCard', cid, known, at: Date.now() }), [])
   const resetProgress = useCallback(() => dispatch({ type: 'reset' }), [])
   const setPit = useCallback((next: string) => {
     try { localStorage.setItem(PIT_KEY, next) } catch { /* preference not persisted */ }
@@ -362,13 +373,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setExamDate,
     markRead,
     markUnread,
+    reviewCard,
     setPit,
     createSyncCode,
     useSyncCode: useSyncCodeCb,
     runSync,
     resetProgress,
   }), [
-    store, answer, noteServed, saveAttempt, setExamDate, markRead, markUnread, setPit,
+    store, answer, noteServed, saveAttempt, setExamDate, markRead, markUnread, reviewCard, setPit,
     createSyncCode, useSyncCodeCb, runSync, resetProgress,
   ])
 

@@ -2,6 +2,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import Icon from '../components/Icon'
 import { useBackDismiss } from '../lib/history'
 import SectionQuiz from '../components/SectionQuiz'
+import Memorize from '../components/Memorize'
+import { MEMORIZE_CARDS } from '../content/memorize'
 import { marked } from 'marked'
 import { STUDY, STUDY_PART_LABEL, type StudyPart, type StudySection } from '../content/study'
 import { GLOSSARY, GLOSSARY_KEYS, annotateHtml } from '../content/glossary'
@@ -22,6 +24,7 @@ export default function Learn() {
     [open],
   )
   const [glossaryOpen, setGlossaryOpen] = useState(false)
+  const [memorizeOpen, setMemorizeOpen] = useState(false)
   const [quizzing, setQuizzing] = useState(false)
   // A callback ref rather than a plain one: the sentinel is a different DOM
   // node every time the reader is rebuilt (returning from the quiz, say), and
@@ -151,6 +154,7 @@ export default function Learn() {
   useBackDismiss(Boolean(open), closeSection)
   useBackDismiss(quizzing, () => setQuizzing(false))
   useBackDismiss(glossaryOpen, () => setGlossaryOpen(false))
+  useBackDismiss(memorizeOpen, () => setMemorizeOpen(false))
 
   if (open && quizzing) {
     return (
@@ -170,6 +174,8 @@ export default function Learn() {
       </div>
     )
   }
+
+  if (memorizeOpen) return <Memorize onBack={() => setMemorizeOpen(false)} />
 
   if (glossaryOpen) {
     return (
@@ -297,6 +303,23 @@ export default function Learn() {
             />
           </div>
         </div>
+
+        <button
+          type="button"
+          onClick={() => setMemorizeOpen(true)}
+          className="card mb-2 flex w-full items-center gap-3 px-4 py-3.5 text-left"
+        >
+          <span className="flex-1">
+            <span className="block text-[15px] font-semibold">Memorise</span>
+            <span className="block text-[13px] text-[var(--text-3)]">
+              {MEMORIZE_CARDS.filter((c) => state.cards[c.id]?.known).length} of{' '}
+              {MEMORIZE_CARDS.length} must-know facts known, with flashcards
+            </span>
+          </span>
+          <span className="text-[var(--text-3)]">
+            <Icon name="back" size={16} className="rotate-180" />
+          </span>
+        </button>
 
         <button
           type="button"

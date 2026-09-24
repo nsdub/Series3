@@ -55,6 +55,22 @@ export interface QuestionRecord {
   lastAt: number
 }
 
+/**
+ * Per-flashcard progress. One record per card the user has reviewed.
+ *
+ * Only the latest verdict is kept: a flashcard is either one you can recall
+ * right now or one you cannot, and the history of how you got there does not
+ * change which cards need another pass.
+ */
+export interface CardRecord {
+  cid: string
+  seen: number
+  /** The most recent review: true for "Got it", false for "Again". */
+  known: boolean
+  /** Epoch ms of the last review. Sole basis for last-write-wins merge. */
+  lastAt: number
+}
+
 export type AttemptMode = 'mock'
 
 export interface ExamAttempt {
@@ -86,6 +102,8 @@ export interface AppState {
    * half of knowing what to do next.
    */
   readSections: Record<string, number>
+  /** Memorisation flashcards reviewed, by card ID. */
+  cards: Record<string, CardRecord>
   examDate: string
   /**
    * When `examDate` was last set. The merge needs this to tell which device
