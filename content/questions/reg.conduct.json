@@ -50,7 +50,7 @@
     {
       "id": "reg.conduct.004",
       "format": "tf",
-      "prompt": "NFA Compliance Rule 2-4 requires Members to observe high standards of commercial honour and just and equitable principles of trade.",
+      "prompt": "NFA can discipline a Member for conduct that falls short of high standards of commercial honour and just and equitable principles of trade, even where no specific NFA rule addresses that conduct.",
       "answer": 0,
       "explanation": "True. Rule 2-4 is a deliberately open-ended standard reaching conduct that is not literally fraudulent but is inconsistent with honourable business practice. It functions as the catch-all where no specific rule squarely applies.",
       "citation": "NFA Compliance Rule 2-4",
@@ -59,9 +59,9 @@
     {
       "id": "reg.conduct.005",
       "format": "mc",
-      "prompt": "NFA Compliance Rule 2-9 imposes on Members a duty to:",
+      "prompt": "Which duty do NFA rules place on every Member with respect to its employees and agents?",
       "options": [
-        "Diligently supervise employees and agents in all commodity futures activities",
+        "Diligently supervise them in all their commodity futures activities",
         "Guarantee customer accounts against loss",
         "File all promotional material with NFA",
         "Register every employee as an associated person"
@@ -218,7 +218,7 @@
     {
       "id": "reg.conduct.017",
       "format": "tf",
-      "prompt": "Making a false statement in a record required under the Act violates NFA Compliance Rule 2-2 even if no customer suffers a loss.",
+      "prompt": "Making a false statement in a record required under the Act violates NFA rules even if no customer suffers a loss.",
       "answer": 0,
       "explanation": "True. Rule 2-2 prohibits making a false report or statement or causing a false record to be made. The violation is complete on the falsity; customer loss is not an element.",
       "citation": "NFA Compliance Rule 2-2(c)",
@@ -272,7 +272,7 @@
     {
       "id": "reg.conduct.021",
       "format": "tf",
-      "prompt": "Attempting to defraud a customer violates Rule 2-2 even if the attempt fails.",
+      "prompt": "Attempting to defraud a customer violates NFA rules even if the attempt fails.",
       "answer": 0,
       "explanation": "True. Rule 2-2 reaches attempts as well as completed conduct — no Member or Associate shall cheat, defraud, or deceive, or attempt to do so.",
       "citation": "NFA Compliance Rule 2-2(a)",
@@ -419,12 +419,12 @@
     {
       "id": "reg.conduct.033",
       "format": "mc",
-      "prompt": "NFA Compliance Rule 2-5 requires Members and Associates to:",
+      "prompt": "NFA is investigating a Member and asks it for trading records and for testimony from one of its APs. The Member must:",
       "options": [
-        "Cooperate promptly with NFA investigations and produce requested records and testimony",
-        "Report competitors' violations to NFA",
-        "Submit all promotional material for review",
-        "Maintain a compliance officer at every branch"
+        "Cooperate promptly, producing the records and making the AP available to testify",
+        "Produce the records only once NFA obtains a CFTC subpoena",
+        "Decline to produce the AP, because only a court can compel testimony",
+        "Produce records only for accounts whose customers have complained"
       ],
       "answer": 0,
       "explanation": "Rule 2-5 is the cooperation obligation: produce records, give testimony, and do so promptly. It is what makes NFA's examination programme workable.",
@@ -449,7 +449,7 @@
     {
       "id": "reg.conduct.035",
       "format": "mc",
-      "prompt": "Under NFA Compliance Rule 2-7, each branch office must have:",
+      "prompt": "A Member opens a new branch office. Under NFA rules, the branch must have:",
       "options": [
         "A designated branch office manager who is registered and has passed the required proficiency examination",
         "At least two associated persons",
@@ -488,7 +488,7 @@
     {
       "id": "reg.conduct.038",
       "format": "mc",
-      "prompt": "NFA Compliance Rule 2-38 requires each Member to:",
+      "prompt": "A flood or a systems failure could shut a Member's main office. To prepare for that, NFA requires each Member to:",
       "options": [
         "Maintain a written business continuity and disaster recovery plan and give NFA emergency contact information",
         "Carry insurance against customer losses",

@@ -137,7 +137,7 @@
     {
       "id": "reg.disclosure.011",
       "format": "mc",
-      "prompt": "CFTC Regulation 4.7 provides relief for offerings made solely to:",
+      "prompt": "A CPO wants relief from most CFTC disclosure, reporting and recordkeeping requirements for a new pool. That relief is available only if the pool is offered solely to:",
       "options": [
         "Qualified eligible persons",
         "Accredited investors under Regulation D",
@@ -152,7 +152,7 @@
     {
       "id": "reg.disclosure.012",
       "format": "tf",
-      "prompt": "A pool operating under Regulation 4.7 is relieved of the anti-fraud provisions of the Commodity Exchange Act.",
+      "prompt": "A pool offered only to qualified eligible persons, under Regulation 4.7, is relieved of the anti-fraud provisions of the Commodity Exchange Act.",
       "answer": 1,
       "explanation": "False. Regulation 4.7 relieves paperwork — disclosure, reporting, and recordkeeping obligations — but never the prohibition on fraud. The anti-fraud provisions never switch off.",
       "citation": "CFTC Regulation 4.7; CEA Section 4o",
@@ -176,7 +176,7 @@
     {
       "id": "reg.disclosure.014",
       "format": "mc",
-      "prompt": "After gathering Rule 2-30 information, a Member concludes that a customer has limited means and no futures experience. The Member:",
+      "prompt": "After gathering the information NFA's know-your-customer rule (Rule 2-30) requires, a Member concludes that a customer has limited means and no futures experience. The Member:",
       "options": [
         "Must provide additional risk disclosure but may open the account",
         "Must refuse to open the account",
@@ -284,7 +284,7 @@
     {
       "id": "reg.disclosure.022",
       "format": "mc",
-      "prompt": "For an active individual customer, a Member's obligation regarding Rule 2-30 information is to:",
+      "prompt": "For an active individual customer, a Member's obligation regarding the know-your-customer information gathered under Rule 2-30 is to:",
       "options": [
         "Contact the customer at least annually to verify the information remains materially accurate",
         "Collect it once at account opening and never revisit it",
@@ -353,7 +353,7 @@
     {
       "id": "reg.disclosure.028",
       "format": "tf",
-      "prompt": "A corporate customer that is an eligible contract participant is subject to the same Rule 2-30 information-gathering requirements as a retail individual customer.",
+      "prompt": "A corporate customer that is an eligible contract participant is subject to the same know-your-customer (Rule 2-30) information-gathering requirements as a retail individual customer.",
       "answer": 1,
       "explanation": "False. Rule 2-30(a) reaches all individual customers and any other customers who are not eligible contract participants. A non-individual ECP, such as a large corporation, is outside the information-gathering requirement; an individual is inside it even if the individual qualifies as an ECP.",
       "citation": "NFA Compliance Rule 2-30(a)",
@@ -362,7 +362,7 @@
     {
       "id": "reg.disclosure.029",
       "format": "mc",
-      "prompt": "A customer opens a security futures account. Under Rule 2-30, additional information includes:",
+      "prompt": "A customer opens a security futures account. Under NFA's know-your-customer rule, Rule 2-30, additional information includes:",
       "options": [
         "Employment status, liquid net worth, marital status, and number of dependents",
         "Only the customer's tax identification number",
@@ -392,7 +392,7 @@
     {
       "id": "reg.disclosure.032",
       "format": "mc",
-      "prompt": "Under NFA Compliance Rule 2-34, a CTA publishing performance figures must:",
+      "prompt": "A CTA publishes its performance record. Under NFA rules, the CTA must:",
       "options": [
         "Calculate rate of return using nominal account size as the denominator",
         "Have the figures audited annually",
@@ -446,7 +446,7 @@
     {
       "id": "reg.disclosure.036",
       "format": "tf",
-      "prompt": "A Member opening an account must independently verify the income and net worth figures the customer supplies under Rule 2-30.",
+      "prompt": "A Member opening an account must independently verify the income and net worth figures the customer supplies under NFA's know-your-customer rule, Rule 2-30.",
       "answer": 1,
       "explanation": "False. Rule 2-30 entitles a Member to rely on the customer as the sole source of the information and states that the Member is not required to verify it, apart from the security futures provisions.",
       "citation": "NFA Compliance Rule 2-30(f)",

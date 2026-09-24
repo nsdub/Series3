@@ -98,7 +98,7 @@
     {
       "id": "reg.cpo-cta.011",
       "format": "tf",
-      "prompt": "A CPO operating under Regulation 4.7 need not provide any account statements to participants.",
+      "prompt": "A CPO whose pool is offered only to qualified eligible persons, under Regulation 4.7, need not provide any account statements to participants.",
       "answer": 1,
       "explanation": "False. Regulation 4.7 reduces the content and frequency burden but does not eliminate participant reporting altogether, and it never relieves the anti-fraud provisions.",
       "citation": "CFTC Regulations 4.7(b)(3) and 4.15",
@@ -200,12 +200,12 @@
     {
       "id": "reg.cpo-cta.020",
       "format": "mc",
-      "prompt": "NFA Compliance Rule 2-45 prohibits:",
+      "prompt": "Which transaction do NFA rules generally prohibit a commodity pool from making?",
       "options": [
-        "Loans by a commodity pool to its CPO or to affiliated or related entities",
-        "A CPO investing its own money in the pool",
-        "A pool holding cash at more than one bank",
-        "A CPO charging both management and incentive fees"
+        "A loan of pool assets to its CPO or to an affiliated or related entity",
+        "Accepting an investment from the CPO's own principals",
+        "Holding its cash at more than one bank",
+        "Paying the CPO both a management fee and an incentive fee"
       ],
       "answer": 0,
       "explanation": "Rule 2-45 bars the pool lending to its operator or related parties. Pool assets belong to the participants, and an operator borrowing from the pool it runs is helping itself to them subject only to the three narrow exceptions in Rule 2-45(a)(1)–(3).",
@@ -215,7 +215,7 @@
     {
       "id": "reg.cpo-cta.022",
       "format": "mc",
-      "prompt": "The trading condition in Regulation 4.13(a)(3) imposes:",
+      "prompt": "The trading limit in the de minimis CPO exemption, Regulation 4.13(a)(3), imposes:",
       "options": [
         "Either a 5% initial-margin-and-premiums ceiling or a 100% aggregate-notional ceiling, at the operator's election",
         "Both a 5% initial-margin-and-premiums ceiling and a 100% aggregate-notional ceiling",
@@ -230,7 +230,7 @@
     {
       "id": "reg.cpo-cta.023",
       "format": "mc",
-      "prompt": "A pool with $10,000,000 in liquidation value holds futures with $7,000,000 of aggregate net notional value, against which it has posted $600,000 of initial margin. Under Regulation 4.13(a)(3) the operator:",
+      "prompt": "A pool with $10,000,000 in liquidation value holds futures with $7,000,000 of aggregate net notional value, against which it has posted $600,000 of initial margin. Under the de minimis CPO exemption, Regulation 4.13(a)(3), the operator:",
       "options": [
         "May claim the exemption, because the notional test is satisfied at 70%",
         "May claim the exemption, because the margin test is satisfied at 6%",
@@ -245,7 +245,7 @@
     {
       "id": "reg.cpo-cta.024",
       "format": "tf",
-      "prompt": "A pool relying on Regulation 4.13(a)(3) loses the exemption the moment a market move carries its positions past the applicable ceiling.",
+      "prompt": "A pool relying on the de minimis CPO exemption, Regulation 4.13(a)(3), loses the exemption the moment a market move carries its positions past the applicable ceiling.",
       "answer": 1,
       "explanation": "False. Both ceilings are measured at the time the most recent position was established, not continuously. A pool carried past the limit by a market move has not lost the exemption; a pool that establishes a new position while past it has.",
       "citation": "CFTC Regulation 4.13(a)(3)(ii)",
@@ -269,7 +269,7 @@
     {
       "id": "reg.cpo-cta.026",
       "format": "mc",
-      "prompt": "An operator relying on the Regulation 4.13(a)(3) exemption must affirm it:",
+      "prompt": "An operator relying on the de minimis CPO exemption, Regulation 4.13(a)(3), must affirm it:",
       "options": [
         "Every year, within 60 days of the calendar year end",
         "Every year, within 90 days of the pool's fiscal year end",

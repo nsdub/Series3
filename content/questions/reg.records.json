@@ -236,12 +236,12 @@
     {
       "id": "reg.records.021",
       "format": "mc",
-      "prompt": "NFA Compliance Rule 2-10 requires Members to:",
+      "prompt": "A Member fails to keep a record that CFTC regulations require. Which statement is accurate?",
       "options": [
-        "Make and keep the books and records required by the Act and CFTC regulations, in a form NFA can examine",
-        "Retain records for ten years",
-        "File records with NFA quarterly",
-        "Keep records only for customers who are not eligible contract participants"
+        "NFA can discipline the Member directly, because NFA rules require Members to keep the books and records the Act and CFTC regulations require",
+        "Only the CFTC can act, because the requirement is a CFTC regulation",
+        "No violation occurs unless a customer is harmed by the missing record",
+        "No violation occurs if the record concerns an eligible contract participant"
       ],
       "answer": 0,
       "explanation": "Rule 2-10 is NFA's own recordkeeping obligation. A recordkeeping failure is therefore usually two violations — the CFTC regulation and Rule 2-10 — and NFA can discipline for it without waiting for the Commission.",

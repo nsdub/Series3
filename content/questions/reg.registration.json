@@ -158,15 +158,15 @@
     {
       "id": "reg.registration.013",
       "format": "mc",
-      "prompt": "Section 8a(2) of the Commodity Exchange Act differs from Section 8a(3) in that 8a(2):",
+      "prompt": "An applicant for AP registration was convicted six years ago of a felony involving fraud. Under the Commodity Exchange Act, the Commission (acting through NFA) may:",
       "options": [
-        "Permits refusal upon notice, without a hearing",
-        "Requires an opportunity for a hearing before refusal",
-        "Applies only to floor brokers",
-        "Governs only NFA membership, not registration"
+        "Refuse, condition or suspend the registration on notice alone, without first holding a hearing",
+        "Refuse the registration only after giving the applicant an opportunity for a hearing",
+        "Take no action, because the felony did not involve futures trading",
+        "Take no action, because the conviction is more than five years old"
       ],
       "answer": 0,
-      "explanation": "Section 8a(2) grounds — a prior revocation, an injunction, a felony conviction within ten years and the like — let the Commission refuse, condition or suspend registration on notice alone. Section 8a(3) grounds require an opportunity for a hearing first. The distinction is procedural, not mandatory versus discretionary.",
+      "explanation": "A felony involving fraud within the ten years before the application is a Section 8a(2) statutory disqualification, alongside a revoked prior registration, an injunction and a false statement on the application. Section 8a(2) grounds let the Commission refuse, condition or suspend registration on notice alone; the applicant may respond, but must show by clear and convincing evidence that registration would not pose a substantial risk to the public. Section 8a(3) grounds, such as a felony more than ten years old or any other felony, allow refusal only after an opportunity for a hearing, and the applicant need only meet a preponderance of the evidence. The felony need not involve futures: fraud is enough.",
       "citation": "CEA Sections 8a(2) and 8a(3)",
       "difficulty": 3
     },
