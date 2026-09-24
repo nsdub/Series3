@@ -243,7 +243,7 @@
       "id": "orders.guarantee",
       "group": "orders",
       "front": "What does each order type guarantee?",
-      "back": "Market: a fill, not the price. Limit: the price if it fills, not a fill. Stop: that it becomes a market order, nothing about price.",
+      "back": "Market: a fill, not the price (except in a locked-limit market, where nothing trades). Limit: the price if it fills, not a fill. Stop: that it becomes a market order, nothing about price.",
       "section": "orders-and-accounts"
     },
     {
