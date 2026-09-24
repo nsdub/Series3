@@ -174,7 +174,7 @@ interface StoreValue extends Store {
   reviewCard: (cid: string, known: boolean) => void
   setPit: (pit: string) => void
   createSyncCode: () => string
-  useSyncCode: (code: string) => Promise<void>
+  joinSyncCode: (code: string) => Promise<void>
   runSync: () => Promise<void>
   /**
    * Delete the server's copy of this code's progress and stop syncing on this
@@ -355,7 +355,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return code
   }, [])
 
-  const useSyncCodeCb = useCallback(async (code: string) => {
+  const joinSyncCode = useCallback(async (code: string) => {
     dispatch({ type: 'setSyncCode', code })
     dispatch({ type: 'syncStatus', status: 'syncing' })
     const outcome = await syncNow({ ...stateRef.current, syncCode: code })
@@ -389,13 +389,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     reviewCard,
     setPit,
     createSyncCode,
-    useSyncCode: useSyncCodeCb,
+    joinSyncCode,
     runSync,
     deleteSyncedCopy,
     resetProgress,
   }), [
     store, answer, noteServed, saveAttempt, setExamDate, markRead, markUnread, reviewCard, setPit,
-    createSyncCode, useSyncCodeCb, runSync, deleteSyncedCopy, resetProgress,
+    createSyncCode, joinSyncCode, runSync, deleteSyncedCopy, resetProgress,
   ])
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>

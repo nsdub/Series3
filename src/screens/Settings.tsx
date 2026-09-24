@@ -4,7 +4,7 @@ import { isValidSyncCode, normaliseSyncCode } from '../lib/sync-code'
 
 export default function Settings({ onClose }: { onClose: () => void }) {
   const {
-    state, sync, setExamDate, createSyncCode, useSyncCode, runSync, deleteSyncedCopy, resetProgress,
+    state, sync, setExamDate, createSyncCode, joinSyncCode, runSync, deleteSyncedCopy, resetProgress,
   } = useStore()
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [deleteError, setDeleteError] = useState<string | null>(null)
@@ -41,7 +41,7 @@ export default function Settings({ onClose }: { onClose: () => void }) {
     }
     setError(null)
     setEntry('')
-    await useSyncCode(normalised)
+    await joinSyncCode(normalised)
   }
 
   return (

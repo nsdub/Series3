@@ -11,11 +11,27 @@ const files = readdirSync(dir)
   .filter((f) => f.endsWith('.json'))
   .map((name) => ({ name, data: JSON.parse(readFileSync(join(dir, name), 'utf8')) as QuestionFile }))
 
+const retired = JSON.parse(
+  readFileSync(join(process.cwd(), 'content', 'retired-ids.json'), 'utf8'),
+) as { ids: string[] }
+
 const bank = files.flatMap((f) => f.data.questions.map((q) => expand(f.data, q)))
 
 describe('question bank integrity', () => {
   it('has no structural problems', () => {
-    expect(validateFiles(files, new Set(TOPICS.map((t) => t.id)))).toEqual([])
+    expect(validateFiles(files, new Set(TOPICS.map((t) => t.id)), new Set(retired.ids))).toEqual([])
+  })
+
+  it('refuses a retired id and an id outside its topic', () => {
+    const file = { topic: 'mk.margin', part: 'market', questions: [
+      { id: 'mk.margin.900', format: 'tf', prompt: 'x'.repeat(20), answer: 0, explanation: 'y'.repeat(30), citation: 'z', difficulty: 1 },
+      { id: 'mk.basis.901', format: 'tf', prompt: 'x'.repeat(20), answer: 0, explanation: 'y'.repeat(30), citation: 'z', difficulty: 1 },
+    ] }
+    const problems = validateFiles([{ name: 'f.json', data: file }], new Set(['mk.margin']), new Set(['mk.margin.900']))
+      .map((i) => `${i.id}: ${i.problem}`)
+    expect(problems).toHaveLength(2)
+    expect(problems[0]).toMatch(/^mk\.margin\.900: id was retired/)
+    expect(problems[1]).toMatch(/^mk\.basis\.901: id must be/)
   })
 
   it('covers every topic in the blueprint', () => {

@@ -8,6 +8,11 @@ Board.
 Local-first progressive web app. It installs to a phone home screen, works with no connection, and
 carries progress between devices through a sync code.
 
+Open source: code under MIT, study content under CC BY-SA 4.0 (see [Licence](#licence)).
+Contributions are welcome, especially to the question bank; start with
+[CONTRIBUTING.md](CONTRIBUTING.md). This is independent study material, not affiliated with or
+endorsed by NFA, FINRA or the CFTC.
+
 ## What the exam actually is
 
 Verified against [FINRA](https://www.finra.org/registration-exams-ce/qualification-exams/series3)
@@ -62,16 +67,17 @@ npm run dev
 ```
 
 ```bash
-npm test              # 207 tests across the engine, the content, the sources, the store, and the API
+npm test              # the engine, the content, the sources, the store, the screens and the API
 npm run validate:content
 npm run typecheck
+npm run lint
 ```
 
 ## Deploying
 
 The app is a static build plus one serverless function, deployed on Vercel.
 
-It is already live at **https://series3.vercel.app**, deploying from `main` on every push.
+The public instance is **https://series3.vercel.app**, deploying from `main` on every push.
 
 Storage is a **private Vercel Blob store** (`series3-progress`), created with:
 
@@ -89,14 +95,21 @@ Vite, no build settings to change), run the command above, and redeploy. Until a
 is attached, everything works except cross-device sync, and the Settings screen says so
 rather than failing silently.
 
+Anyone can post to `/api/sync`, so a public deployment should also have a deployment-wide
+rate limit. The function limits each client address to 60 requests a minute, but only within
+one function instance, and instances do not share memory. In the Vercel dashboard, add a
+custom rule under the project's **Firewall** tab that rate-limits requests whose path is
+`/api/sync`. About 60 a minute per IP is several times what the app itself sends.
+
 ## How sync works
 
 There is no account and no password. A sync code — 15 Crockford base32 characters, about 75 bits
 from the platform CSPRNG — identifies one progress record. Generate one on the first device, enter
 it on the second.
 
-The code is a **bearer credential**: anyone holding it can read and write that progress. For exam
-statistics that is an acceptable trade, and it was a deliberate choice rather than an oversight.
+The code is a **bearer credential**: anyone holding it can read, write and delete that progress. For
+exam statistics that is an acceptable trade, and it was a deliberate choice rather than an
+oversight. See [SECURITY.md](SECURITY.md) for what does count as a vulnerability.
 
 Each code's document lives at `progress/<code>.json` in the Blob store. Reads pass
 `useCache: false`: Blob reads go through a CDN by default, and a cached copy would hand
@@ -112,6 +125,22 @@ destroys study history silently.
 
 Account equity is **derived** from the answer record rather than stored, so it cannot drift out of
 step with what was actually answered, and it needs no conflict rule of its own.
+
+The endpoint checks every record in a posted document and caps its size, so it stores only
+progress documents (limits in `src/lib/state-schema.ts`). Documents carry a version, and
+`migrateState` in the same file upgrades older ones on load and on sync, because installed copies
+keep posting the shape their cached build knows until the reader accepts an update.
+
+**Settings → Delete synced copy from the server** removes the stored document through
+`DELETE /api/sync` and stops syncing on that device. A second device still using the code will
+upload its copy again on its next sync.
+
+### What is stored
+
+Per sync code: answer counts and recent results per question, flashcard verdicts, mock attempts,
+which study sections were read, the exam date, and timestamps for each. No name, email, IP address
+or device identifier is stored with it, though the host keeps its own request logs. Fonts load from Google Fonts, so Google receives each
+visitor's IP address when the stylesheet is fetched.
 
 ## Design
 
@@ -137,16 +166,20 @@ content/study/       24 markdown sections, with [!GOTCHA] and [!TESTED] call-out
 content/sources/     fetched rule text: NFA rulebook, eCFR (17 and 31 CFR), Commodity Exchange Act
 content/glossary.json  abbreviations
 content/terms.json   terms of art, matched against bold phrases in the guide
-src/lib/             blueprint, mastery, adaptive selection, merge, scoring, game
+content/retired-ids.json  ids of deleted questions, never to be reused
+src/lib/             blueprint, mastery, adaptive selection, merge, scoring, game;
+                     state-schema.ts validates and migrates progress documents
 src/content/         bank loader; study.ts is split out and loaded on demand;
                      callouts.ts, glossary.ts and terms.ts annotate the rendered guide
-src/state/           store, IndexedDB persistence, sync client
-src/screens/         Drill, Board, Session, Learn, Plan, Settings
+src/state/           store, IndexedDB persistence, sync client, update prompt
+src/screens/         Drill, Learn, Exam, Progress, Settings
 src/styles/app.css   design tokens and component classes
-src/components/      Icon, ScoreBar, Nav, QuestionCard
+src/components/      Icon, ScoreBar, Nav, QuestionCard, SectionQuiz, Memorize, Glossed
 scripts/make-icons.py  generates the PWA icons
 scripts/fetch-sources.ts  refreshes content/sources from the publishers
+scripts/check-removed-ids.ts  CI check that deleted question ids are retired
 api/sync.ts          the serverless sync endpoint, backed by private Blob storage
+docs/architecture.md  why it is built the way it is
 ```
 
 ## Adding to the bank
@@ -169,4 +202,18 @@ marks correct — a contradiction there means the question teaches the wrong rul
 caught real defects.
 
 Question ids are permanent. Progress records key off them, so a renumbered id silently discards the
-history attached to it.
+history attached to it. A deleted question's id goes in `content/retired-ids.json`; CI checks this.
+[CONTRIBUTING.md](CONTRIBUTING.md) has the full authoring rules.
+
+## Licence
+
+- **Code** (everything outside `content/`): MIT, in [`LICENSE`](LICENSE).
+- **Study content** (`content/questions`, `content/study`, the glossary, terms and flashcards):
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), in
+  [`content/LICENSE`](content/LICENSE). Adaptations must credit the project and carry the same
+  licence.
+- **`content/sources/`** is not ours. The CFR and U.S. Code text is public domain; the NFA rulebook
+  and outline are NFA's copyright, kept as reference text for the citation tests. See
+  [`content/README.md`](content/README.md).
+
+Series 3 is not affiliated with or endorsed by National Futures Association, FINRA or the CFTC.
