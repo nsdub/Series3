@@ -1,8 +1,8 @@
-# Contributing
+# Working on a copy
 
-Most useful contributions are to the content: a wrong answer, a weak explanation, a missing topic.
-Code changes are welcome too. Either way, open an issue first for anything larger than a fix, so
-two people do not write the same thing.
+This repository is unmaintained, and nobody reviews issues or pull requests. This guide is for
+anyone running or changing their own fork: how the content is authored and what the checks
+enforce.
 
 ## Setup
 
@@ -13,7 +13,8 @@ npm install
 npm run dev
 ```
 
-Before opening a pull request, run what CI runs:
+The CI workflow in `.github/workflows/ci.yml` runs these on every pull request and push to `main`
+in a fork:
 
 ```bash
 npm run lint
@@ -26,11 +27,10 @@ npm run build
 Sync needs a Vercel Blob store and is not required for development. Without one, the Settings
 screen reports that sync is not configured and everything else works.
 
-## Disputing an answer
+## Checking a disputed answer
 
-Use the **Question dispute** issue template. Give the question id (shown under the explanation),
-the answer you believe is correct, and the rule that says so. Disputes are settled by the text of
-the rule in `content/sources/`, not by recollection or by what a prep course says.
+Every question shows its id beside its citation once answered. Settle a disputed answer by the
+text of the cited rule in `content/sources/`, not by recollection or by what a prep course says.
 
 ## Adding or editing questions
 
@@ -65,8 +65,8 @@ Ids are `<topic>.<three digits>`, and they are permanent. Readers' progress is k
 id that is renumbered or reused silently attaches someone's history to a different question.
 
 - A new question takes the next number after the highest one in its file.
-- If two open pull requests take the same number, whichever merges second renumbers. Nothing
-  references an unmerged id, so that is safe.
+- If two branches take the same number, whichever merges second renumbers. Nothing references
+  an unmerged id, so that is safe.
 - To delete a question, remove it and add its id to `content/retired-ids.json`. CI fails a pull
   request that removes an id without retiring it, and the validator refuses any retired id.
 - To fix a question's wording or answer, edit it in place and keep the id. A substantive change
@@ -110,5 +110,5 @@ Doing this once before each exam season is enough.
 
 ## Licence
 
-By contributing you agree that code is licensed under MIT (`LICENSE`) and content under
-CC BY-SA 4.0 (`content/LICENSE`).
+Code and content are public domain under CC0 (`LICENSE`), except `content/sources/`; see
+`content/README.md`.

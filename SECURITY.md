@@ -1,9 +1,7 @@
 # Security
 
-## Reporting
-
-There is no private contact for this project. If you find a problem, open an issue that names the
-affected area without including a working exploit, or send a pull request with the fix.
+Nobody monitors this repository, and reports are not acted on. If you run a deployment of this
+code, this is the security model you are operating, and fixing problems in it is up to you.
 
 ## The sync model, and what counts as a vulnerability
 

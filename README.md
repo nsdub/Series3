@@ -8,10 +8,13 @@ Board.
 Local-first progressive web app. It installs to a phone home screen, works with no connection, and
 carries progress between devices through a sync code.
 
-Open source: code under MIT, study content under CC BY-SA 4.0 (see [Licence](#licence)).
-Contributions are welcome, especially to the question bank; start with
-[CONTRIBUTING.md](CONTRIBUTING.md). This is independent study material, not affiliated with or
-endorsed by NFA, FINRA or the CFTC.
+**Public domain and unmaintained.** Everything written for this project, code and content, is
+dedicated to the public domain under [CC0](LICENSE). Nobody maintains this repository, reviews
+issues or pull requests, or answers questions about it. To change it, fork it and make it yours;
+no permission or credit is needed. [docs/authoring.md](docs/authoring.md) explains how the question
+bank and study guide are put together.
+
+This is independent study material, not affiliated with or endorsed by NFA, FINRA or the CFTC.
 
 ## What the exam actually is
 
@@ -77,7 +80,10 @@ npm run lint
 
 The app is a static build plus one serverless function, deployed on Vercel.
 
-The public instance is **https://series3.vercel.app**, deploying from `main` on every push.
+A copy runs at **https://series3.vercel.app**. It is provided as-is, with no support and no
+promise that it stays up; it can stop at any time, and sync with it. Progress is stored on each
+device first, so that copy of it survives either way. To depend on the app, run your own
+deployment.
 
 Storage is a **private Vercel Blob store** (`series3-progress`), created with:
 
@@ -203,16 +209,15 @@ caught real defects.
 
 Question ids are permanent. Progress records key off them, so a renumbered id silently discards the
 history attached to it. A deleted question's id goes in `content/retired-ids.json`; CI checks this.
-[CONTRIBUTING.md](CONTRIBUTING.md) has the full authoring rules.
+[docs/authoring.md](docs/authoring.md) has the full authoring rules.
 
 ## Licence
 
-- **Code** (everything outside `content/`): MIT, in [`LICENSE`](LICENSE).
-- **Study content** (`content/questions`, `content/study`, the glossary, terms and flashcards):
-  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), in
-  [`content/LICENSE`](content/LICENSE). Adaptations must credit the project and carry the same
-  licence.
-- **`content/sources/`** is not ours. The CFR and U.S. Code text is public domain; the NFA rulebook
+Everything written for this project, the code and the study content alike, is dedicated to the
+public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (full text in
+[`LICENSE`](LICENSE)). Copy, change, sell or republish it without asking and without credit.
+
+The exception is **`content/sources/`**, which is not ours to give away. The CFR and U.S. Code text is public domain; the NFA rulebook
   and outline are NFA's copyright, kept as reference text for the citation tests. See
   [`content/README.md`](content/README.md).
 

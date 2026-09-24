@@ -2,18 +2,17 @@
 
 ## Licence
 
-The study material written for this project is licensed under
-[Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-(full text in `LICENSE` in this directory). That covers:
+The study material written for this project is dedicated to the public domain under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (full text in `LICENSE` at the
+repository root). That covers:
 
 - `questions/` — the question bank
 - `study/` — the study guide
 - `glossary.json`, `terms.json`, `memorize.json`
 - `retired-ids.json`
 
-You may copy, adapt and redistribute it, including commercially, provided you credit the Series 3
-contributors, link the licence, say what you changed, and release your adaptation under the same
-licence.
+You may copy, adapt and redistribute it for any purpose, commercially included, without asking
+and without giving credit.
 
 ## `sources/` is not ours and is not covered by that licence
 
@@ -28,7 +27,7 @@ so that the test suite can check every citation against the rule as written:
 Federal statutes and regulations are works of the U.S. government and are in the public domain. The
 NFA rulebook and study outline are published by National Futures Association, which holds the
 copyright in them. They are kept here only as reference text for the citation tests, each file
-carries its source URL and fetch date, and they are not licensed by this project in any way.
+carries its source URL and fetch date, and the CC0 dedication does not apply to them.
 Refresh them with `npx tsx scripts/fetch-sources.ts` rather than editing them.
 
 ## Not affiliated
