@@ -225,6 +225,48 @@ describe('the study reader', () => {
   })
 })
 
+describe('returning to the Learn list', () => {
+  const onTheList = () => screen.findByRole('button', { name: /Segregation of Customer Funds/ })
+
+  it('goes back to the list when a section quiz is finished', async () => {
+    const user = userEvent.setup()
+    renderApp()
+    await openAStudySection(user, QUIZZABLE)
+
+    await user.click(screen.getByRole('button', { name: /Start the quiz/ }))
+    await user.click(await screen.findByRole('button', { name: /First option/ }))
+    await user.click(await screen.findByRole('button', { name: /See how you did/ }))
+    await user.click(await screen.findByRole('button', { name: 'Back to Learn' }))
+
+    await onTheList()
+    expect(screen.queryByRole('button', { name: /Start the quiz/ })).toBeNull()
+  })
+
+  it('goes back to the list when the Learn tab is tapped inside a section', async () => {
+    const user = userEvent.setup()
+    renderApp()
+    await openAStudySection(user)
+
+    await user.click(screen.getByRole('button', { name: /^Learn$/ }))
+
+    await onTheList()
+    expect(screen.queryByRole('button', { name: /Start the quiz/ })).toBeNull()
+  })
+
+  it('goes back to the list when the Learn tab is tapped mid-quiz', async () => {
+    const user = userEvent.setup()
+    renderApp()
+    await openAStudySection(user, QUIZZABLE)
+    await user.click(screen.getByRole('button', { name: /Start the quiz/ }))
+    await screen.findByText(/Question 1 of/)
+
+    await user.click(screen.getByRole('button', { name: /^Learn$/ }))
+
+    await onTheList()
+    expect(screen.queryByText(/Question 1 of/)).toBeNull()
+  })
+})
+
 describe('the score band on the Exam tab', () => {
   async function openTheExamTab(user: ReturnType<typeof userEvent.setup>) {
     renderApp()

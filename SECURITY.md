@@ -2,8 +2,8 @@
 
 ## Reporting
 
-Report vulnerabilities privately through GitHub's **Report a vulnerability** button on the
-repository's Security tab, not in a public issue.
+There is no private contact for this project. If you find a problem, open an issue that names the
+affected area without including a working exploit, or send a pull request with the fix.
 
 ## The sync model, and what counts as a vulnerability
 

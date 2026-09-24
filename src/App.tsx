@@ -34,7 +34,18 @@ export default function App() {
    * guessing it from the tab.
    */
   const [examRunning, setExamRunning] = useState(false)
-  const goToScreen = useTabHistory(screen, setScreen)
+  const goToTab = useTabHistory(screen, setScreen)
+  /**
+   * Bumped when the Learn tab is tapped while already on it. Learn is keyed on
+   * it, so tapping the tab from inside a section, a quiz, the glossary or the
+   * flashcards remounts it on the section list, the way a tab bar's current
+   * tab returns to its root in most apps.
+   */
+  const [learnRoot, setLearnRoot] = useState(0)
+  const goToScreen = (next: Screen) => {
+    if (next === 'learn' && screen === 'learn') setLearnRoot((n) => n + 1)
+    else goToTab(next)
+  }
   const update = useUpdateReady()
   useBackDismiss(settingsOpen, () => setSettingsOpen(false))
 
@@ -71,7 +82,7 @@ export default function App() {
       {screen === 'progress' ? <Progress /> : null}
       {screen === 'exam' ? <Exam onRunningChange={setExamRunning} /> : null}
       {screen === 'learn' ? (
-        <Suspense fallback={<Loading />}><Learn /></Suspense>
+        <Suspense fallback={<Loading />}><Learn key={learnRoot} /></Suspense>
       ) : null}
 
       <Nav current={screen} onChange={goToScreen} />

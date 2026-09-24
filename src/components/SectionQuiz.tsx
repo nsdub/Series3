@@ -68,7 +68,7 @@ export default function SectionQuiz({
             : 'The ones you missed are in your misses list.'}
         </p>
         <button type="button" onClick={onDone} className="btn btn-accent">
-          Back to the section
+          Back to Learn
         </button>
         </div>
       </div>
