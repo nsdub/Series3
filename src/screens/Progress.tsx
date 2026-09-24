@@ -87,8 +87,10 @@ export default function Progress() {
           />
           <Stat value={`${readCount}/${STUDY_SLUGS.length}`} label="sections read" />
           <Stat
-            value={left > 0 ? target : '—'}
-            label={left > 0 ? 'a day to finish the bank' : 'exam day'}
+            value={left === null || left > 0 ? target : '—'}
+            label={left === null
+              ? 'a day · set an exam date in Settings'
+              : left > 0 ? 'a day to finish the bank' : 'exam day'}
           />
         </div>
         {days > 1 ? (

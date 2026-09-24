@@ -104,6 +104,7 @@ export interface AppState {
   readSections: Record<string, number>
   /** Memorisation flashcards reviewed, by card ID. */
   cards: Record<string, CardRecord>
+  /** YYYY-MM-DD, or '' until the reader sets one. */
   examDate: string
   /**
    * When `examDate` was last set. The merge needs this to tell which device

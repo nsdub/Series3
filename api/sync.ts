@@ -3,9 +3,11 @@
 // is emitted unchanged and Node's ESM resolver cannot find it at runtime. The
 // bundler resolution used by Vite and Vitest maps the .js specifier back to the
 // .ts source, so the same path works in all three.
-import { get, put } from '@vercel/blob'
+import { del, get, put } from '@vercel/blob'
 import { mergeState } from '../src/lib/merge.js'
 import { normaliseSyncCode } from '../src/lib/sync-code.js'
+import { isAppState, parseState, migrateState } from '../src/lib/state-schema.js'
+import { createRateLimiter, clientKey } from './_rate-limit.js'
 import type { AppState } from '../src/lib/types.js'
 
 /**
@@ -13,6 +15,9 @@ import type { AppState } from '../src/lib/types.js'
  *
  * POST { syncCode, state } → merges the posted state with whatever is stored
  * under that code, saves the result, and returns it.
+ *
+ * DELETE { syncCode } → removes the document stored under that code. Any
+ * device still using the code will recreate it on its next sync.
  *
  * The merge runs here as well as on the client, using the same per-question
  * last-write-wins function, so the operation is commutative and idempotent:
@@ -22,25 +27,24 @@ import type { AppState } from '../src/lib/types.js'
  * addressable without credentials at all, so the only way to reach a progress
  * document is through this endpoint, which requires the sync code. The store's
  * token is read from the environment and never leaves the function.
+ *
+ * The endpoint is public and unauthenticated beyond the code, so it bounds
+ * what one caller can make it store: every posted document is checked record
+ * by record and capped in size (see `LIMITS` in state-schema.ts), and requests
+ * are rate-limited per client address.
  */
 
-const MAX_BODY_BYTES = 2_000_000
+/**
+ * A real reader's document is around 100 KB after a full pass of the bank and
+ * a dozen mocks. This leaves several times that in headroom.
+ */
+export const MAX_BODY_BYTES = 512_000
+
+export { isAppState }
 
 export interface SyncRequestBody {
   syncCode?: unknown
   state?: unknown
-}
-
-/** Shape check. The state is this app's own document, not arbitrary JSON. */
-export function isAppState(value: unknown): value is AppState {
-  if (!value || typeof value !== 'object') return false
-  const v = value as Record<string, unknown>
-  return (
-    v.version === 1 &&
-    typeof v.questions === 'object' && v.questions !== null &&
-    typeof v.attempts === 'object' && v.attempts !== null &&
-    typeof v.examDate === 'string'
-  )
 }
 
 export interface Env {
@@ -48,31 +52,60 @@ export interface Env {
 }
 
 export interface StoreAdapter {
-  read: (code: string) => Promise<AppState | null>
+  /** The raw stored document, or null if there is none. Not yet migrated. */
+  read: (code: string) => Promise<unknown>
   write: (code: string, state: AppState) => Promise<void>
+  remove: (code: string) => Promise<void>
 }
 
+type Result = { status: number; body: unknown }
+
 /**
- * The handler's logic, independent of both the HTTP framework and Supabase, so
- * it can be tested without either.
+ * The handler's logic, independent of both the HTTP framework and the storage
+ * backend, so it can be tested without either.
  */
-export async function handleSync(
-  body: SyncRequestBody,
-  store: StoreAdapter,
-): Promise<{ status: number; body: unknown }> {
+export async function handleSync(body: SyncRequestBody, store: StoreAdapter): Promise<Result> {
   const code = typeof body.syncCode === 'string' ? normaliseSyncCode(body.syncCode) : null
   if (!code) {
     return { status: 400, body: { error: 'Invalid sync code.' } }
   }
-  if (!isAppState(body.state)) {
+  const incoming = parseState(body.state)
+  if (!incoming) {
     return { status: 400, body: { error: 'Invalid progress document.' } }
   }
+  // The beacon path cannot send a content-length the handler sees before
+  // parsing, so the size is checked on the parsed document as well.
+  if (JSON.stringify(incoming).length > MAX_BODY_BYTES) {
+    return { status: 413, body: { error: 'Progress document too large.' } }
+  }
 
-  const incoming = body.state
-  const stored = await store.read(code)
+  const raw = await store.read(code)
+  let stored: AppState | null = null
+  if (raw !== null && raw !== undefined) {
+    stored = migrateState(raw)
+    if (!stored) {
+      // Written by a newer build than this one. Overwriting it would drop
+      // whatever that build added, so refuse and let the client update.
+      return {
+        status: 409,
+        body: { error: 'Your progress was saved by a newer version of the app. Update and try again.' },
+      }
+    }
+  }
+
   const merged = stored ? mergeState(stored, incoming) : incoming
   await store.write(code, merged)
   return { status: 200, body: { state: merged } }
+}
+
+/** Removes a code's document. Deleting one that does not exist succeeds. */
+export async function handleDelete(body: SyncRequestBody, store: StoreAdapter): Promise<Result> {
+  const code = typeof body.syncCode === 'string' ? normaliseSyncCode(body.syncCode) : null
+  if (!code) {
+    return { status: 400, body: { error: 'Invalid sync code.' } }
+  }
+  await store.remove(code)
+  return { status: 200, body: { deleted: true } }
 }
 
 /** Where a sync code's document lives in the store. */
@@ -94,7 +127,7 @@ function blobStore(env: Env): StoreAdapter {
       const result = await get(pathFor(code), { access: 'private', useCache: false, token })
       if (!result?.stream) return null
       const text = await new Response(result.stream).text()
-      return JSON.parse(text) as AppState
+      return JSON.parse(text) as unknown
     },
     async write(code, state) {
       await put(pathFor(code), JSON.stringify(state), {
@@ -104,8 +137,18 @@ function blobStore(env: Env): StoreAdapter {
         token,
       })
     },
+    async remove(code) {
+      await del(pathFor(code), { token })
+    },
   }
 }
+
+/**
+ * Per-instance limit. Serverless instances do not share memory, so this only
+ * stops a single client hammering a warm instance; the deployment-wide limit
+ * belongs in the platform's firewall (see "Deploying" in the README).
+ */
+const limiter = createRateLimiter({ limit: 60, windowMs: 60_000 })
 
 interface VercelRequest {
   method?: string
@@ -121,9 +164,15 @@ interface VercelResponse {
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
-  if (req.method !== 'POST') {
-    res.setHeader('allow', 'POST')
-    res.status(405).json({ error: 'Use POST.' })
+  if (req.method !== 'POST' && req.method !== 'DELETE') {
+    res.setHeader('allow', 'POST, DELETE')
+    res.status(405).json({ error: 'Use POST or DELETE.' })
+    return
+  }
+
+  if (!limiter.allow(clientKey(req.headers))) {
+    res.setHeader('retry-after', '60')
+    res.status(429).json({ error: 'Too many sync requests. Try again in a minute.' })
     return
   }
 
@@ -135,7 +184,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
   try {
     const store = blobStore(process.env as Env)
-    const { status, body } = await handleSync((req.body ?? {}) as SyncRequestBody, store)
+    const requestBody = parseBody(req.body)
+    const { status, body } = req.method === 'DELETE'
+      ? await handleDelete(requestBody, store)
+      : await handleSync(requestBody, store)
     res.status(status).json(body)
   } catch (error) {
     if (error instanceof Error && error.message === 'BLOB_NOT_CONFIGURED') {
@@ -146,4 +198,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     }
     res.status(502).json({ error: 'Sync storage is unavailable.' })
   }
+}
+
+/**
+ * The runtime parses JSON bodies sent as application/json, which is what both
+ * `fetch` and the beacon send. A body that arrives unparsed — a string or a
+ * Buffer — is parsed here rather than rejected, and anything unparseable
+ * becomes an empty body that fails validation.
+ */
+function parseBody(body: unknown): SyncRequestBody {
+  if (typeof body === 'string' || body instanceof Uint8Array) {
+    try {
+      return JSON.parse(typeof body === 'string' ? body : new TextDecoder().decode(body)) as SyncRequestBody
+    } catch {
+      return {}
+    }
+  }
+  return (body ?? {}) as SyncRequestBody
 }

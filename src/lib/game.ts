@@ -90,20 +90,32 @@ export function volume(state: AppState): { answered: number; correct: number } {
 /** A topic counts as mastered once its Wilson lower bound clears this. */
 export const MASTERY_THRESHOLD = 0.7
 
-/** Days remaining until the exam, counting the exam day itself as 0. */
-export function daysUntil(examDate: string, now: Date = new Date()): number {
+/**
+ * Days remaining until the exam, counting the exam day itself as 0.
+ *
+ * Null when no exam date is set. A new reader has not told the app when they
+ * sit, and inventing a date for them makes every countdown and daily target
+ * describe somebody else's schedule.
+ */
+export function daysUntil(examDate: string, now: Date = new Date()): number | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(examDate)) return null
   const exam = new Date(`${examDate}T00:00:00`)
+  if (Number.isNaN(exam.getTime())) return null
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
   return Math.round((exam.getTime() - today.getTime()) / 86_400_000)
 }
+
+/** Questions a day when there is no exam date to divide the bank by. */
+export const UNDATED_DAILY_TARGET = 20
 
 /**
  * How many questions a day are needed to see the whole bank before the exam,
  * with a floor so the target never reads as trivially small.
  */
-export function dailyTarget(bankSize: number, daysLeft: number): number {
+export function dailyTarget(bankSize: number, daysLeft: number | null): number {
+  if (daysLeft === null) return UNDATED_DAILY_TARGET
   if (daysLeft <= 0) return 0
-  return Math.max(20, Math.ceil(bankSize / Math.max(1, daysLeft)))
+  return Math.max(UNDATED_DAILY_TARGET, Math.ceil(bankSize / Math.max(1, daysLeft)))
 }
 
 /** Local calendar date as YYYY-MM-DD, for counting distinct study days. */

@@ -85,4 +85,26 @@ describe('Settings', () => {
     expect(screen.queryByRole('button', { name: 'Copied' })).toBeNull()
     expect(screen.getByRole('button', { name: 'Copy' })).toBeTruthy()
   })
+
+  it('deletes the server copy and stops syncing, keeping local progress', async () => {
+    const user = userEvent.setup()
+    const fetchMock = vi.fn(async (_url: string, init?: RequestInit) =>
+      init?.method === 'DELETE'
+        ? new Response(JSON.stringify({ deleted: true }), { status: 200 })
+        : new Response(JSON.stringify({ error: 'offline in tests' }), { status: 503 }))
+    vi.stubGlobal('fetch', fetchMock)
+    try {
+      renderSettings()
+      await makeACode(user)
+
+      await user.click(screen.getByRole('button', { name: /Delete synced copy/ }))
+      expect(screen.getByText(/Your progress on this device stays/)).toBeTruthy()
+      await user.click(screen.getByRole('button', { name: 'Delete' }))
+
+      expect(fetchMock.mock.calls.some(([, init]) => init?.method === 'DELETE')).toBe(true)
+      expect(await screen.findByRole('button', { name: 'Make a code' })).toBeTruthy()
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
 })

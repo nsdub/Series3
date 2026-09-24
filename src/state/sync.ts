@@ -43,7 +43,7 @@ export async function syncNow(state: AppState): Promise<SyncOutcome> {
 
     if (!response.ok) {
       // The endpoint reports its own reason — most usefully a 503 when the
-      // deployment has no Supabase credentials yet, which is a setup step
+      // deployment has no Blob store attached yet, which is a setup step
       // rather than a fault and should read that way.
       const detail = await response
         .json()
@@ -64,5 +64,29 @@ export async function syncNow(state: AppState): Promise<SyncOutcome> {
       serverState: null,
       message: 'Could not reach the sync service.',
     }
+  }
+}
+
+/**
+ * Remove the server's copy of a code's progress.
+ *
+ * Only the server copy: this device's progress is untouched, and any other
+ * device still holding the code recreates the document on its next sync.
+ */
+export async function deleteRemote(syncCode: string): Promise<{ ok: boolean; message?: string }> {
+  try {
+    const response = await fetch('/api/sync', {
+      method: 'DELETE',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ syncCode }),
+    })
+    if (response.ok) return { ok: true }
+    const detail = await response
+      .json()
+      .then((body: { error?: string }) => body.error)
+      .catch(() => undefined)
+    return { ok: false, message: detail ?? `Delete failed (${response.status}).` }
+  } catch {
+    return { ok: false, message: 'Could not reach the sync service.' }
   }
 }

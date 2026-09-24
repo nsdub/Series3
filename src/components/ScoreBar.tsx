@@ -50,10 +50,21 @@ export default function ScoreBar({ onOpenSettings }: { onOpenSettings: () => voi
         </div>
       ) : null}
 
-      <div className="ml-auto text-right">
-        <div className="label">Days left</div>
-        <div className="num display text-[28px]">{left >= 0 ? left : 0}</div>
-      </div>
+      {left === null ? (
+        // No date yet. The countdown is the one place a new reader looks for
+        // it, so the prompt to set one lives here rather than behind the gear.
+        <button type="button" onClick={onOpenSettings} className="ml-auto text-right">
+          <div className="label">Exam date</div>
+          <div className="text-[15px] font-semibold" style={{ color: 'var(--accent)' }}>
+            Set date
+          </div>
+        </button>
+      ) : (
+        <div className="ml-auto text-right">
+          <div className="label">Days left</div>
+          <div className="num display text-[28px]">{left >= 0 ? left : 0}</div>
+        </div>
+      )}
 
       <button
         type="button"

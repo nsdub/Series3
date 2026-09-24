@@ -83,8 +83,11 @@ function pickExamDate(a: AppState, b: AppState): Pick<AppState, 'examDate' | 'ex
       : { examDate: b.examDate, examDateAt: bAt }
   }
   // Same timestamp (or neither set): fall back to a deterministic choice so the
-  // merge stays commutative.
-  const examDate = a.examDate <= b.examDate ? a.examDate : b.examDate
+  // merge stays commutative. A set date beats an empty one, so a fresh device
+  // that has never been given a date cannot blank the date another device has.
+  const examDate = !a.examDate || !b.examDate
+    ? a.examDate || b.examDate
+    : a.examDate <= b.examDate ? a.examDate : b.examDate
   return { examDate, examDateAt: aAt }
 }
 
@@ -118,7 +121,8 @@ function maxNullable(a: number | null, b: number | null): number | null {
   return Math.max(a, b)
 }
 
-export function emptyState(examDate: string): AppState {
+/** A new reader's state. The exam date is empty until they set one. */
+export function emptyState(examDate = ''): AppState {
   return {
     version: 1, syncCode: null, questions: {}, attempts: {}, readSections: {}, cards: {},
     examDate, examDateAt: 0, lastSyncedAt: null,
