@@ -5,11 +5,9 @@ import {
 import type { AppState, ExamAttempt, Question } from '../lib/types'
 import { emptyState, mergeState, recordAnswer, recordCard } from '../lib/merge'
 import { loadState, saveState } from './db'
-import { syncNow, type SyncStatus } from './sync'
+import { deleteRemote, syncNow, type SyncStatus } from './sync'
 import { BANK } from '../content'
 import { generateSyncCode } from '../lib/sync-code'
-
-export const EXAM_DATE = '2026-10-07'
 
 /** One entry on the scrolling tape. */
 export interface TapePrint {
@@ -176,8 +174,13 @@ interface StoreValue extends Store {
   reviewCard: (cid: string, known: boolean) => void
   setPit: (pit: string) => void
   createSyncCode: () => string
-  useSyncCode: (code: string) => Promise<void>
+  joinSyncCode: (code: string) => Promise<void>
   runSync: () => Promise<void>
+  /**
+   * Delete the server's copy of this code's progress and stop syncing on this
+   * device. Local progress stays. Resolves to an error message, or null.
+   */
+  deleteSyncedCopy: () => Promise<string | null>
   resetProgress: () => void
 }
 
@@ -187,7 +190,7 @@ const PIT_KEY = 'pit.floor'
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [store, dispatch] = useReducer(reducer, {
-    state: emptyState(EXAM_DATE),
+    state: emptyState(),
     revision: 0,
     session: { streak: 0, best: 0, prints: [], history: [] },
     ready: false,
@@ -201,7 +204,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let cancelled = false
     void (async () => {
-      const loaded = await loadState(EXAM_DATE)
+      const loaded = await loadState()
       let pit = 'outcry'
       try {
         pit = localStorage.getItem(PIT_KEY) ?? 'outcry'
@@ -352,7 +355,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return code
   }, [])
 
-  const useSyncCodeCb = useCallback(async (code: string) => {
+  const joinSyncCode = useCallback(async (code: string) => {
     dispatch({ type: 'setSyncCode', code })
     dispatch({ type: 'syncStatus', status: 'syncing' })
     const outcome = await syncNow({ ...stateRef.current, syncCode: code })
@@ -361,6 +364,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     } else {
       dispatch({ type: 'syncStatus', status: outcome.status, message: outcome.message })
     }
+  }, [])
+
+  const deleteSyncedCopy = useCallback(async (): Promise<string | null> => {
+    const code = stateRef.current.syncCode
+    if (!code) return null
+    const outcome = await deleteRemote(code)
+    if (!outcome.ok) return outcome.message ?? 'Delete failed.'
+    dispatch({ type: 'setSyncCode', code: null })
+    dispatch({ type: 'syncStatus', status: 'idle' })
+    return null
   }, [])
 
   const value = useMemo<StoreValue>(() => ({
@@ -376,12 +389,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     reviewCard,
     setPit,
     createSyncCode,
-    useSyncCode: useSyncCodeCb,
+    joinSyncCode,
     runSync,
+    deleteSyncedCopy,
     resetProgress,
   }), [
     store, answer, noteServed, saveAttempt, setExamDate, markRead, markUnread, reviewCard, setPit,
-    createSyncCode, useSyncCodeCb, runSync, resetProgress,
+    createSyncCode, joinSyncCode, runSync, deleteSyncedCopy, resetProgress,
   ])
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>

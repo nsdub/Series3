@@ -1,6 +1,7 @@
 import { openDB, type IDBPDatabase } from 'idb'
 import type { AppState } from '../lib/types'
 import { emptyState } from '../lib/merge'
+import { migrateState } from '../lib/state-schema'
 
 const DB_NAME = 'pit-series3'
 const STORE = 'state'
@@ -27,13 +28,12 @@ function db(): Promise<IDBPDatabase> {
  * these throw, and losing storage should degrade the app to a working
  * in-memory session rather than a blank screen.
  */
-export async function loadState(examDate: string): Promise<AppState> {
+export async function loadState(): Promise<AppState> {
   try {
-    const stored = (await (await db()).get(STORE, KEY)) as AppState | undefined
-    if (!stored || stored.version !== 1) return emptyState(examDate)
-    return { ...emptyState(examDate), ...stored }
+    const stored: unknown = await (await db()).get(STORE, KEY)
+    return migrateState(stored) ?? emptyState()
   } catch {
-    return emptyState(examDate)
+    return emptyState()
   }
 }
 

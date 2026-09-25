@@ -228,7 +228,11 @@ export default function QuestionCard({
             <p className="mb-3 text-[16px] leading-[1.55] text-[var(--text-2)]">
               <Glossed text={question.explanation} />
             </p>
-            <p className="label mb-4">{question.citation}</p>
+            <p className="label mb-4 flex justify-between gap-3">
+              <span>{question.citation}</span>
+              {/* The id is what a dispute needs to name the question. */}
+              <span className="num shrink-0 text-[var(--text-3)]">{question.id}</span>
+            </p>
 
             {onNext ? (
               <button type="button" onClick={onNext} className="btn btn-accent">

@@ -59,6 +59,7 @@ export interface ValidationIssue {
 export function validateFiles(
   files: { name: string; data: unknown }[],
   knownTopics: Set<TopicId>,
+  retiredIds: ReadonlySet<string> = new Set(),
 ): ValidationIssue[] {
   const issues: ValidationIssue[] = []
   const seenIds = new Map<string, string>()
@@ -80,6 +81,12 @@ export function validateFiles(
       if (typeof q?.id !== 'string' || q.id.length === 0) { bad('missing id'); continue }
       if (seenIds.has(q.id)) bad(`duplicate id, also in ${seenIds.get(q.id)}`)
       else seenIds.set(q.id, name)
+      if (!new RegExp(`^${escapeRegExp(String(file.topic))}\\.\\d{3}$`).test(q.id)) {
+        bad(`id must be "${file.topic}.NNN", the file's topic and a three-digit number`)
+      }
+      if (retiredIds.has(q.id)) {
+        bad('id was retired (content/retired-ids.json); progress may still reference it, so take the next unused number')
+      }
 
       if (q.format !== 'mc' && q.format !== 'tf') bad(`invalid format "${q.format}"`)
       if (typeof q.prompt !== 'string' || q.prompt.trim().length < 10) bad('prompt too short')
@@ -103,4 +110,14 @@ export function validateFiles(
   }
 
   return issues
+}
+
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+/** Shape of content/retired-ids.json. */
+export interface RetiredIds {
+  about?: string
+  ids: string[]
 }

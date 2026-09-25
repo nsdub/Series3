@@ -114,10 +114,16 @@ describe('countdown', () => {
     expect(daysUntil('2026-10-07', new Date('2026-10-09T08:00:00'))).toBe(-2)
   })
 
+  it('has no countdown until an exam date is set', () => {
+    expect(daysUntil('')).toBeNull()
+    expect(daysUntil('not-a-date')).toBeNull()
+  })
+
   it('sets a daily target that covers the bank, with a floor', () => {
     expect(dailyTarget(700, 14)).toBe(50)
     expect(dailyTarget(700, 0)).toBe(0)
     expect(dailyTarget(40, 14)).toBe(20)
+    expect(dailyTarget(700, null)).toBe(20)
   })
 })
 

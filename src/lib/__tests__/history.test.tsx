@@ -89,6 +89,45 @@ describe('useBackDismiss', () => {
   })
 })
 
+function Nested() {
+  const [outer, setOuter] = useState(false)
+  const [inner, setInner] = useState(false)
+  useBackDismiss(outer, () => setOuter(false))
+  useBackDismiss(inner, () => setInner(false))
+  return (
+    <div>
+      <button type="button" onClick={() => setOuter(true)}>outer</button>
+      <button type="button" onClick={() => setInner(true)}>inner</button>
+      <button type="button" onClick={() => { setInner(false); setOuter(false) }}>both</button>
+      <span data-testid="nested">{`${outer}/${inner}`}</span>
+    </div>
+  )
+}
+
+describe('useBackDismiss, nested views closed together', () => {
+  // Finishing a section quiz closes the quiz and the section in one commit.
+  // The section's entry sat under the quiz's, so only the quiz's was unwound,
+  // leaving a dead entry that swallowed the next back press.
+  it('unwinds both entries', async () => {
+    freshEntry()
+    const user = userEvent.setup()
+    render(<Nested />)
+    const start = window.history.length
+
+    await user.click(screen.getByText('outer'))
+    await user.click(screen.getByText('inner'))
+    expect(window.history.length).toBe(start + 2)
+
+    await act(async () => {
+      await user.click(screen.getByText('both'))
+      await new Promise((resolve) => setTimeout(resolve, 50))
+    })
+
+    expect(screen.getByTestId('nested').textContent).toBe('false/false')
+    expect((window.history.state as { overlay?: string } | null)?.overlay).toBeUndefined()
+  })
+})
+
 function Tabs() {
   const [tab, setTab] = useState<'a' | 'b'>('a')
   const go = useTabHistory(tab, setTab)

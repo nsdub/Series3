@@ -50,7 +50,20 @@ export function useBackDismiss(active: boolean, dismiss: () => void): void {
       // back press it has already been popped, and calling back() again here
       // would skip an extra entry the user did not ask to leave.
       const current = window.history.state as { overlay?: string } | null
-      if (current?.overlay === token) window.history.back()
+      if (current?.overlay === token) {
+        window.history.back()
+        return
+      }
+      // Not current, but possibly still on the stack: nested views closing in
+      // one commit (finishing a quiz returns to the section list, closing the
+      // quiz and the section together) leave this entry under the inner
+      // guard's, which that guard is unwinding. Once its back() lands, this
+      // entry is current and is unwound too. After a real back press the entry
+      // is already gone, the check fails, and nothing happens.
+      window.addEventListener('popstate', () => {
+        const now = window.history.state as { overlay?: string } | null
+        if (now?.overlay === token) window.history.back()
+      }, { once: true })
     }
   }, [active])
 }

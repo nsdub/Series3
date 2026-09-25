@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { handleSync, isAppState, type StoreAdapter } from '../sync'
+import { handleDelete, handleSync, isAppState, type StoreAdapter } from '../sync'
+import { createRateLimiter, clientKey } from '../_rate-limit'
+import { recordCard } from '../../src/lib/merge'
 import { emptyState, recordAnswer } from '../../src/lib/merge'
 import type { AppState } from '../../src/lib/types'
 
@@ -9,6 +11,7 @@ function memoryStore(initial: Record<string, AppState> = {}): StoreAdapter & { r
     rows,
     read: async (code) => rows[code] ?? null,
     write: async (code, state) => { rows[code] = state },
+    remove: async (code) => { delete rows[code] },
   }
 }
 
@@ -96,5 +99,78 @@ describe('handleSync', () => {
     await handleSync({ syncCode: 'ZZZZZ-99999-YYYYY', state: recordAnswer(emptyState('2026-10-07'), 'q2', true, 2) }, store)
     expect(Object.keys(store.rows).sort()).toEqual([CODE, 'ZZZZZ-99999-YYYYY'])
     expect(store.rows[CODE]!.questions.q2).toBeUndefined()
+  })
+})
+
+describe('isAppState, record by record', () => {
+  const valid = () => recordCard(recordAnswer(emptyState('2026-10-07'), 'q1', true, 1000), 'c1', true, 1000)
+
+  it('accepts what the app itself produces', () => {
+    expect(isAppState(valid())).toBe(true)
+  })
+
+  it('rejects junk stored inside an otherwise valid document', () => {
+    expect(isAppState({ ...valid(), questions: { q1: 'x'.repeat(1000) } })).toBe(false)
+    expect(isAppState({ ...valid(), questions: { q1: { qid: 'other', seen: 1, correct: 1, recent: [], lastAt: 1 } } })).toBe(false)
+    expect(isAppState({ ...valid(), cards: { c1: { cid: 'c1', seen: 1, known: 'yes', lastAt: 1 } } })).toBe(false)
+    expect(isAppState({ ...valid(), readSections: { margin: 'today' } })).toBe(false)
+    expect(isAppState({ ...valid(), attempts: { a: { id: 'a', mode: 'mock', startedAt: 1, finishedAt: null, qids: [1], answers: [], secondsLeft: 0 } } })).toBe(false)
+  })
+
+  it('caps how many records one document may carry', () => {
+    const questions: Record<string, unknown> = {}
+    for (let i = 0; i < 10_001; i++) {
+      questions[`q${i}`] = { qid: `q${i}`, seen: 1, correct: 1, recent: [true], lastAt: 1 }
+    }
+    expect(isAppState({ ...valid(), questions })).toBe(false)
+  })
+})
+
+describe('handleSync, document versions', () => {
+  it('upgrades a stored document that predates flashcards and reading marks', async () => {
+    const { cards: _c, readSections: _r, examDateAt: _e, ...legacy } = recordAnswer(emptyState('2026-10-07'), 'q1', true, 1000)
+    const store = memoryStore({ [CODE]: legacy as never })
+    const result = await handleSync({ syncCode: CODE, state: recordAnswer(emptyState(), 'q2', true, 2000) }, store)
+    expect(result.status).toBe(200)
+    expect(Object.keys(store.rows[CODE]!.questions).sort()).toEqual(['q1', 'q2'])
+    expect(store.rows[CODE]!.cards).toEqual({})
+  })
+
+  it('refuses to overwrite a document written by a newer version', async () => {
+    const newer = { ...emptyState('2026-10-07'), version: 99 }
+    const store = memoryStore({ [CODE]: newer as never })
+    const result = await handleSync({ syncCode: CODE, state: emptyState() }, store)
+    expect(result.status).toBe(409)
+    expect(store.rows[CODE]).toBe(newer)
+  })
+})
+
+describe('handleDelete', () => {
+  it('removes the document for that code and nothing else', async () => {
+    const store = memoryStore()
+    await handleSync({ syncCode: CODE, state: recordAnswer(emptyState(), 'q1', true, 1) }, store)
+    await handleSync({ syncCode: 'ZZZZZ-99999-YYYYY', state: recordAnswer(emptyState(), 'q2', true, 2) }, store)
+    const result = await handleDelete({ syncCode: CODE.toLowerCase() }, store)
+    expect(result.status).toBe(200)
+    expect(Object.keys(store.rows)).toEqual(['ZZZZZ-99999-YYYYY'])
+  })
+
+  it('rejects an invalid code', async () => {
+    expect((await handleDelete({ syncCode: 'nope' }, memoryStore())).status).toBe(400)
+  })
+})
+
+describe('rate limiter', () => {
+  it('allows up to the limit per window, per client', () => {
+    const limiter = createRateLimiter({ limit: 2, windowMs: 1000 })
+    expect([limiter.allow('a', 0), limiter.allow('a', 1), limiter.allow('a', 2)]).toEqual([true, true, false])
+    expect(limiter.allow('b', 2)).toBe(true)
+    expect(limiter.allow('a', 1000)).toBe(true)
+  })
+
+  it('reads the client address from the platform headers', () => {
+    expect(clientKey({ 'x-real-ip': '1.2.3.4' })).toBe('1.2.3.4')
+    expect(clientKey({ 'x-forwarded-for': '5.6.7.8, 10.0.0.1' })).toBe('5.6.7.8')
+    expect(clientKey({})).toBe('unknown')
   })
 })

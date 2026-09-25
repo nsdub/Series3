@@ -169,7 +169,12 @@ export default function Learn() {
         <SectionQuiz
           slug={open.slug}
           topics={open.topics}
-          onDone={() => setQuizzing(false)}
+          onDone={() => {
+            // A finished quiz is the end of the section, so it returns to the
+            // list rather than to the bottom of the section just read.
+            setQuizzing(false)
+            closeSection()
+          }}
         />
       </div>
     )

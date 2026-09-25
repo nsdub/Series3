@@ -56,7 +56,7 @@ function html2text(h: string): string {
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/&sect;/g, '§').replace(/&ldquo;|&rdquo;/g, '"').replace(/&lsquo;|&rsquo;/g, "'").replace(/&mdash;/g, '—').replace(/&ndash;/g, '–')
-  t = t.replace(/[ \t ]+/g, ' ').replace(/\n\s*\n+/g, '\n')
+  t = t.replace(/[ \t\u00a0]+/g, ' ').replace(/\n\s*\n+/g, '\n')
   return t.trim() + '\n'
 }
 

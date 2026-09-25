@@ -6,7 +6,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { validateFiles } from '../src/content/schema'
+import { validateFiles, type RetiredIds } from '../src/content/schema'
 import { TOPICS } from '../src/lib/blueprint'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -16,7 +16,11 @@ const files = readdirSync(dir)
   .filter((f) => f.endsWith('.json'))
   .map((name) => ({ name, data: JSON.parse(readFileSync(join(dir, name), 'utf8')) }))
 
-const issues = validateFiles(files, new Set(TOPICS.map((t) => t.id)))
+const retired = JSON.parse(
+  readFileSync(join(here, '..', 'content', 'retired-ids.json'), 'utf8'),
+) as RetiredIds
+
+const issues = validateFiles(files, new Set(TOPICS.map((t) => t.id)), new Set(retired.ids))
 
 const total = files.reduce((n, f) => n + (f.data as { questions: unknown[] }).questions.length, 0)
 

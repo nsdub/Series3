@@ -4,8 +4,10 @@ import { isValidSyncCode, normaliseSyncCode } from '../lib/sync-code'
 
 export default function Settings({ onClose }: { onClose: () => void }) {
   const {
-    state, sync, setExamDate, createSyncCode, useSyncCode, runSync, resetProgress,
+    state, sync, setExamDate, createSyncCode, joinSyncCode, runSync, deleteSyncedCopy, resetProgress,
   } = useStore()
+  const [confirmDelete, setConfirmDelete] = useState(false)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
   const [entry, setEntry] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [confirmReset, setConfirmReset] = useState(false)
@@ -25,6 +27,12 @@ export default function Settings({ onClose }: { onClose: () => void }) {
     }
   }
 
+  async function removeSyncedCopy() {
+    const failure = await deleteSyncedCopy()
+    setDeleteError(failure)
+    if (!failure) setConfirmDelete(false)
+  }
+
   async function applyCode() {
     const normalised = normaliseSyncCode(entry)
     if (!normalised) {
@@ -33,7 +41,7 @@ export default function Settings({ onClose }: { onClose: () => void }) {
     }
     setError(null)
     setEntry('')
-    await useSyncCode(normalised)
+    await joinSyncCode(normalised)
   }
 
   return (
@@ -78,6 +86,45 @@ export default function Settings({ onClose }: { onClose: () => void }) {
                     ? `Synced ${state.lastSyncedAt ? new Date(state.lastSyncedAt).toLocaleTimeString() : ''}`
                     : sync.message ?? 'Enter this code on your other device.'}
               </p>
+              {confirmDelete ? (
+                <div className="mt-4">
+                  <p className="mb-3 text-[14px] leading-snug text-[var(--text-2)]">
+                    This deletes the copy of your progress stored on the server and stops syncing
+                    on this device. Your progress on this device stays. Another device still using
+                    this code will upload its own copy again the next time it syncs, so delete
+                    there too.
+                  </p>
+                  <div className="flex gap-3">
+                    <button
+                      type="button"
+                      onClick={() => void removeSyncedCopy()}
+                      className="btn btn-bad"
+                    >
+                      Delete
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setConfirmDelete(false); setDeleteError(null) }}
+                      className="btn btn-quiet"
+                    >
+                      Keep
+                    </button>
+                  </div>
+                  {deleteError ? (
+                    <p className="mt-2 text-[14px] font-semibold" style={{ color: 'var(--bad)' }}>
+                      {deleteError}
+                    </p>
+                  ) : null}
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setConfirmDelete(true)}
+                  className="tap mt-3 block w-full text-center text-[14px] font-semibold text-[var(--text-3)]"
+                >
+                  Delete synced copy from the server
+                </button>
+              )}
             </>
           ) : (
             <>
@@ -170,6 +217,11 @@ export default function Settings({ onClose }: { onClose: () => void }) {
           )}
         </section>
 
+        <p className="mb-3 text-center text-[12px] leading-snug text-[var(--text-3)]">
+          Independent study material. Not affiliated with or endorsed by NFA, FINRA or the CFTC.
+          No account and no personal details: sync stores only your answers, reading marks and
+          exam date under your code.
+        </p>
         <p className="num text-center text-[12px] text-[var(--text-3)]">
           Series 3 · v{__APP_VERSION__}
         </p>

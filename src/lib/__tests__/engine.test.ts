@@ -324,6 +324,13 @@ describe('exam date merging', () => {
     expect(mergeState(a, b)).toEqual(mergeState(b, a))
   })
 
+  it('keeps a set date over a device that has never had one', () => {
+    const dated: AppState = { ...base, examDate: '2026-10-07', examDateAt: 0 }
+    const fresh: AppState = { ...base, examDate: '', examDateAt: 0 }
+    expect(mergeState(dated, fresh).examDate).toBe('2026-10-07')
+    expect(mergeState(fresh, dated).examDate).toBe('2026-10-07')
+  })
+
   it('does not disturb the rest of the merge', () => {
     const a = { ...recordAnswer(base, 'q1', true, 1000), examDateAt: 1 }
     const b = { ...recordAnswer(base, 'q2', true, 1100), examDateAt: 2 }
