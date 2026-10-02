@@ -25,6 +25,11 @@ The fonts are bundled from npm rather than loaded from Google Fonts. A CDN font 
 first page load before the worker controls the page, so it reached the worker's cache only on a
 second visit, and a copy installed and opened offline before then fell back to system fonts.
 
+A browser short of space may clear an origin's IndexedDB and Cache Storage together, which would
+take the progress and the offline copy at once. An installed copy therefore asks for persistent
+storage at startup (`src/state/persistence.ts`). A copy in a browser tab does not ask, because
+Firefox answers with a permission prompt.
+
 `npm run check:offline`, run in CI after the build, compares the worker's precache list with every
 file the build emitted and fails on any it would miss. That covers a new asset type outside the
 precache patterns and a file over Workbox's size limit, which Workbox otherwise drops with only a
