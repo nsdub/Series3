@@ -74,6 +74,7 @@ npm test              # the engine, the content, the sources, the store, the scr
 npm run validate:content
 npm run typecheck
 npm run lint
+npm run build && npm run check:offline   # every emitted file is precached for offline use
 ```
 
 ## Deploying
@@ -145,8 +146,8 @@ upload its copy again on its next sync.
 
 Per sync code: answer counts and recent results per question, flashcard verdicts, mock attempts,
 which study sections were read, the exam date, and timestamps for each. No name, email, IP address
-or device identifier is stored with it, though the host keeps its own request logs. Fonts load from Google Fonts, so Google receives each
-visitor's IP address when the stylesheet is fetched.
+or device identifier is stored with it, though the host keeps its own request logs. The app makes
+no third-party requests, since the fonts ship in the bundle rather than loading from Google Fonts.
 
 ## Design
 
@@ -184,6 +185,7 @@ src/components/      Icon, ScoreBar, Nav, QuestionCard, SectionQuiz, Memorize, G
 scripts/make-icons.py  generates the PWA icons
 scripts/fetch-sources.ts  refreshes content/sources from the publishers
 scripts/check-removed-ids.ts  CI check that deleted question ids are retired
+scripts/check-offline.ts  CI check that the build's service worker precaches every file it needs
 api/sync.ts          the serverless sync endpoint, backed by private Blob storage
 docs/architecture.md  why it is built the way it is
 ```
@@ -220,5 +222,8 @@ public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/
 The exception is **`content/sources/`**, which is not ours to give away. The CFR and U.S. Code text is public domain; the NFA rulebook
   and outline are NFA's copyright, kept as reference text for the citation tests. See
   [`content/README.md`](content/README.md).
+
+The Instrument Sans and Instrument Serif fonts are installed from npm and distributed in the built
+app under the [SIL Open Font License 1.1](https://openfontlicense.org).
 
 Series 3 is not affiliated with or endorsed by National Futures Association, FINRA or the CFTC.

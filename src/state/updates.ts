@@ -114,6 +114,14 @@ export function startUpdateWatch(): void {
     watchForInstall(reg)
     noteWaiting(reg)
 
+    // Builds before 1.8.2 cached Google Fonts at runtime under these names.
+    // The fonts are now precached with the app, and the worker removes only
+    // its own outdated precaches, so these would otherwise stay on every
+    // device that ran an older build.
+    for (const name of ['google-fonts-stylesheets', 'google-fonts-webfonts']) {
+      void caches.delete(name).catch(() => undefined)
+    }
+
     const check = () => {
       // A failed check is not worth surfacing: the app works, it is simply not
       // the newest build yet, and the next poll will try again.

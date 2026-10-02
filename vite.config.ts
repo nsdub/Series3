@@ -35,6 +35,10 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // Everything the app loads must match here, or it is missing offline.
+        // `npm run check:offline` fails the build when an emitted file is not
+        // precached. The .woff files the font packages emit are left out on
+        // purpose: they are fallbacks for browsers without woff2.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         // skipWaiting is deliberately off. The new worker waits, the app is
         // told an update is ready, and it decides when to take it — which is
@@ -44,25 +48,6 @@ export default defineConfig({
         skipWaiting: false,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
-        // Fonts come from Google's CDN, so they are cached explicitly —
-        // otherwise the app loses its typography the moment it goes offline,
-        // which is exactly when it is most likely to be used.
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\//,
-            handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'google-fonts-stylesheets' },
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.gstatic\.com\//,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-webfonts',
-              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
-        ],
       },
     }),
   ],
