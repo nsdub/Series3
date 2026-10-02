@@ -59,10 +59,12 @@ export async function syncNow(state: AppState): Promise<SyncOutcome> {
     const body = (await response.json()) as { state: AppState }
     return { status: 'ok', serverState: body.state }
   } catch {
+    // Usually a connection the device reports as up that carries nothing, on a
+    // train or behind a captive portal, so `onLine` above did not catch it.
     return {
       status: 'error',
       serverState: null,
-      message: 'Could not reach the sync service.',
+      message: 'Could not reach the sync service. Progress is saved on this device.',
     }
   }
 }
