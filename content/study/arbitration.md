@@ -46,7 +46,7 @@ Arbitration Rules**. Key features of customer arbitration:
   frivolous.
 - **Panel composition** depends on claim size (Code Section 4). Claims of **$150,000 or less** get
   **one arbitrator**; above $150,000, **three**. Claims of **$50,000 or less** are decided in a
-  **summary proceeding on the written submissions** (Section 10), with an oral hearing available at
+  **summary proceeding on the written submissions** (Section 9), with an oral hearing available at
   a customer's request for claims above $25,000. A customer may require that the chairperson and a
   majority of the panel be **unconnected with any NFA Member** — people outside the industry.
 - Awards are **final and binding**, with very narrow judicial review, and a Member that fails to
