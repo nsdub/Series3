@@ -83,13 +83,15 @@ participant without the disclaimer.
 
 Promotional material must be reviewed and **approved in writing by a supervisory employee before
 first use** — an officer, general partner, sole proprietor, branch office manager, or other
-supervisory employee. That reviewer must be someone **other than the person who prepared it**.
-Self-approval is not approval.
+supervisory employee. That reviewer must be someone **other than the person who prepared it**, with one exception: when
+the author is the only person at the firm qualified to review and approve it, the author may
+approve it.
 
 > [!GOTCHA] Approved in writing, before first use, by someone else
-> All three conditions, every time. A sole proprietor with no employees cannot approve their own
-> material and must arrange for another Member's supervisory person to do it. Approval after the
-> material has run, or oral approval, or approval by the author, each fails on its own.
+> All three conditions, every time. Approval after the material has run, or oral approval, each
+> fails on its own, and so does approval by the author when someone else at the firm was qualified
+> to give it. The only time the author may approve their own material is when nobody else at the
+> firm could: a sole proprietor with no other supervisor, for example.
 
 ## The 10-day filing rule
 
