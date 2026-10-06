@@ -85,6 +85,18 @@ export interface ExamAttempt {
   answers: (number | null)[]
   /** Seconds remaining when submitted. */
   secondsLeft: number
+  /**
+   * The fixed practice test this sitting is, by id in content/practice-tests.json.
+   * Absent for a mock drawn at random from the drill bank, which is every
+   * attempt stored before practice tests existed.
+   */
+  paper?: string
+  /**
+   * Indices into `qids` the reader flagged during the sitting. A flagged
+   * question is listed in the review whether or not it was answered right,
+   * because a lucky guess is a question still to learn.
+   */
+  flagged?: number[]
 }
 
 export interface AppState {

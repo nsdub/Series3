@@ -110,7 +110,10 @@ export function isAppState(value: unknown): value is AppState {
       Array.isArray(a.qids) && a.qids.length <= LIMITS.attemptLength &&
       a.qids.every(shortString) &&
       Array.isArray(a.answers) && a.answers.length <= LIMITS.attemptLength &&
-      a.answers.every((x) => x === null || isCount(x)))
+      a.answers.every((x) => x === null || isCount(x)) &&
+      (a.paper === undefined || shortString(a.paper)) &&
+      (a.flagged === undefined || (Array.isArray(a.flagged) &&
+        a.flagged.length <= LIMITS.attemptLength && a.flagged.every(isCount))))
   )
 }
 

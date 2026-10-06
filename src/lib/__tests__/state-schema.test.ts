@@ -34,3 +34,29 @@ describe('parseState', () => {
     expect(parseState(legacy)).not.toBeNull()
   })
 })
+
+describe('attempt fields added within version 1', () => {
+  const attempt = {
+    id: 'mock-1', mode: 'mock', startedAt: 1000, finishedAt: 2000, secondsLeft: 0,
+    qids: ['a', 'b'], answers: [0, null],
+  }
+  const withAttempt = (extra: Record<string, unknown>) =>
+    ({ ...emptyState(), attempts: { 'mock-1': { ...attempt, ...extra } } })
+
+  it('accepts an attempt stored before papers and flags existed', () => {
+    expect(parseState(withAttempt({}))).not.toBeNull()
+  })
+
+  it('accepts a practice-test sitting with flags', () => {
+    const parsed = parseState(withAttempt({ paper: 'a', flagged: [0, 1] }))
+    expect(parsed?.attempts['mock-1']?.flagged).toEqual([0, 1])
+    expect(parsed?.attempts['mock-1']?.paper).toBe('a')
+  })
+
+  it('refuses malformed flags and papers', () => {
+    expect(parseState(withAttempt({ flagged: ['x'] }))).toBeNull()
+    expect(parseState(withAttempt({ flagged: 3 }))).toBeNull()
+    expect(parseState(withAttempt({ flagged: Array.from({ length: 500 }, (_, i) => i) }))).toBeNull()
+    expect(parseState(withAttempt({ paper: '' }))).toBeNull()
+  })
+})

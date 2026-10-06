@@ -300,7 +300,7 @@ describe('the score band on the Exam tab', () => {
     const user = userEvent.setup()
     await openTheExamTab(user)
 
-    await user.click(screen.getByRole('button', { name: 'Start' }))
+    await user.click(screen.getByRole('button', { name: 'Start Mixed mock' }))
     await screen.findByRole('group', { name: /answer options/i })
 
     // A sitting should read like the test centre, not like a game with a
@@ -313,7 +313,7 @@ describe('the score band on the Exam tab', () => {
     const user = userEvent.setup()
     await openTheExamTab(user)
 
-    await user.click(screen.getByRole('button', { name: 'Start' }))
+    await user.click(screen.getByRole('button', { name: 'Start Mixed mock' }))
     await screen.findByRole('group', { name: /answer options/i })
     await user.click(screen.getByRole('button', { name: 'Submit' }))
     const dialog = screen.getByRole('dialog', { name: /submit this sitting/i })
@@ -327,7 +327,7 @@ describe('the score band on the Exam tab', () => {
     const user = userEvent.setup()
     await openTheExamTab(user)
 
-    await user.click(screen.getByRole('button', { name: 'Start' }))
+    await user.click(screen.getByRole('button', { name: 'Start Mixed mock' }))
     await screen.findByRole('group', { name: /answer options/i })
     expect(screen.queryByRole('button', { name: /settings/i })).toBeNull()
 

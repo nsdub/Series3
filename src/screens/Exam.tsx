@@ -1,14 +1,28 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../state/store'
-import { composeMockExam } from '../lib/select'
+import { composeMockExam, shuffle } from '../lib/select'
 import { formatClock, scoreAttempt } from '../lib/score'
 import { BLUEPRINT, PART_LABEL } from '../lib/blueprint'
 import QuestionCard from '../components/QuestionCard'
 import Glossed from '../components/Glossed'
+import Icon from '../components/Icon'
 import type { ExamAttempt } from '../lib/types'
 import { useBackDismiss } from '../lib/history'
+import { BANK } from '../content'
+import { PRACTICE_TESTS } from '../content/practice'
 
 type Phase = 'idle' | 'running' | 'review'
+
+/** Which paper a sitting is: the mixed mock, or a fixed practice test by id. */
+const MIXED = 'mixed'
+
+function paperLabel(paper: string | undefined): string {
+  if (!paper) return 'Mixed mock'
+  return PRACTICE_TESTS.find((t) => t.id === paper)?.label ?? 'Practice test'
+}
+
+/** What the review lists: everything worth a second look, or one half of it. */
+type ReviewFilter = 'all' | 'missed' | 'flagged'
 
 /**
  * The full-length timed mock — the only screen that answers "would I pass",
@@ -27,6 +41,9 @@ interface Props {
 }
 
 export default function Exam({ onRunningChange }: Props = {}) {
+  // `bank` is the drill bank, which the mixed mock draws from. Scoring and
+  // review look questions up in the whole bank, because a practice test's
+  // questions are deliberately not in the drill bank.
   const { state, bank, saveAttempt } = useStore()
   const [phase, setPhase] = useState<Phase>('idle')
   const [attemptId, setAttemptId] = useState<string | null>(null)
@@ -34,10 +51,14 @@ export default function Exam({ onRunningChange }: Props = {}) {
   const [secondsLeft, setSecondsLeft] = useState(BLUEPRINT.durationSeconds)
   // Submitting and starting over are both one-way, and both used to be one
   // tap. Submit sits in the header where a thumb lands.
-  const [confirming, setConfirming] = useState<'submit' | 'fresh' | null>(null)
+  const [confirming, setConfirming] = useState<'submit' | null>(null)
+  // The paper the reader asked to start while another sitting is still open.
+  // Starting abandons that sitting, so it asks first.
+  const [pendingStart, setPendingStart] = useState<string | null>(null)
+  const [reviewFilter, setReviewFilter] = useState<ReviewFilter>('all')
 
   const attempt = attemptId ? state.attempts[attemptId] ?? null : null
-  const byId = useMemo(() => new Map(bank.map((q) => [q.id, q])), [bank])
+  const byId = useMemo(() => new Map(BANK.map((q) => [q.id, q])), [])
   // Derived, never assigned during render: setting state mid-render would turn
   // one frame with a missing attempt into a permanently lost sitting.
   const effectivePhase: Phase = attempt ? phase : 'idle'
@@ -62,6 +83,7 @@ export default function Exam({ onRunningChange }: Props = {}) {
     setAttemptId(null)
   })
   useBackDismiss(confirming !== null, () => setConfirming(null))
+  useBackDismiss(pendingStart !== null, () => setPendingStart(null))
 
   const finish = useCallback((current: ExamAttempt, remaining: number) => {
     saveAttempt({ ...current, finishedAt: Date.now(), secondsLeft: remaining })
@@ -95,17 +117,24 @@ export default function Exam({ onRunningChange }: Props = {}) {
   // keep the score band hidden on Drill, Progress and Learn.
   useEffect(() => () => onRunningChange?.(false), [onRunningChange])
 
-  function start() {
+  function start(paper: string) {
     setConfirming(null)
-    const questions = composeMockExam(bank, BLUEPRINT.partCounts)
+    setPendingStart(null)
+    const test = PRACTICE_TESTS.find((t) => t.id === paper)
+    // A practice test is a fixed set of questions, served in a fresh order
+    // each sitting so a resit is not a recital of the first one.
+    const qids = test
+      ? shuffle(test.qids.filter((id) => byId.has(id)))
+      : composeMockExam(bank, BLUEPRINT.partCounts).map((q) => q.id)
     const fresh: ExamAttempt = {
       id: `mock-${Date.now()}`,
       mode: 'mock',
       startedAt: Date.now(),
       finishedAt: null,
-      qids: questions.map((q) => q.id),
-      answers: questions.map(() => null),
+      qids,
+      answers: qids.map(() => null),
       secondsLeft: BLUEPRINT.durationSeconds,
+      ...(test ? { paper: test.id } : {}),
     }
     saveAttempt(fresh)
     setAttemptId(fresh.id)
@@ -114,14 +143,40 @@ export default function Exam({ onRunningChange }: Props = {}) {
     setPhase('running')
   }
 
+  function requestStart(paper: string) {
+    if (resumable) setPendingStart(paper)
+    else start(paper)
+  }
+
+  function openReview(id: string) {
+    setAttemptId(id)
+    setReviewFilter('all')
+    setPhase('review')
+  }
+
   function resume(open: ExamAttempt) {
     setConfirming(null)
+    setPendingStart(null)
     setAttemptId(open.id)
     setSecondsLeft(BLUEPRINT.durationSeconds - Math.floor((Date.now() - open.startedAt) / 1000))
     const firstUnanswered = open.answers.findIndex((a) => a === null)
     setCursor(firstUnanswered === -1 ? 0 : firstUnanswered)
     setPhase('running')
   }
+
+  const papers = [
+    { id: MIXED, label: 'Mixed mock', blurb: 'Drawn fresh from the drill bank every time.' },
+    ...PRACTICE_TESTS.map((t) => {
+      const sat = past.filter((a) => a.paper === t.id).length
+      return {
+        id: t.id,
+        label: t.label,
+        blurb: sat === 0
+          ? `${t.qids.length} questions you have not seen. Kept out of the drill.`
+          : `Sat ${sat === 1 ? 'once' : `${sat} times`}. Same questions, new order.`,
+      }
+    }),
+  ]
 
   if (effectivePhase === 'idle') {
     return (
@@ -140,44 +195,54 @@ export default function Exam({ onRunningChange }: Props = {}) {
             {resumable ? (
               <>
                 <button type="button" onClick={() => resume(resumable)} className="btn btn-accent">
-                  Resume
+                  Resume {paperLabel(resumable.paper)}
                 </button>
                 <p className="num mt-2 text-center text-[13px] font-semibold text-[var(--text-2)]">
                   {resumable.answers.filter((a) => a !== null).length}/{resumable.qids.length} done ·{' '}
                   {formatClock(BLUEPRINT.durationSeconds - Math.floor((Date.now() - resumable.startedAt) / 1000))} left
                 </p>
-                {confirming === 'fresh' ? (
-                  <div className="mt-3 rounded-2xl bg-[var(--surface-2)] p-4">
+              </>
+            ) : null}
+          </div>
+
+          <h2 className="display mb-3 mt-8 text-[21px]">Papers</h2>
+          <div className="grid gap-2">
+            {papers.map((p) => (
+              <div key={p.id}>
+                <button
+                  type="button"
+                  aria-label={`Start ${p.label}`}
+                  onClick={() => requestStart(p.id)}
+                  className="card flex w-full items-center gap-3 px-4 py-3 text-left"
+                >
+                  <span className="flex-1">
+                    <span className="block text-[16px] font-semibold">{p.label}</span>
+                    <span className="block text-[13px] leading-snug text-[var(--text-2)]">{p.blurb}</span>
+                  </span>
+                  <span className="pill" style={{ color: 'var(--text)' }}>Start</span>
+                </button>
+                {pendingStart === p.id ? (
+                  <div className="mt-2 rounded-2xl bg-[var(--surface-2)] p-4">
                     <p className="mb-3 text-[14px] leading-snug text-[var(--text-2)]">
-                      Starting over abandons the sitting above. It is never scored and
-                      you cannot come back to it.
+                      Starting {p.label} abandons the open {paperLabel(resumable?.paper)}. It is
+                      never scored and you cannot come back to it.
                     </p>
                     <div className="flex gap-3">
-                      <button type="button" onClick={start} className="btn btn-bad">
+                      <button type="button" onClick={() => start(p.id)} className="btn btn-bad">
                         Start over
                       </button>
                       <button
                         type="button"
-                        onClick={() => setConfirming(null)}
+                        onClick={() => setPendingStart(null)}
                         className="btn btn-quiet"
                       >
                         Keep it
                       </button>
                     </div>
                   </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setConfirming('fresh')}
-                    className="btn btn-quiet mt-3"
-                  >
-                    Start fresh
-                  </button>
-                )}
-              </>
-            ) : (
-              <button type="button" onClick={start} className="btn btn-accent">Start</button>
-            )}
+                ) : null}
+              </div>
+            ))}
           </div>
 
           {past.length > 0 ? (
@@ -185,12 +250,12 @@ export default function Exam({ onRunningChange }: Props = {}) {
               <h2 className="display mb-3 mt-8 text-[21px]">Past attempts</h2>
               <div className="grid gap-2">
                 {past.map((a) => {
-                  const result = scoreAttempt(a, bank)
+                  const result = scoreAttempt(a, BANK)
                   return (
                     <button
                       key={a.id}
                       type="button"
-                      onClick={() => { setAttemptId(a.id); setPhase('review') }}
+                      onClick={() => openReview(a.id)}
                       className="card flex items-center gap-3 px-4 py-3 text-left"
                     >
                       <span
@@ -205,8 +270,14 @@ export default function Exam({ onRunningChange }: Props = {}) {
                       >
                         {result.passed ? 'PASS' : 'FAIL'}
                       </span>
-                      <span className="num flex-1 text-[14px] font-semibold">
-                        {result.parts.map((p) => `${p.pct.toFixed(0)}%`).join(' / ')}
+                      <span className="flex-1">
+                        <span className="num block text-[14px] font-semibold">
+                          {result.parts.map((p) => `${p.pct.toFixed(0)}%`).join(' / ')}
+                        </span>
+                        <span className="block text-[12px] text-[var(--text-2)]">
+                          {paperLabel(a.paper)}
+                          {a.flagged?.length ? ` · ${a.flagged.length} flagged` : ''}
+                        </span>
                       </span>
                       <span className="text-[12px] font-semibold text-[var(--text-2)]">
                         {new Date(a.finishedAt ?? 0).toLocaleDateString()}
@@ -225,10 +296,27 @@ export default function Exam({ onRunningChange }: Props = {}) {
   if (!attempt) return null
 
   if (effectivePhase === 'review') {
-    const result = scoreAttempt(attempt, bank)
-    const wrong = attempt.qids
-      .map((qid, i) => ({ qid, i, question: byId.get(qid) }))
-      .filter(({ question, i }) => question && attempt.answers[i] !== question.answer)
+    const result = scoreAttempt(attempt, BANK)
+    const flaggedSet = new Set(attempt.flagged ?? [])
+    const items = attempt.qids
+      .map((qid, i) => {
+        const question = byId.get(qid)
+        return {
+          qid, i, question,
+          missed: Boolean(question) && attempt.answers[i] !== question!.answer,
+          flagged: flaggedSet.has(i),
+        }
+      })
+      .filter((x) => x.question && (x.missed || x.flagged))
+    const missedCount = items.filter((x) => x.missed).length
+    const flaggedCount = items.filter((x) => x.flagged).length
+    const shown = items.filter((x) =>
+      reviewFilter === 'all' ? true : reviewFilter === 'missed' ? x.missed : x.flagged)
+    const filters: { id: ReviewFilter; label: string; count: number }[] = [
+      { id: 'all', label: 'All', count: items.length },
+      { id: 'missed', label: 'Missed', count: missedCount },
+      { id: 'flagged', label: 'Flagged', count: flaggedCount },
+    ]
 
     // Keyed for the same reason as the Learn views: without it the review
     // inherits the idle screen's scroll position and opens partway down.
@@ -236,6 +324,9 @@ export default function Exam({ onRunningChange }: Props = {}) {
       <div key={`review-${attempt.id}`} className="scroll flex-1 px-4 pb-8">
         <div className="mx-auto w-full max-w-[560px]">
           <div className="card p-6 text-center">
+            <div className="text-[13px] font-semibold text-[var(--text-2)]">
+              {paperLabel(attempt.paper)}
+            </div>
             <div
               className="display pop text-[56px]"
               style={{ color: result.passed ? 'var(--good)' : 'var(--bad)' }}
@@ -270,16 +361,42 @@ export default function Exam({ onRunningChange }: Props = {}) {
           </div>
 
           <h2 className="display mb-3 mt-8 text-[21px]">
-            {wrong.length} to review
+            {items.length} to review
           </h2>
+          {/* Flagged questions are listed even when answered right: the flag
+              is the reader saying the answer was a guess, or worth a reread. */}
+          {flaggedCount > 0 ? (
+            <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Show">
+              {filters.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  className="pill"
+                  aria-pressed={reviewFilter === f.id}
+                  onClick={() => setReviewFilter(f.id)}
+                >
+                  {f.label} <span className="num">{f.count}</span>
+                </button>
+              ))}
+            </div>
+          ) : null}
           <div className="grid gap-5">
-            {wrong.map(({ qid, i, question }) => (
+            {shown.map(({ qid, i, question, missed, flagged }) => (
               <div key={qid} className="card p-4">
+                {flagged ? (
+                  <p
+                    className="mb-2 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide"
+                    style={{ color: 'var(--warm)' }}
+                  >
+                    <Icon name="flag" size={14} strokeWidth={2} />
+                    Flagged{missed ? '' : ' · you got it right'}
+                  </p>
+                ) : null}
                 <p className="mb-3 text-[17px] font-semibold leading-snug">{question!.prompt}</p>
                 <p className="mb-2 text-[14px]" style={{ color: 'var(--good)' }}>
                   <strong>{question!.options[question!.answer]}</strong>
                 </p>
-                {attempt.answers[i] !== null ? (
+                {!missed ? null : attempt.answers[i] !== null ? (
                   <p className="mb-2 text-[14px]" style={{ color: 'var(--bad)' }}>
                     You chose: {question!.options[attempt.answers[i]!]}
                   </p>
@@ -306,6 +423,19 @@ export default function Exam({ onRunningChange }: Props = {}) {
   const low = secondsLeft <= 600
 
   const unanswered = attempt.qids.length - answeredCount
+  const flagged = attempt.flagged ?? []
+  const isFlagged = flagged.includes(cursor)
+
+  function toggleFlag() {
+    if (!attempt) return
+    const next = isFlagged
+      ? flagged.filter((i) => i !== cursor)
+      : [...flagged, cursor].sort((a, b) => a - b)
+    saveAttempt({ ...attempt, flagged: next })
+  }
+
+  /** The next flagged question after this one, wrapping round to the first. */
+  const nextFlagged = flagged.find((i) => i > cursor) ?? flagged[0]
 
   return (
     <div key="running" className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
@@ -321,6 +451,7 @@ export default function Exam({ onRunningChange }: Props = {}) {
             rendered at weight 400, undimmed. */}
         <span className="num text-[14px] font-semibold text-[var(--text-2)]">
           {cursor + 1}/{attempt.qids.length} · {answeredCount} done
+          {flagged.length > 0 ? ` · ${flagged.length} flagged` : ''}
         </span>
         <button
           type="button"
@@ -360,7 +491,20 @@ export default function Exam({ onRunningChange }: Props = {}) {
                 ? `${unanswered} of ${attempt.qids.length} are still blank, and blank counts as wrong.`
                 : `All ${attempt.qids.length} answered.`}
               {' '}This sitting ends here.
+              {flagged.length > 0
+                ? ` The ${flagged.length} you flagged will be listed in the review, right or wrong.`
+                : ''}
             </p>
+            {flagged.length > 0 && nextFlagged !== undefined ? (
+              <button
+                type="button"
+                onClick={() => { setConfirming(null); setCursor(nextFlagged) }}
+                className="btn btn-quiet mb-3"
+              >
+                <Icon name="flag" size={18} />
+                Go to flagged
+              </button>
+            ) : null}
             <div className="flex gap-3">
               <button
                 type="button"
@@ -389,6 +533,17 @@ export default function Exam({ onRunningChange }: Props = {}) {
           className="btn btn-quiet"
         >
           Back
+        </button>
+        <button
+          type="button"
+          onClick={toggleFlag}
+          aria-label="Flag for review"
+          aria-pressed={isFlagged}
+          className="btn btn-quiet"
+          style={isFlagged ? { color: 'var(--warm)', borderColor: 'var(--warm)' } : undefined}
+        >
+          <Icon name="flag" size={18} strokeWidth={isFlagged ? 2.2 : 1.6} />
+          {isFlagged ? 'Flagged' : 'Flag'}
         </button>
         <button
           type="button"

@@ -226,3 +226,46 @@ describe('question bank integrity', () => {
     expect(TOPICS.filter((t) => !slugs.has(t.study)).map((t) => t.id)).toEqual([])
   })
 })
+
+describe('practice tests', () => {
+  const practice = JSON.parse(
+    readFileSync(join(process.cwd(), 'content', 'practice-tests.json'), 'utf8'),
+  ) as { tests: { id: string; label: string; qids: string[] }[] }
+  const byId = new Map(bank.map((q) => [q.id, q]))
+
+  it('has two papers with distinct ids and labels', () => {
+    expect(practice.tests).toHaveLength(2)
+    expect(new Set(practice.tests.map((t) => t.id)).size).toBe(2)
+    expect(new Set(practice.tests.map((t) => t.label)).size).toBe(2)
+  })
+
+  it('builds every paper from questions that exist, with no question on two papers', () => {
+    const all = practice.tests.flatMap((t) => t.qids)
+    expect(all.filter((id) => !byId.has(id))).toEqual([])
+    expect(new Set(all).size).toBe(all.length)
+  })
+
+  it('makes every paper full length, to blueprint by part and by topic', () => {
+    // The same largest-remainder allocation the mixed mock uses.
+    const expected = new Map(
+      composeMockExam(bank, BLUEPRINT.partCounts, () => 0.5)
+        .reduce((m, q) => m.set(q.topic, (m.get(q.topic) ?? 0) + 1), new Map<string, number>()),
+    )
+    for (const t of practice.tests) {
+      expect(t.qids).toHaveLength(BLUEPRINT.totalQuestions)
+      const qs = t.qids.map((id) => byId.get(id)!)
+      for (const part of ['market', 'regulations'] as Part[]) {
+        expect(qs.filter((q) => q.part === part)).toHaveLength(BLUEPRINT.partCounts[part])
+      }
+      const topics = qs.reduce((m, q) => m.set(q.topic, (m.get(q.topic) ?? 0) + 1), new Map<string, number>())
+      expect(Object.fromEntries(topics)).toEqual(Object.fromEntries(expected))
+    }
+  })
+
+  it('leaves the drill bank able to fill a mixed mock on its own', () => {
+    const held = new Set(practice.tests.flatMap((t) => t.qids))
+    const drill = bank.filter((q) => !held.has(q.id))
+    const exam = composeMockExam(drill, BLUEPRINT.partCounts)
+    expect(exam).toHaveLength(BLUEPRINT.totalQuestions)
+  })
+})

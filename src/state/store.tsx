@@ -7,6 +7,7 @@ import { emptyState, mergeState, recordAnswer, recordCard } from '../lib/merge'
 import { loadState, saveState } from './db'
 import { deleteRemote, syncNow, type SyncStatus } from './sync'
 import { BANK } from '../content'
+import { PRACTICE_QIDS } from '../content/practice'
 import { generateSyncCode } from '../lib/sync-code'
 
 /** One entry on the scrolling tape. */
@@ -162,6 +163,7 @@ export function reducer(store: Store, action: Action): Store {
 }
 
 interface StoreValue extends Store {
+  /** The drill bank: every question except those held for the practice tests. */
   bank: Question[]
   /** Always-current state, for callbacks that must not be rebuilt each render. */
   stateRef: { readonly current: AppState }
@@ -185,6 +187,13 @@ interface StoreValue extends Store {
 }
 
 const StoreContext = createContext<StoreValue | null>(null)
+
+/**
+ * What the drill, the section quizzes, the mixed mock and every progress
+ * figure draw from: the bank less the practice-test questions, which are kept
+ * unseen until the practice test itself.
+ */
+const DRILL_BANK = BANK.filter((q) => !PRACTICE_QIDS.has(q.id))
 
 const PIT_KEY = 'pit.floor'
 
@@ -378,7 +387,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<StoreValue>(() => ({
     ...store,
-    bank: BANK,
+    bank: DRILL_BANK,
     stateRef,
     answer,
     noteServed,

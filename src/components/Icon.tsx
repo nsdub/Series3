@@ -8,7 +8,7 @@ import type { ReactElement } from 'react'
  * paths on a 24-unit grid with a consistent 1.6 stroke, so they sit together
  * as a set.
  */
-export type IconName = 'drill' | 'progress' | 'exam' | 'learn' | 'settings' | 'flame' | 'back' | 'check' | 'cross'
+export type IconName = 'drill' | 'progress' | 'exam' | 'learn' | 'settings' | 'flame' | 'back' | 'check' | 'cross' | 'flag'
 
 const PATHS: Record<IconName, ReactElement> = {
   // Target: the drill is about aim, not volume.
@@ -53,6 +53,8 @@ const PATHS: Record<IconName, ReactElement> = {
   back: <path d="M15 5.5 8.5 12l6.5 6.5" />,
   check: <path d="M4.5 12.5 9.5 17.5 19.5 7" />,
   cross: <path d="M6 6l12 12M18 6L6 18" />,
+  // Marked for review, the way a paper exam lets you mark a question to come back to.
+  flag: <path d="M5.5 21V3.8M5.5 4.4h12.2l-2.6 4.6 2.6 4.6H5.5" />,
 }
 
 export default function Icon({
