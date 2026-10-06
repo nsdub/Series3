@@ -33,8 +33,9 @@ T-Bond, and a **TED**-style spread trades a Treasury against a private short rat
 - **Crush spread** — soybeans versus soybean meal and soybean oil. The processor's margin. The
   processor buys beans and sells products in the cash market, so the hedge is **buy bean futures,
   sell meal and oil futures**: putting on the crush.
-- **Reverse crush** — the opposite: sell beans, buy the products. A speculator uses it when the
-  crush margin looks too wide.
+- **Reverse crush** — the opposite: sell beans, buy the products. It profits when the products
+  gain on the beans, so a speculator uses it when the crush margin looks too narrow and is
+  expected to widen.
 - **Crack spread** — crude oil versus refined products, gasoline and heating oil. The refiner's
   margin: buy crude, sell products.
 - **Spark spread** — natural gas versus electricity. The generator's margin.
