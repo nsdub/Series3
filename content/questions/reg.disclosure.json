@@ -490,6 +490,114 @@
       "explanation": "Regulation 4.25(c) governs a pool with less than a three-year operating history. The operator must disclose the offered pool's own performance and, in addition, the performance of each other pool operated by and account traded by the operator (and trading manager, if any) for the period required by 4.25(a)(5), which is five years or the life of the pool if shorter. Projections and testimonials have no place in the required performance disclosure.",
       "citation": "CFTC Regulation 4.25(c)",
       "difficulty": 2
+    },
+    {
+      "id": "reg.disclosure.040",
+      "format": "mc",
+      "prompt": "A customer opens an account through an introducing broker; an FCM will carry it on a fully disclosed basis. Under CFTC Regulation 1.55, which firm must furnish the risk disclosure statement and obtain the customer's signed and dated acknowledgement before the account is opened?",
+      "options": [
+        "The carrying FCM, which must deliver its own copy even if the introducing broker has already done so",
+        "The introducing broker, which must also keep the signed acknowledgement",
+        "NFA, which sends the statement on behalf of both firms",
+        "Neither firm, because introduced accounts are exempt from the requirement"
+      ],
+      "answer": 1,
+      "explanation": "Regulation 1.55(a) says no FCM, or in the case of an introduced account no introducing broker, may open the account without first furnishing the statement and receiving the signed and dated acknowledgement. For an introduced account the duty sits with the IB, which keeps the acknowledgement under Regulation 1.31. Introduced accounts are not exempt; only institutional customers are.",
+      "citation": "CFTC Regulation 1.55(a); CFTC Regulation 1.55(e)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.disclosure.041",
+      "format": "tf",
+      "prompt": "According to the Regulation 1.55 risk disclosure statement, funds a customer deposits for futures trading are protected by SIPC if the FCM is also registered with the SEC as a securities broker-dealer.",
+      "answer": 1,
+      "explanation": "False. The statement says expressly that futures funds are not protected by the Securities Investor Protection Corporation even if the FCM is registered with the SEC as a broker or dealer. It also warns that the funds are not insured against the FCM's bankruptcy or misappropriation and are generally not guaranteed by a clearing organisation.",
+      "citation": "CFTC Regulation 1.55(b)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.disclosure.042",
+      "format": "mc",
+      "prompt": "Before delivering its Disclosure Document, a CPO sent a prospective participant a summary of a new pool. The Disclosure Document, delivered with the subscription agreement, materially changes the summary's description of fees. What must happen before the CPO accepts the subscription?",
+      "options": [
+        "Nothing more, because the Disclosure Document was delivered no later than the subscription agreement",
+        "The CPO must refile the summary with NFA and wait 21 days",
+        "The participant must sign a waiver releasing the CPO from the summary",
+        "The participant must have received the Disclosure Document at least 48 hours before the CPO accepts the subscription"
+      ],
+      "answer": 3,
+      "explanation": "Regulation 4.21(a)(1) lets a CPO send information ahead of the Disclosure Document only if it is consistent with, or amended by, the document. Where the document amends earlier material in any material respect, the participant must have the document at least 48 hours before the subscription is accepted. Ordinary delivery with the subscription agreement is not enough once the earlier material has been materially changed.",
+      "citation": "CFTC Regulation 4.21(a)",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.disclosure.043",
+      "format": "mc",
+      "prompt": "A CTA must file the Disclosure Document for a new trading programme with NFA at least how long before it first intends to deliver the document to a prospective client?",
+      "options": [
+        "10 calendar days",
+        "14 calendar days",
+        "21 calendar days",
+        "30 calendar days"
+      ],
+      "answer": 2,
+      "explanation": "Regulation 4.36(d)(1) requires electronic filing with NFA not less than 21 calendar days before first intended delivery; Regulation 4.26(d) sets the same 21 days for a CPO, and later amendments are also filed within 21 days. Filing and review are not approval. Fourteen days belongs to NFA's voluntary pre-review of promotional material.",
+      "citation": "CFTC Regulation 4.36(d); NFA Compliance Rule 2-13(c)",
+      "difficulty": 1
+    },
+    {
+      "id": "reg.disclosure.044",
+      "format": "mc",
+      "prompt": "A CTA emails its Disclosure Document to a prospective client. Before the CTA may enter into the agreement to direct the client's account, it must:",
+      "options": [
+        "Wait 21 days after delivery",
+        "Obtain NFA's approval of the advisory agreement",
+        "Do nothing further, because electronic delivery replaces any acknowledgement",
+        "Obtain the client's signed and dated acknowledgement of receipt, or electronic evidence of receipt that uses a unique identifier to confirm the recipient"
+      ],
+      "answer": 3,
+      "explanation": "Regulation 4.31(b) bars a CTA from entering into the agreement until it receives the client's signed and dated acknowledgement that the Disclosure Document was received. Where delivery is electronic, receipt may be shown by electronic means using a unique identifier, and that evidence must be kept like the acknowledgement. NFA does not approve advisory agreements, and the 21 days is the filing lead time, not a waiting period after delivery.",
+      "citation": "CFTC Regulation 4.31(b)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.disclosure.045",
+      "format": "mc",
+      "prompt": "A client deposits $50,000 and agrees with a CTA that the account will be traded as a $100,000 account in the CTA's programme. Under NFA Compliance Rule 2-34, which statement is correct?",
+      "options": [
+        "The CTA must calculate the account's rate of return using the $50,000 of actual funds as the denominator",
+        "The written confirmation may be sent at any time within 30 days after trading begins",
+        "Before the first trade, the CTA must deliver to or receive from the client a written confirmation of the programme, the $100,000 nominal account size, and how additions, withdrawals and performance affect it",
+        "The CTA may not accept the account, because partially funded accounts are prohibited"
+      ],
+      "answer": 2,
+      "explanation": "Rule 2-34(b) requires a written confirmation of the programme, the agreed nominal account size and how cash additions, withdrawals and performance affect it, delivered or received before the first trade. A confirmation sent after trading has started is too late. Rate of return uses nominal account size as the denominator (Rule 2-34(a)), not actual funds, and partially funded accounts are permitted with these disclosures.",
+      "citation": "NFA Compliance Rule 2-34",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.disclosure.046",
+      "format": "tf",
+      "prompt": "A CPO that learns its Disclosure Document is materially inaccurate may keep using the uncorrected document with new prospects until the 21-day deadline for distributing the correction has passed.",
+      "answer": 1,
+      "explanation": "False. Regulation 4.26(c)(3) bars the CPO from using the document at all until the correction has been made. The 21 calendar days is the deadline for sending the correction to existing participants; previously solicited prospects must receive it before the CPO accepts their funds, and the amendment is filed with NFA within 21 days. The correction may be an amended document or a sticker on a hard copy.",
+      "citation": "CFTC Regulation 4.26(c)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.disclosure.047",
+      "format": "mc",
+      "prompt": "According to the Regulation 1.55 risk disclosure statement, which is true of funds a customer deposits with an FCM?",
+      "options": [
+        "They are commingled with other customers' funds, and the customer may be exposed to losses incurred by other customers if the FCM lacks the capital to cover them",
+        "They are held in a separate account for that customer's individual benefit",
+        "They are guaranteed by the clearing organisation if the FCM becomes insolvent",
+        "Any interest earned on them must be credited to the customer"
+      ],
+      "answer": 0,
+      "explanation": "The statement tells the customer that funds are not held in a separate account for the customer's individual benefit: FCMs commingle customer funds, so a customer may be exposed to other customers' losses if the FCM lacks capital to cover them. It also says funds are generally not guaranteed by a clearing organisation, and that the FCM may invest them in permitted instruments and keep the interest.",
+      "citation": "CFTC Regulation 1.55(b)",
+      "difficulty": 1
     }
   ]
 }

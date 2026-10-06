@@ -478,6 +478,144 @@
       "explanation": "False. CEA Section 1a(11) defines a CPO by reference to trading in any commodity for future delivery, with no restriction to U.S. contract markets. The pool's operator must register unless a specific exemption is claimed.",
       "citation": "CEA Section 1a(11)",
       "difficulty": 2
+    },
+    {
+      "id": "reg.registration.044",
+      "format": "mc",
+      "prompt": "An associated person resigns from FCM Alpha. Within what period after the termination must Alpha file a Form 8-T notice with NFA?",
+      "options": [
+        "Within 10 days",
+        "Within 20 days",
+        "Within 30 days",
+        "Within 60 days"
+      ],
+      "answer": 2,
+      "explanation": "The sponsor must file the Form 8-T within 30 days after the association ends, and must give the departing individual a copy (Regulation 3.31(c); NFA Registration Rule 214). Sixty days is a different number: it is the window within which the AP can move to a new sponsor and receive a temporary licence on the new sponsor's filing.",
+      "citation": "CFTC Regulation 3.31(c); NFA Registration Rule 214",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.registration.045",
+      "format": "mc",
+      "prompt": "An AP's registration ended when she left Firm X. Forty-five days later Firm Y hires her and files a Form 8-R on her behalf. She has passed the Series 3, her registration was never suspended or revoked, and no proceedings are pending against her. Which statement is correct?",
+      "options": [
+        "She may not solicit anyone until NFA completes a new fitness review and grants full registration",
+        "NFA grants her a temporary licence on Firm Y's filing, and she may act as Firm Y's AP while the application is processed",
+        "Her registration with Firm X transfers automatically, so Firm Y need not file anything",
+        "She must retake the Series 3 because her registration has lapsed"
+      ],
+      "answer": 1,
+      "explanation": "Where an AP's registration terminated no more than 60 days before the new sponsor files Form 8-R, NFA grants a temporary licence on that filing (Regulation 3.12(d)(1); NFA Registration Rule 301(a)(2)), so she can work immediately. Registration does not carry over: it ends with the last sponsorship, and the new sponsor must file. A Series 3 retake is triggered by two years out of the industry, not 45 days.",
+      "citation": "CFTC Regulation 3.12(d); NFA Registration Rule 301",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.registration.046",
+      "format": "tf",
+      "prompt": "A firm applying for registration as an introducing broker can be refused registration because one of its principals is subject to a statutory disqualification, even though the firm itself has a clean record.",
+      "answer": 0,
+      "explanation": "True. CEA Section 8a(2)(H) allows the Commission to refuse a firm's registration where refusal of the registration of any of its principals would be warranted on a listed ground. Principals include officers, directors and owners of 10% or more, which is why each individual principal files a Form 8-R with fingerprints and goes through the same fitness review as an AP.",
+      "citation": "CEA Section 8a(2); CFTC Regulation 3.1(a)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.registration.047",
+      "format": "mc",
+      "prompt": "A CTA that directs clients' accounts is required to be registered, but its NFA membership has been suspended, and no exemption from NFA's prohibition has been granted. The CTA continues to place orders for its clients through a Member FCM. If the FCM accepts the orders, it:",
+      "options": [
+        "Has done nothing wrong, because the CTA remains registered with the CFTC",
+        "Has done nothing wrong once each client signs a letter of direction",
+        "Must transfer the accounts to another FCM within 30 days",
+        "Violates NFA Bylaw 1101, which bars Members from handling business for a suspended Member as well as for a non-Member required to be registered"
+      ],
+      "answer": 3,
+      "explanation": "Bylaw 1101 forbids a Member to carry an account, accept an order or handle a transaction for a non-Member, or a suspended Member, that is required to be registered as an FCM, IB, CPO or CTA. CFTC registration does not cure it: the rule turns on NFA membership. The violation is the FCM's own, which is why Members check status on BASIC before doing business.",
+      "citation": "NFA Bylaw 1101",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.registration.048",
+      "format": "mc",
+      "prompt": "Which of these individuals is a principal of a corporate introducing broker, and so must file a Form 8-R even though the person never solicits a customer?",
+      "options": [
+        "The firm's chief financial officer",
+        "A clerk who mails account forms to prospects at an AP's request",
+        "The outside accountant who audits the firm's books",
+        "A shareholder who owns 5% of the firm's voting stock, holds no office and has no control over the firm"
+      ],
+      "answer": 0,
+      "explanation": "For a corporation, principals include every director, the president, the chief executive, chief operating, chief financial and chief compliance officers, anyone in charge of a regulated business unit, and anyone owning 10% or more of a class of voting stock (Regulation 3.1(a)). A 5% shareholder with no office or control falls below the threshold, and clerical staff and outside professionals are neither principals nor APs.",
+      "citation": "CFTC Regulation 3.1(a)",
+      "difficulty": 1
+    },
+    {
+      "id": "reg.registration.049",
+      "format": "mc",
+      "prompt": "Over the past 12 months an advisor, which does not hold itself out generally to the public as a CTA, has given commodity trading advice for pay to 14 individuals and also to the spouses of three of them. Each of those spouses shares a principal residence with the client. The advisor:",
+      "options": [
+        "Must register as a CTA, because it has advised 17 persons",
+        "Must register as a CPO, because it advises more than one member of a household",
+        "Is exempt from CTA registration, because a client and a spouse sharing the client's principal residence count as a single person, leaving 14 persons",
+        "Is exempt only after it files a notice of exemption with NFA"
+      ],
+      "answer": 2,
+      "explanation": "Regulation 4.14(a)(10) exempts an advisor that has advised not more than 15 persons in the preceding 12 months and does not hold itself out generally to the public. For the count, a natural person and a spouse or relative sharing the same principal residence are one person, so 17 individuals here are 14 persons. The exemption is self-executing; nothing is filed. Advising several household members does not create a pool.",
+      "citation": "CFTC Regulation 4.14(a)(10)",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.registration.050",
+      "format": "mc",
+      "prompt": "A registered introducing broker appoints a new chief compliance officer, who thereby becomes a principal of the firm. Under NFA Registration Rules, within what period must the firm file the new principal's Form 8-R?",
+      "options": [
+        "Within 10 days",
+        "Within 20 days",
+        "Within 30 days",
+        "At the next annual membership renewal"
+      ],
+      "answer": 1,
+      "explanation": "NFA Registration Rule 208(a)(2) requires the registrant to file a Form 8-R for an individual new principal, with the fee and fingerprints unless an exemption applies, within 20 days after the person becomes a principal. The chief compliance officer is a principal under Regulation 3.1(a). Thirty days is the deadline for the opposite event: a Form 8-T when a principal's affiliation ends (Rule 214). Nothing waits for the annual renewal.",
+      "citation": "NFA Registration Rule 208; CFTC Regulation 3.1(a)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.registration.051",
+      "format": "tf",
+      "prompt": "An FCM that has guaranteed an introducing broker may end the guarantee agreement without showing cause, provided it gives written notice at least 30 days before the termination date.",
+      "answer": 0,
+      "explanation": "True. Regulation 1.10(j)(6) allows termination by mutual written consent, by either party for good cause, or by either party on at least 30 days' written notice to the other party, the CFTC and the designated self-regulatory organisations. Termination does not release the FCM from liability for the IB's acts during the term, and the IB must stop doing business as an IB unless it files a new guarantee agreement or the financial reports needed to stand on its own capital as an independent IB.",
+      "citation": "CFTC Regulation 1.10(j)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.registration.052",
+      "format": "mc",
+      "prompt": "An AP of an introducing broker also starts soliciting discretionary accounts for an unaffiliated CTA. The CTA files a Form 8-R for her, and she becomes registered as its AP as well. Which statement is correct?",
+      "options": [
+        "Only the introducing broker supervises her, because it was her first sponsor",
+        "She must give up her registration with the introducing broker, because an AP may have only one sponsor",
+        "NFA supervises her directly while she has more than one sponsor",
+        "Each sponsor must supervise her, and the two are jointly and severally liable for her conduct toward customers they have in common"
+      ],
+      "answer": 3,
+      "explanation": "An AP may be registered with more than one sponsor when the new sponsor files a Form 8-R (Regulation 3.12(f); NFA Registration Rule 207). Each sponsor is responsible for supervising the AP and is jointly and severally liable for her solicitation of customers common to it and the other sponsor. Supervision is never handed to NFA, and an earlier sponsor does not take over sole responsibility.",
+      "citation": "CFTC Regulation 3.12(f); NFA Registration Rule 207",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.registration.053",
+      "format": "mc",
+      "prompt": "Which statement correctly describes how an introducing broker handles the accounts of the customers it introduces?",
+      "options": [
+        "It opens each account with a carrying FCM on a fully disclosed basis, and may not itself carry customer accounts, proprietary accounts or foreign futures accounts",
+        "It may carry the accounts on its own books once it meets the $45,000 capital requirement",
+        "It carries domestic futures accounts itself but must introduce foreign futures accounts to an FCM",
+        "It may choose between carrying the accounts and introducing them, provided it tells the customer which it does"
+      ],
+      "answer": 0,
+      "explanation": "Regulation 1.57 requires an IB to open and carry every customer account with a carrying FCM on a fully disclosed basis (with its guarantor FCM, if it is guaranteed), and forbids it to carry proprietary accounts or accounts in foreign futures. Capital does not change this: carrying accounts and holding customer funds is FCM business, which needs FCM registration.",
+      "citation": "CFTC Regulation 1.57",
+      "difficulty": 1
     }
   ]
 }

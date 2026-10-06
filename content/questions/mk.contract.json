@@ -601,6 +601,198 @@
       "explanation": "Options on futures expire in the month preceding the futures delivery month so that any resulting futures position exists before the delivery process begins.",
       "citation": "Exchange options rules",
       "difficulty": 3
+    },
+    {
+      "id": "mk.contract.043",
+      "format": "mc",
+      "prompt": "November soybeans are quoted at 1187'6. The value of one 5,000 bushel contract is:",
+      "options": [
+        "$59,380.00",
+        "$59,387.50",
+        "$59,350.00",
+        "$593,875.00"
+      ],
+      "answer": 1,
+      "explanation": "The digit after the apostrophe is in eighths of a cent, so '6 is 6/8, or three quarters of a cent. 1187'6 is 1187.75 cents, or $11.8775 per bushel, and 5,000 x $11.8775 = $59,387.50. Reading '6 as six tenths of a cent gives $59,380.00, and ignoring the fraction gives $59,350.00.",
+      "citation": "CBOT contract specifications",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.044",
+      "format": "mc",
+      "prompt": "A trader is long 2 heating oil futures contracts of 42,000 gallons each, bought at $2.4850 per gallon. The position is closed at $2.4312. The result is:",
+      "options": [
+        "A $2,259.60 loss",
+        "A $4,519.20 gain",
+        "A $451.92 loss",
+        "A $4,519.20 loss"
+      ],
+      "answer": 3,
+      "explanation": "The price fell $0.0538 per gallon. 42,000 gallons x $0.0538 = $2,259.60 per contract, or 538 ticks at $4.20, and two contracts make $4,519.20. A falling price is a loss to a long. $2,259.60 is the result on one contract only.",
+      "citation": "NYMEX contract specifications",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.contract.045",
+      "format": "mc",
+      "prompt": "A trader sells 3 gold futures contracts of 100 troy ounces each at $2,412.50 per ounce and buys them back at $2,397.80. The result is:",
+      "options": [
+        "A $4,410 gain",
+        "A $4,410 loss",
+        "A $1,470 gain",
+        "A $44,100 gain"
+      ],
+      "answer": 0,
+      "explanation": "The price fell $14.70 per ounce. 100 ounces x $14.70 = $1,470 per contract, and three contracts make $4,410. The short sold high and bought back lower, so the result is a gain. $1,470 is the figure for one contract.",
+      "citation": "COMEX contract specifications",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.046",
+      "format": "mc",
+      "prompt": "A short delivers a grade of corn that the exchange lists at a 3-cent discount to the basis grade. The settlement price on the day the notice was issued is $4.40 per bushel. For one 5,000 bushel contract, the long pays:",
+      "options": [
+        "$22,000",
+        "$22,150",
+        "$21,850",
+        "$21,700"
+      ],
+      "answer": 2,
+      "explanation": "The invoice price is the settlement price adjusted by the exchange-set premium or discount for the grade delivered. A lesser grade is invoiced at a discount: $4.40 - $0.03 = $4.37, and 5,000 x $4.37 = $21,850. $22,000 ignores the discount, and $22,150 adds it as though it were a premium.",
+      "citation": "Exchange delivery rules",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.contract.047",
+      "format": "tf",
+      "prompt": "An exchange for physical may be arranged between two traders who hold only futures positions and no position in the cash commodity.",
+      "answer": 1,
+      "explanation": "False. An EFP is the exchange of a cash position for a futures position, and it is permitted off the order book only because each side has a genuine cash position: one party delivers the cash commodity and the futures positions change hands with it. Two traders holding futures alone have no cash leg to exchange.",
+      "citation": "Exchange rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.048",
+      "format": "mc",
+      "prompt": "Euro FX futures, covering 125,000 euros, are quoted at 1.0850. The value of one contract is:",
+      "options": [
+        "$135,625.00",
+        "$115,207.37",
+        "$13,562.50",
+        "$125,000.00"
+      ],
+      "answer": 0,
+      "explanation": "Currency futures are quoted in US dollars per unit of the foreign currency, so 1.0850 means $1.0850 per euro and 125,000 x $1.0850 = $135,625.00. Dividing by the quote, which gives $115,207.37, treats it as euros per dollar, the reverse of the futures convention.",
+      "citation": "CME contract specifications",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.049",
+      "format": "mc",
+      "prompt": "Which of the following is NOT a delivery month for corn futures?",
+      "options": [
+        "March",
+        "May",
+        "August",
+        "December"
+      ],
+      "answer": 2,
+      "explanation": "Corn lists only March, May, July, September and December, months set by the growing season. August is not among them. Not every commodity lists every month: crude oil, by contrast, lists all twelve.",
+      "citation": "CBOT contract specifications",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.contract.050",
+      "format": "mc",
+      "prompt": "A trader sells 2 ten-year Treasury note futures contracts at 113-10 and buys them back at 112-26. The result is:",
+      "options": [
+        "A $1,000 loss",
+        "A $1,680 gain",
+        "A $1,000 gain",
+        "A $500 gain"
+      ],
+      "answer": 2,
+      "explanation": "Treasury futures are quoted in points and 32nds. 113-10 is 113 10/32 and 112-26 is 112 26/32, a fall of 16/32, or half a point. A point is $1,000 on $100,000 face, so half a point is $500 per contract and $1,000 on two. The short gains as the price falls. Reading the quotes as decimals (113.10 - 112.26 = 0.84 point) gives the wrong $1,680.",
+      "citation": "CBOT contract specifications",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.contract.051",
+      "format": "mc",
+      "prompt": "A trader buys one natural gas futures contract of 10,000 MMBtu at $3.215 and sells it at $3.287. The result is:",
+      "options": [
+        "A $72 gain",
+        "A $720 gain",
+        "A $7,200 gain",
+        "A $720 loss"
+      ],
+      "answer": 1,
+      "explanation": "The price rose $0.072 per MMBtu. 10,000 x $0.072 = $720, which is also 72 ticks of $0.001 at $10.00 each. The long bought low and sold high, so it is a gain.",
+      "citation": "NYMEX contract specifications",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.052",
+      "format": "mc",
+      "prompt": "On an exchange that permits it, a long who receives a delivery notice and does not want the commodity may:",
+      "options": [
+        "Return the notice to the short, who must then deliver to the newest long instead",
+        "Refuse the notice at no cost, because taking delivery is optional for the long",
+        "Demand cash settlement at that day's settlement price",
+        "Retender: sell futures and pass the notice on to another long, at a cost"
+      ],
+      "answer": 3,
+      "explanation": "Retendering lets an assigned long sell futures and pass the notice on, where the exchange's rules allow it, and it carries a cost. Delivery is an obligation once the notice is assigned, so the long cannot simply refuse it, and a physically delivered contract offers no cash-settlement alternative.",
+      "citation": "Exchange delivery rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.053",
+      "format": "tf",
+      "prompt": "A corn futures price could correctly be quoted as 455'3, meaning 455 and 3/8 cents per bushel.",
+      "answer": 1,
+      "explanation": "False. The fraction after the apostrophe is in eighths, but the minimum tick is a quarter cent, so the final digit can only be 0, 2, 4 or 6. 455'3 would be a price between ticks, which the contract cannot trade at.",
+      "citation": "CBOT contract specifications",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.054",
+      "format": "mc",
+      "prompt": "Crude oil futures are trading at $72.48 per barrel. The total value of 5 contracts of 1,000 barrels each is:",
+      "options": [
+        "$362,400",
+        "$72,480",
+        "$36,240",
+        "$3,624,000"
+      ],
+      "answer": 0,
+      "explanation": "Contract value is contract size times price: 1,000 x $72.48 = $72,480 per contract, and five contracts are $362,400. $72,480 is the value of a single contract.",
+      "citation": "NYMEX contract specifications",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.contract.055",
+      "format": "mc",
+      "prompt": "Which of the following futures contracts is settled in cash rather than by physical delivery?",
+      "options": [
+        "Live cattle",
+        "Soybeans",
+        "Gold",
+        "Feeder cattle"
+      ],
+      "answer": 3,
+      "explanation": "Feeder cattle settle in cash against an index, like stock index and three-month SOFR futures, so there is no delivery notice. Live cattle, despite the similar name, is physically delivered, as are soybeans and gold.",
+      "citation": "CME contract specifications",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.contract.056",
+      "format": "tf",
+      "prompt": "After first notice day has passed, a long in that contract month may still close the position by selling the contract before last trading day, though it risks being assigned a delivery notice until it does.",
+      "answer": 0,
+      "explanation": "True. First notice day starts the notice process; it does not stop trading. The contract trades until last trading day, so a long can still offset, but every day it holds the position after first notice day it may be assigned a notice. That is why a long who wants no delivery should be out before first notice day.",
+      "citation": "Exchange delivery rules",
+      "difficulty": 3
     }
   ]
 }

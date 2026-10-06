@@ -436,6 +436,60 @@
       "explanation": "True. Regulation 4.22(d)(1) requires the Annual Report's financial statements to be presented and computed in accordance with U.S. GAAP consistently applied and certified by an independent public accountant. Net asset value is likewise determined under GAAP.",
       "citation": "CFTC Regulation 4.22(d)(1)",
       "difficulty": 2
+    },
+    {
+      "id": "reg.cpo-cta.039",
+      "format": "mc",
+      "prompt": "A registered CPO operates a pool with a calendar fiscal year whose net assets were $2,000,000 on January 1. The account statement for May must be distributed to participants no later than:",
+      "options": [
+        "15 calendar days after the end of May",
+        "45 calendar days after the end of May",
+        "30 calendar days after the end of May",
+        "The end of the second quarter, with the quarterly statement"
+      ],
+      "answer": 2,
+      "explanation": "Regulation 4.22(a) requires each Account Statement to be distributed within 30 calendar days after the last date of the reporting period. Because the pool had more than $500,000 at the start of the fiscal year, 4.22(b) makes the reporting period monthly, so May cannot be folded into a quarterly statement.",
+      "citation": "CFTC Regulation 4.22(a) and (b)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.cpo-cta.040",
+      "format": "mc",
+      "prompt": "An operator that has filed a notice claiming the de minimis CPO exemption, Regulation 4.13(a)(3), must give each prospective participant, no later than the time it delivers the subscription agreement:",
+      "options": [
+        "A Disclosure Document filed with and accepted by NFA",
+        "A written statement that it is exempt from CPO registration and so need not deliver a Disclosure Document or a certified annual report, with a description of the criteria it relies on",
+        "A copy of the pool's most recent certified annual report",
+        "Nothing, because an exempt operator owes participants no written disclosure"
+      ],
+      "answer": 1,
+      "explanation": "Regulation 4.13(a)(7) makes the exemption conditional on the operator telling each prospective participant in writing that it is exempt and therefore, unlike a registered CPO, is not required to deliver a Disclosure Document or a certified annual report, and describing the criteria under which it qualifies. Exemption removes the Disclosure Document, not the duty to explain its absence.",
+      "citation": "CFTC Regulation 4.13(a)(7)",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.cpo-cta.041",
+      "format": "tf",
+      "prompt": "An operator exempt from CPO registration under Regulation 4.13 has no recordkeeping obligation, because only registered operators must keep books and records.",
+      "answer": 1,
+      "explanation": "False. Regulation 4.13(c)(1) requires an exempt operator to keep all books and records prepared in connection with its pool activities for five years from preparation, readily accessible for the first two, and to answer CFTC special calls showing it still qualifies. The exemption relieves registration, not recordkeeping.",
+      "citation": "CFTC Regulation 4.13(c)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.cpo-cta.042",
+      "format": "mc",
+      "prompt": "A registered CPO operates a pool with net assets of $50,000,000 that trades futures directly, is offered only to qualified eligible persons, and has claimed relief under Regulation 4.7. Its periodic statements to participants must be distributed at least:",
+      "options": [
+        "Monthly, within 30 calendar days, because net assets exceed $500,000",
+        "Annually, with the annual report and nothing more",
+        "Semi-annually, within 45 calendar days after each half-year",
+        "Quarterly, within 30 calendar days after the end of each quarter"
+      ],
+      "answer": 3,
+      "explanation": "Regulation 4.7(b)(3) replaces the 4.22 monthly-or-quarterly schedule with a statement at least quarterly, distributed within 30 calendar days after the period end. The $500,000 monthly threshold is the rule for ordinary pools and does not apply to a 4.7 pool. Relief reduces the reporting; it does not remove periodic statements.",
+      "citation": "CFTC Regulation 4.7(b)(3)",
+      "difficulty": 3
     }
   ]
 }

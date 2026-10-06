@@ -733,6 +733,114 @@
       "explanation": "True. Section 6c(a) of the Act authorises the Commission, whenever it appears that any person has engaged or is about to engage in a violation of the Act or its rules, to bring an action in the proper United States district court to enjoin the conduct or enforce compliance. The Commission may seek civil penalties, restitution and disgorgement in that action. Referral to the Attorney General arises only if a penalty imposed by the court goes unpaid.",
       "citation": "CEA Section 6c(a)",
       "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.059",
+      "format": "mc",
+      "prompt": "A customer places a market order to buy five crude oil futures. Instead of sending it to the exchange, the AP fills it by selling to the customer from the firm's own account at the price then trading on the exchange. The customer pays no more than the market price. This is:",
+      "options": [
+        "Permitted, because the customer suffered no loss",
+        "Front-running, because the firm traded before the customer",
+        "Bucketing, because the order was not executed competitively on the exchange",
+        "A permitted cross trade, because the price matched the exchange price"
+      ],
+      "answer": 2,
+      "explanation": "Bucketing is taking the other side of a customer's order instead of executing it on or subject to the rules of the exchange. The offence is the non-competitive execution, so it is complete even when the customer receives the market price. Front-running is trading ahead of a customer's order, not filling it from the firm's own account.",
+      "citation": "NFA Compliance Rule 2-2(b); CEA Section 4b",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.060",
+      "format": "mc",
+      "prompt": "A firm's proprietary trading desk, which has no access to customer order information, buys gold futures moments before a large customer buy order from one of the firm's branch offices reaches the market. Under NFA's guidance on trading ahead of customer orders:",
+      "options": [
+        "The firm is not held accountable, because the desk did not know and should not reasonably have known of the customer order",
+        "The firm has violated Rule 2-4, because any proprietary trade placed ahead of a customer order is a violation",
+        "The firm must cancel its own trade and give that fill to the customer",
+        "The firm has bucketed the customer's order"
+      ],
+      "answer": 0,
+      "explanation": "Interpretive Notice 9041 treats knowingly trading ahead of a customer order as a Rule 2-4 violation and requires due care, but a Member exercises due care if it did not know and should not reasonably have known of the order. The notice gives this very example: proprietary orders from a trading department with no access to customer order information. Trading ahead turns on knowledge, not on the sequence of fills alone.",
+      "citation": "NFA Compliance Rule 2-4; NFA Interpretive Notice 9041",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.061",
+      "format": "tf",
+      "prompt": "A branch office of an FCM may hold itself out to the public under a trade name of its own that differs from the FCM's name.",
+      "answer": 1,
+      "explanation": "False. Regulation 166.4 requires each branch office of a registrant to use the name of the firm of which it is a branch for all purposes and to hold itself out to the public under that name. The same rule makes the acts and omissions of anyone acting for the branch, within the scope of that role, the acts of the registrant as well.",
+      "citation": "CFTC Regulation 166.4",
+      "difficulty": 1
+    },
+    {
+      "id": "reg.conduct.062",
+      "format": "mc",
+      "prompt": "Which of these statements may an AP properly make to a prospective customer?",
+      "options": [
+        "'NFA has reviewed our trading programme and approved it.'",
+        "'Our firm is a Member of NFA.'",
+        "'Because we are registered with the CFTC, the Commission has vetted our trading ability.'",
+        "'NFA membership means your account is protected against loss.'"
+      ],
+      "answer": 1,
+      "explanation": "Rule 2-22 forbids representing or implying that NFA or any federal or state regulator has sponsored, recommended or approved a Member or passed on its abilities, but it expressly allows a Member to state the fact of its membership, provided the effect of membership is not misrepresented. Each of the other statements claims an approval or a protection that membership and registration do not confer.",
+      "citation": "NFA Compliance Rule 2-22",
+      "difficulty": 1
+    },
+    {
+      "id": "reg.conduct.063",
+      "format": "mc",
+      "prompt": "An AP of one FCM wants to open a personal futures account at a different FCM. Under the CFTC's trading standards, he may do so only if:",
+      "options": [
+        "NFA approves the account in writing before it opens",
+        "He first gives up his registration with his own FCM",
+        "A person designated by his own FCM authorises the account in writing, and copies of its statements and order records are sent regularly to his own FCM",
+        "The account trades only contracts that his own FCM does not offer"
+      ],
+      "answer": 2,
+      "explanation": "Regulation 155.3(d) lets an affiliated person of an FCM, a term that covers its APs and employees, hold an account at another FCM only with written authorisation from the person his own FCM has designated to surveil such accounts, and only if copies of all statements and order records for the account are sent regularly to his own FCM. The point is surveillance: his firm must be able to see whether he trades ahead of its customers.",
+      "citation": "CFTC Regulation 155.3(c) and (d)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.conduct.064",
+      "format": "mc",
+      "prompt": "An Associate passed the NFA Branch Manager Examination and managed a branch office for several years. He then left the industry and was not registered in any capacity for three years. A Member now wants him to manage a branch office. Under NFA Compliance Rule 2-7:",
+      "options": [
+        "He must take and pass the Branch Manager Examination again, because he was unregistered for more than two years",
+        "He may resume at once, because the examination never has to be retaken once passed",
+        "He must retake the examination only if he was unregistered for more than five years",
+        "He may resume once he has served six months as an AP under supervision"
+      ],
+      "answer": 0,
+      "explanation": "Rule 2-7(a)(1) excuses a former branch manager from retaking the Branch Manager Examination unless, after acting as a branch manager, he was not registered in any capacity for more than two years. Three years unregistered crosses that line, so he must pass the examination again before he can manage a branch.",
+      "citation": "NFA Compliance Rule 2-7(a)",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.conduct.065",
+      "format": "tf",
+      "prompt": "A wash trade violates the Commodity Exchange Act only if another market participant suffers a loss as a result.",
+      "answer": 1,
+      "explanation": "False. Section 4c(a) makes it unlawful to offer to enter into, enter into or confirm a transaction that is, or is commonly known to the trade as, a wash sale. The offence is the absence of a genuine change in beneficial ownership; loss to anyone is not an element, and the false appearance of trading volume is itself what the statute targets.",
+      "citation": "CEA Section 4c(a)",
+      "difficulty": 1
+    },
+    {
+      "id": "reg.conduct.066",
+      "format": "mc",
+      "prompt": "An FCM executes exchange trades for a customer who is subject to a CFTC order prohibiting him from trading on any contract market. Under NFA Compliance Rule 2-2, the FCM has violated NFA rules unless:",
+      "options": [
+        "The customer's trades were profitable",
+        "The customer signed a new risk disclosure acknowledgment before trading",
+        "The orders came through an IB rather than directly from the customer",
+        "It did not know or have reason to know of the prohibition"
+      ],
+      "answer": 3,
+      "explanation": "Rule 2-2(g) forbids a Member or Associate to effect a transaction on a contract market for a customer who is subject to a CFTC trading prohibition, unless the Member or Associate did not know or have reason to know of the prohibition. Profit, fresh paperwork and the route the order took are irrelevant; lack of knowledge is the only defence the rule recognises.",
+      "citation": "NFA Compliance Rule 2-2(g)",
+      "difficulty": 1
     }
   ]
 }

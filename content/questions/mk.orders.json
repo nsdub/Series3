@@ -967,6 +967,222 @@
       "explanation": "Chartists use the record of past prices to identify the direction of a major trend, to spot the point at which a trend reverses, and in some cases to estimate how far a move may carry, which is a price objective. Carryover, the stock remaining at the end of a marketing year, is a supply figure and belongs to fundamental analysis.",
       "citation": "Technical analysis conventions",
       "difficulty": 1
+    },
+    {
+      "id": "mk.orders.069",
+      "format": "mc",
+      "prompt": "With July soybeans at $11.90, a customer enters 'sell 1 July soybeans $11.80 stop, $11.75 limit.' A trade prints at $11.80, the very next trade is at $11.70, and the market does not trade at $11.75 or higher for the rest of the session. The order:",
+      "options": [
+        "Was never elected, because the market gapped through the stop",
+        "Was elected but remains unfilled, because the limit forbids selling below $11.75",
+        "Was filled at $11.70",
+        "Was filled at $11.80, the stop price"
+      ],
+      "answer": 1,
+      "explanation": "The trade at $11.80 elects the stop, but a stop-limit becomes a limit order, here to sell at $11.75 or better. No trade occurred at $11.75 or above after election, so there is no fill. An ordinary sell stop would have become a market order and filled around $11.70; the stop-limit trades that bad fill for the risk of no fill at all.",
+      "citation": "Exchange order types",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.orders.070",
+      "format": "mc",
+      "prompt": "A trader is short gold at $2,350, and gold now trades at $2,320. The trader wants to take profits if gold falls to $2,280, at that price or better. The appropriate order is:",
+      "options": [
+        "A sell limit at $2,280",
+        "A buy stop at $2,280",
+        "A buy limit at $2,280",
+        "A sell stop at $2,280"
+      ],
+      "answer": 2,
+      "explanation": "Closing a short means buying, and buying at a lower price than the market is a buy limit, placed below the market. A buy stop belongs above the market, where it protects a short against a rise; placed at $2,280 it would be on the wrong side. Either sell order would add to the short rather than close it.",
+      "citation": "Exchange order types",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.071",
+      "format": "mc",
+      "prompt": "With December corn at $4.52, a customer enters a buy market-if-touched order at $4.40. Corn falls and trades at $4.40. The order:",
+      "options": [
+        "Becomes a market order and is filled at the best price then available, which may be above or below $4.40",
+        "Is filled at $4.40 or better, or not at all",
+        "Becomes a limit order at $4.40",
+        "Is not activated unless the market trades above $4.40"
+      ],
+      "answer": 0,
+      "explanation": "A buy MIT rests below the market and becomes a market order once the price is touched. Like any market order it fills at the prevailing price, which need not be exactly $4.40. 'At $4.40 or better, or not at all' describes a buy limit, which guarantees the price but not the fill.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.072",
+      "format": "tf",
+      "prompt": "A buy limit order is certain to be filled if the market trades at the limit price.",
+      "answer": 1,
+      "explanation": "False. Other orders may be ahead in the queue at that price and absorb all the volume traded there. A limit order is assured of a fill only when the market trades through the limit, below it for a buy limit. A limit guarantees price, never execution.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.073",
+      "format": "mc",
+      "prompt": "A customer long crude oil enters a sell stop close only order at $78.00. During the session crude trades as low as $77.40, but the closing range is $78.20 to $78.45. The order:",
+      "options": [
+        "Was elected at midday and filled near $77.40",
+        "Was elected at midday and filled at exactly $78.00",
+        "Was elected at the close and filled within the closing range",
+        "Was not elected, because only prices in the closing range can elect it"
+      ],
+      "answer": 3,
+      "explanation": "A stop close only order can be elected only by prices in the closing range, so an intraday spike through the stop does not trigger it. The closing range stayed above $78.00, so the order was never elected. An ordinary sell stop would have been elected when crude traded through $78.00 at midday.",
+      "citation": "Exchange order types",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.orders.074",
+      "format": "mc",
+      "prompt": "Prices are falling while open interest is rising. A technical analyst reads this as:",
+      "options": [
+        "Long liquidation, a technically weak decline",
+        "Short covering, a technically weak advance",
+        "New short selling, a technically strong downtrend",
+        "New buying, a technically strong uptrend"
+      ],
+      "answer": 2,
+      "explanation": "Rising open interest means new positions are being opened, and with prices falling the aggressive side is new sellers, so the downtrend is read as strong. Long liquidation would reduce open interest, which is the weak-decline case. Price direction plus open-interest direction gives the reading.",
+      "citation": "Technical analysis",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.075",
+      "format": "tf",
+      "prompt": "A short-term moving average crossing above a long-term moving average is conventionally read as a buy signal.",
+      "answer": 0,
+      "explanation": "True. The crossover shows recent prices rising faster than the longer trend, and is the conventional buy signal. Moving averages lag price by construction, so the signal confirms a move already under way rather than anticipating it.",
+      "citation": "Technical analysis",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.076",
+      "format": "mc",
+      "prompt": "The central bank raises short-term interest rates sharply while long-term rates change little. The yield curve is most likely to:",
+      "options": [
+        "Flatten, or invert if short rates rise above long rates",
+        "Steepen, with long rates further above short rates",
+        "Shift upward by the same amount at every maturity",
+        "Stay the same, because monetary policy acts on long rates"
+      ],
+      "answer": 0,
+      "explanation": "Monetary policy acts most directly on the short end. Raising short rates with long rates unchanged narrows the gap between them, which flattens the curve, and if short rates end up above long rates the curve is inverted. Steepening would need long rates to rise relative to short rates.",
+      "citation": "Interest rate analysis conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.077",
+      "format": "mc",
+      "prompt": "Wheat trades at $6.25. A trader with no position wants to go short if wheat rallies to $6.40 and wants to be sure of a fill once $6.40 trades, even if the fill is slightly below that price. The appropriate order is:",
+      "options": [
+        "A sell limit at $6.40",
+        "A sell stop at $6.40",
+        "A sell market-if-touched order at $6.40",
+        "A buy stop at $6.40"
+      ],
+      "answer": 2,
+      "explanation": "A sell MIT rests above the market and becomes a market order when $6.40 trades, so a fill is assured but the price is not. A sell limit at $6.40 would refuse any price below $6.40 and might not fill at all. A sell stop belongs below the market, and a buy stop would establish a long, not a short.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.078",
+      "format": "mc",
+      "prompt": "Soybeans are trading at $11.50. Which of the following orders is placed on the wrong side of the market?",
+      "options": [
+        "A sell stop at $11.40",
+        "A buy stop at $11.40",
+        "A buy limit at $11.40",
+        "A sell market-if-touched order at $11.60"
+      ],
+      "answer": 1,
+      "explanation": "A buy stop belongs above the market, where it protects a short or enters a long on a breakout; at $11.40 it is below the market. Sell stops rest below the market, buy limits below, and sell MIT orders above, so the other three are correctly placed.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.079",
+      "format": "tf",
+      "prompt": "An immediate-or-cancel order that can be only partly filled at once is cancelled in its entirety.",
+      "answer": 1,
+      "explanation": "False. An IOC order fills whatever quantity can be filled immediately and cancels only the unfilled remainder. Cancelling the whole order unless it can be filled completely at once is the fill-or-kill instruction.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.080",
+      "format": "mc",
+      "prompt": "A trader long crude oil at $78 enters a sell limit at $82 and a sell stop at $75 as a one-cancels-the-other order. Crude rallies and the $82 limit is filled. The $75 stop:",
+      "options": [
+        "Remains working until the end of the session",
+        "Becomes a buy stop at $75",
+        "Is cancelled automatically",
+        "Is converted to a market order"
+      ],
+      "answer": 2,
+      "explanation": "An OCO links two orders so that executing one cancels the other. The profit-taking limit and the protective stop are the classic pair: once the position is closed at $82, the stop is no longer needed and is cancelled. Left working, it could open an unintended short position.",
+      "citation": "Exchange order types",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.081",
+      "format": "mc",
+      "prompt": "A customer enters a spread order to buy July corn and sell December corn at 10 cents July over. Which of the following executions satisfies the order?",
+      "options": [
+        "Buy July at $4.66, sell December at $4.55",
+        "Buy July at $4.70, sell December at $4.58",
+        "Buy July at $4.55, sell December at $4.40",
+        "Buy July at $4.62, sell December at $4.54"
+      ],
+      "answer": 3,
+      "explanation": "A spread order is priced as the difference between the legs. The customer is buying July and selling December, so paying a smaller July premium is better: 8 cents over satisfies an order at 10 over. The other executions put July at 11, 12 and 15 cents over, each a worse price than the customer authorised.",
+      "citation": "Exchange order types",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.orders.082",
+      "format": "mc",
+      "prompt": "Soybeans have traded sideways between $11.80 and $12.20 for six weeks, then close decisively at $12.45. A chartist reads the close at $12.45 as:",
+      "options": [
+        "A breakout from a congestion area, signalling the start of an upward move",
+        "Completion of a head-and-shoulders top",
+        "A double bottom, signalling a decline",
+        "Of no significance, since a sideways range carries no information"
+      ],
+      "answer": 0,
+      "explanation": "A band of sideways trading with no clear trend is a congestion area, and its edges act as support and resistance. A decisive break out of the area is read as the start of a move in the direction of the break, here upward. A head-and-shoulders top is a bearish pattern completed by a break below the neckline, not a break above resistance.",
+      "citation": "Technical analysis",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.orders.083",
+      "format": "mc",
+      "prompt": "The USDA's Prospective Plantings report provides:",
+      "options": [
+        "Weekly petroleum inventories",
+        "Farmers' intended acreage for the coming season",
+        "The number of cattle in feedlots",
+        "Interest rate projections"
+      ],
+      "answer": 1,
+      "explanation": "Prospective Plantings surveys farmers on the acreage they intend to plant, an early supply estimate that moves grain markets on release. Weekly petroleum inventories come from the EIA, and cattle numbers from the USDA's separate Cattle on Feed report.",
+      "citation": "USDA reporting",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.orders.084",
+      "format": "tf",
+      "prompt": "On an electronic order book with price-time priority, reducing the quantity of a resting order without changing its price costs the order its place in the queue.",
+      "answer": 1,
+      "explanation": "False. A cancel-replace loses queue position when it changes the price or increases the quantity, because either would let the order jump ahead of orders entered earlier. A reduction in quantity at the same price disadvantages no one, so the order keeps its place.",
+      "citation": "Exchange order handling",
+      "difficulty": 3
     }
   ]
 }

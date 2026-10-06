@@ -955,6 +955,282 @@
       "explanation": "In a normal market the basis (cash minus futures) is negative, and at full carry it is as negative as arbitrage allows. As delivery approaches and cash and futures converge, that basis can only strengthen, and a short hedger (long cash, short futures) gains from a strengthening basis. In an inverted market the basis is positive and tends to weaken toward zero, which works against the short hedger.",
       "citation": "Hedging theory",
       "difficulty": 3
+    },
+    {
+      "id": "mk.basis.069",
+      "format": "mc",
+      "prompt": "Cash heating oil is $2.4350 per gallon and the nearby futures are $2.4100. The basis is:",
+      "options": [
+        "2.50 cents over",
+        "2.50 cents under",
+        "25 cents over",
+        "$4.8450"
+      ],
+      "answer": 0,
+      "explanation": "$2.4350 minus $2.4100 equals positive $0.0250, quoted as 2.50 cents over because cash is above futures. Watch the decimal: $0.0250 is two and a half cents, not 25 cents.",
+      "citation": "Standard futures market convention",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.070",
+      "format": "tf",
+      "prompt": "A basis that moves from 5 cents over to 12 cents over has weakened.",
+      "answer": 1,
+      "explanation": "False. Plus $0.05 to plus $0.12 is a move in the positive direction, so the basis has strengthened by 7 cents, which helps a short hedger. Work from the arithmetic: more positive is always stronger, however the gap is described.",
+      "citation": "Standard futures market convention",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.071",
+      "format": "mc",
+      "prompt": "In March a flour miller buys September wheat futures at $6.80 to hedge a later purchase. In August the miller buys cash wheat at $6.55 when September futures are $6.95. The net purchase price is:",
+      "options": [
+        "$6.55",
+        "$6.40",
+        "$7.20",
+        "$6.70"
+      ],
+      "answer": 1,
+      "explanation": "Ending basis is $6.55 minus $6.95, or minus $0.40. Net purchase price equals the initial futures price plus the ending basis: $6.80 plus minus $0.40 equals $6.40. Checking the long way, the miller pays $6.55 cash and gains $0.15 on futures, netting $6.40. $7.20 adds the basis with the wrong sign.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.072",
+      "format": "mc",
+      "prompt": "In September an elevator buys wheat and hedges it by selling March futures at $6.00 when the local basis is 35 under March. From past years, it expects the basis to be 20 under March when it sells the wheat in February. The elevator's expected net selling price is:",
+      "options": [
+        "$5.65",
+        "$6.20",
+        "$5.45",
+        "$5.80"
+      ],
+      "answer": 3,
+      "explanation": "Net selling price equals the futures price when the hedge was placed plus the ending basis, so the expected result uses the expected ending basis: $6.00 plus minus $0.20 equals $5.80. $5.65 is the cash price at placement, which the elevator would get only if the basis stayed at 35 under; the expected 15-cent strengthening is its return for storing the wheat.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.073",
+      "format": "mc",
+      "prompt": "A soybean processor has hedged a future purchase of soybeans by buying futures. Which basis move improves its net purchase price?",
+      "options": [
+        "From 25 cents under to 10 cents under",
+        "From 10 cents under to 25 cents under",
+        "From 5 cents under to 10 cents over",
+        "From 15 cents over to 30 cents over"
+      ],
+      "answer": 1,
+      "explanation": "A long hedger is short the basis and benefits from a weakening basis. Minus $0.10 to minus $0.25 is the only move in the negative direction. The other three are all strengthening moves, which raise the long hedger's net purchase price.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.074",
+      "format": "mc",
+      "prompt": "In an inverted market, cash trades at a premium to the nearby futures. As delivery approaches and the two converge, the basis tends to:",
+      "options": [
+        "Strengthen toward zero, which favours a short hedger",
+        "Weaken toward zero, which favours a short hedger",
+        "Remain positive and unchanged, because an inversion persists until expiry",
+        "Weaken toward zero, which favours a long hedger"
+      ],
+      "answer": 3,
+      "explanation": "An inverted market has a positive basis. Convergence moves it from positive toward zero, which is a move in the negative direction: a weakening. A weakening basis favours the long hedger, who is short the basis. It is the mirror of a normal market, where a negative basis strengthens toward zero and favours the short hedger.",
+      "citation": "Market structure principles",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.basis.075",
+      "format": "mc",
+      "prompt": "In February a hog producer sells June lean hog futures at 98.00 cents per pound when cash hogs are 92.50. In June he sells his hogs for 85.00 cash and buys back the futures at 91.75. Which is correct?",
+      "options": [
+        "Net price 92.50 cents, because the hedge locked in the cash price at placement",
+        "Net price 91.25 cents, 1.25 cents above an unchanged-basis outcome because the basis strengthened",
+        "Net price 91.25 cents, 1.25 cents below an unchanged-basis outcome because the basis weakened",
+        "Net price 85.00 cents, because the futures gain is a separate trading profit"
+      ],
+      "answer": 2,
+      "explanation": "Beginning basis is 92.50 minus 98.00, or 5.50 under; ending basis is 85.00 minus 91.75, or 6.75 under, a weakening of 1.25. Net price is 98.00 plus minus 6.75, or 91.25. Checking the long way, 85.00 cash plus a 6.25 futures gain is 91.25. An unchanged basis would have given 92.50, so the weakening cost the short hedger 1.25 cents.",
+      "citation": "Hedging theory",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.basis.076",
+      "format": "mc",
+      "prompt": "In January a US importer that must pay 625,000 British pounds in April buys ten 62,500-pound June futures at $1.2600. In April it buys the pounds at $1.2900 in the cash market and sells the futures at $1.2940. The importer's net cost is:",
+      "options": [
+        "$1.2640 per pound, or $790,000",
+        "$1.2560 per pound, or $785,000",
+        "$1.2900 per pound, or $806,250",
+        "$1.2600 per pound, or $787,500"
+      ],
+      "answer": 1,
+      "explanation": "Ending basis is $1.2900 minus $1.2940, or minus $0.0040. Net cost is $1.2600 plus minus $0.0040, or $1.2560, and 625,000 times $1.2560 is $785,000. Checking the long way: the pounds cost $806,250 and the futures gain $0.0340 times 625,000, or $21,250, for $785,000. $1.2640 applies the basis with the wrong sign.",
+      "citation": "Standard futures calculations",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.basis.077",
+      "format": "tf",
+      "prompt": "A local glut of grain at harvest tends to strengthen the local basis.",
+      "answer": 1,
+      "explanation": "False. A local glut pushes cash prices down relative to futures, so the basis becomes more negative: it weakens. Local scarcity is what strengthens the basis.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.078",
+      "format": "mc",
+      "prompt": "A farmer expects to harvest 63,000 bushels of corn and hedges with 5,000-bushel contracts, rounding to the nearest whole contract. The farmer should:",
+      "options": [
+        "Sell 12 contracts",
+        "Buy 13 contracts",
+        "Sell 13 contracts",
+        "Sell 126 contracts"
+      ],
+      "answer": 2,
+      "explanation": "63,000 divided by 5,000 is 12.6, which rounds to 13 at the nearest whole contract. A producer fearing a price decline sells. Rounding down to 12 would be right only if the question asked you to round down; it leaves 3,000 bushels unhedged, while 13 over-hedges by 2,000.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.079",
+      "format": "mc",
+      "prompt": "December corn futures are $4.62 and a local elevator bids 28 under December. The elevator's cash bid is:",
+      "options": [
+        "$4.90",
+        "$4.34",
+        "$4.62",
+        "$0.28"
+      ],
+      "answer": 1,
+      "explanation": "A bid of 28 under means cash is 28 cents below the futures price: $4.62 minus $0.28 equals $4.34. $4.90 adds the basis as if it were over.",
+      "citation": "Standard futures market convention",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.080",
+      "format": "tf",
+      "prompt": "A processor that has bought futures to hedge a future purchase of its raw material is short the basis.",
+      "answer": 0,
+      "explanation": "True. The long hedger is short the cash commodity (a purchase still to be made) and long futures, which is short the basis. It benefits when the basis weakens. The short hedger, long cash and short futures, is long the basis.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.basis.081",
+      "format": "mc",
+      "prompt": "Between placing and lifting a hedge, the cash price rises 22 cents and the futures price rises 30 cents. The basis has:",
+      "options": [
+        "Strengthened by 8 cents, which helps a short hedger",
+        "Weakened by 8 cents, which hurts a long hedger",
+        "Strengthened by 52 cents",
+        "Weakened by 8 cents, which hurts a short hedger"
+      ],
+      "answer": 3,
+      "explanation": "The change in basis is the change in cash minus the change in futures: 22 minus 30 is minus 8 cents, a weakening. The short hedger, long the basis, is hurt by a weakening basis; the long hedger is helped by it.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.082",
+      "format": "mc",
+      "prompt": "An oil producer sells crude oil futures at $74.50 per barrel to hedge production. When the oil is sold, cash crude is $69.80 and the futures are $69.20. The net selling price is:",
+      "options": [
+        "$73.90",
+        "$69.80",
+        "$75.10",
+        "$74.50"
+      ],
+      "answer": 2,
+      "explanation": "Ending basis is $69.80 minus $69.20, or 60 cents over. Net selling price is $74.50 plus $0.60, or $75.10. Checking the long way, the producer sells cash at $69.80 and gains $5.30 on futures. $73.90 subtracts the basis even though it is positive.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.083",
+      "format": "mc",
+      "prompt": "A feed manufacturer buys corn futures at $4.40 to hedge a later purchase, when cash corn is $4.25. When it buys the corn, cash is $4.70 and the futures are $4.95. The net purchase price is:",
+      "options": [
+        "$4.15",
+        "$4.25",
+        "$4.65",
+        "$4.70"
+      ],
+      "answer": 0,
+      "explanation": "Ending basis is $4.70 minus $4.95, or 25 under. Net purchase price is $4.40 plus minus $0.25, or $4.15. Checking the long way, the manufacturer pays $4.70 cash and gains $0.55 on futures. The basis weakened from 15 under to 25 under, which is why the long hedger did 10 cents better than the $4.25 an unchanged basis would have given.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.084",
+      "format": "mc",
+      "prompt": "Cash corn is $4.10, March futures are $4.25 and May futures are $4.36. Which describes the market?",
+      "options": [
+        "An inverted market, with the basis at 15 over March",
+        "A normal (carrying-charge) market, with the basis at 26 under March",
+        "A normal (carrying-charge) market, with the basis at 15 under March",
+        "An inverted market, because May trades above March"
+      ],
+      "answer": 2,
+      "explanation": "Each later delivery is priced above the one before, the pattern of a normal carrying-charge market. The basis against the nearby March is $4.10 minus $4.25, or 15 under. 26 under is the basis against May, not March. An inverted market would have cash and nearby futures above the deferred months.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.085",
+      "format": "mc",
+      "prompt": "A bond portfolio manager sells 50 ten-year Treasury note futures at 112-08 to hedge against rising rates. Rates rise and the hedge is lifted at 109-24. With each contract covering $100,000 face value, the futures result is:",
+      "options": [
+        "A gain of $125,000",
+        "A loss of $125,000",
+        "A gain of $142,000",
+        "A gain of $12,500"
+      ],
+      "answer": 0,
+      "explanation": "Prices are in points and 32nds: 112-08 is 112 8/32 and 109-24 is 109 24/32, a fall of 2 16/32, or 2.5 points. One point on $100,000 face is $1,000, so each contract gains $2,500, and 50 contracts gain $125,000. The short gains because prices fell. $142,000 comes from reading the quotes as decimals.",
+      "citation": "Standard futures calculations",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.basis.086",
+      "format": "mc",
+      "prompt": "A short hedger sells futures at $11.80 when cash is $11.35. For the hedge to produce a net selling price of $11.50, the basis when the hedge is lifted must be:",
+      "options": [
+        "30 under, a weakening of 15 cents",
+        "60 under, a weakening of 15 cents",
+        "15 over, a strengthening of 60 cents",
+        "30 under, a strengthening of 15 cents"
+      ],
+      "answer": 3,
+      "explanation": "Net selling price equals the initial futures price plus the ending basis, so $11.50 equals $11.80 plus the ending basis, which must be minus $0.30, or 30 under. The beginning basis was $11.35 minus $11.80, or 45 under, so moving to 30 under is a 15-cent strengthening, the move that helps a short hedger.",
+      "citation": "Hedging theory",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.basis.087",
+      "format": "tf",
+      "prompt": "When a hedger uses a deferred futures month rather than the nearby, the basis that determines the hedge result is the cash price minus the price of the month actually used.",
+      "answer": 0,
+      "explanation": "True. The hedger locks in the price of the contract it trades and takes the basis against that same contract at the end. The nearby is the default reference only when the question names no other month.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.basis.088",
+      "format": "mc",
+      "prompt": "A corporate treasurer expects to invest $25,000,000 in three-month instruments in September and fears short-term rates will fall before then. Using three-month SOFR futures, each covering $1,000,000, the treasurer should:",
+      "options": [
+        "Sell 25 September SOFR futures",
+        "Buy 250 September SOFR futures",
+        "Buy 25 September SOFR futures",
+        "Sell 250 September SOFR futures"
+      ],
+      "answer": 2,
+      "explanation": "$25,000,000 divided by $1,000,000 is 25 contracts. The futures price is 100 minus the rate, so falling rates raise it. A future investor fearing lower rates is a long hedger and buys; a future borrower fearing higher rates would sell.",
+      "citation": "Standard futures calculations",
+      "difficulty": 2
     }
   ]
 }

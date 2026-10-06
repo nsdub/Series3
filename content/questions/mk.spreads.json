@@ -595,6 +595,222 @@
       "explanation": "For a stock index future the deferred premium reflects the cost of carrying the index (financing cost less dividends) and is therefore proportional to the index level. When the index rises, the deferred month gains more than the nearby and the spread widens. A trader who expects widening buys the higher-priced deferred and sells the nearby. This is the reverse of a storable commodity, where the deferred premium is capped at full carry and a bull spreader buys the nearby.",
       "citation": "Market structure principles",
       "difficulty": 3
+    },
+    {
+      "id": "mk.spreads.045",
+      "format": "mc",
+      "prompt": "The spread between natural gas and electricity futures, representing a power generator's margin, is called the:",
+      "options": [
+        "Crack spread",
+        "Crush spread",
+        "Intermarket spread",
+        "Spark spread"
+      ],
+      "answer": 3,
+      "explanation": "The spark spread trades the fuel, natural gas, against the output, electricity, so it captures the generator's margin. The crack spread is crude oil against refined products, and the crush is soybeans against meal and oil.",
+      "citation": "Market structure principles",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.spreads.046",
+      "format": "mc",
+      "prompt": "In a normal market a trader sells March soybeans at $12.40 and buys July soybeans at $12.62. The spread is later closed with March at $12.25 and July at $12.55. The result on one spread is:",
+      "options": [
+        "A profit of $400",
+        "A loss of $400",
+        "A profit of $1,100",
+        "A profit of $750"
+      ],
+      "answer": 0,
+      "explanation": "This is a bear spread, short the nearby. The July premium went from 22 cents to 30 cents, widening 8 cents in the trader's favour: $0.08 x 5,000 = $400. Leg by leg, the short March gained 15 cents and the long July lost 7 cents, netting 8 cents. Adding the 7 cents instead of subtracting it gives the tempting $1,100.",
+      "citation": "Standard futures calculations",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.047",
+      "format": "tf",
+      "prompt": "In a normal carrying-charge market, a bear spread has limited profit potential because the deferred premium cannot exceed full carry.",
+      "answer": 0,
+      "explanation": "True. The bear spreader is short the nearby and long the deferred and profits as the deferred premium widens, but arbitrage caps that premium at full carry. The risk runs the other way and is open-ended, because a squeeze can lift the nearby without limit.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.048",
+      "format": "mc",
+      "prompt": "A spread between 10-year Treasury note futures and Treasury bond futures is known as:",
+      "options": [
+        "A TED spread, an intermarket spread",
+        "The NOB spread, an intercommodity spread",
+        "A calendar spread",
+        "A crack spread"
+      ],
+      "answer": 1,
+      "explanation": "NOB stands for notes over bonds: 10-year notes against T-Bonds. They are different though related instruments, so the NOB is an intercommodity spread. A TED-style spread pairs a Treasury with a private short-term rate, and a calendar spread uses two months of the same contract.",
+      "citation": "Market structure principles",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.049",
+      "format": "mc",
+      "prompt": "In an inverted market, July soybeans trade at $13.20 and November soybeans at $12.60. A trader sells 2 July and buys 2 November. The spreads are closed with July at $13.05 and November at $12.70. The result is:",
+      "options": [
+        "A profit of $1,250",
+        "A loss of $2,500",
+        "A profit of $2,500",
+        "A profit of $500"
+      ],
+      "answer": 2,
+      "explanation": "The trader is short the nearby premium, which shrank from 60 cents July over to 35 cents, a 25 cent narrowing in the trader's favour. Leg by leg, the short July gained 15 cents and the long November gained 10 cents, 25 cents in all: $0.25 x 5,000 = $1,250 per spread, and two spreads gives $2,500.",
+      "citation": "Standard futures calculations",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.spreads.050",
+      "format": "mc",
+      "prompt": "A trader buys Kansas City wheat at $6.20 and sells Chicago wheat at $6.05, same delivery month. The spread is closed with Kansas City at $6.32 and Chicago at $6.11. The result on one spread is:",
+      "options": [
+        "A loss of $300",
+        "A profit of $600",
+        "A profit of $900",
+        "A profit of $300"
+      ],
+      "answer": 3,
+      "explanation": "This is an intermarket spread, and the general rule applies: the long leg must gain on the short leg. Kansas City's premium went from 15 cents to 21 cents, a 6 cent gain for the long leg: $0.06 x 5,000 = $300. Leg by leg, long Kansas City made 12 cents and short Chicago lost 6, netting 6 cents. Counting only the long leg gives the tempting $600.",
+      "citation": "Standard futures calculations",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.051",
+      "format": "tf",
+      "prompt": "An old-crop/new-crop spread, such as July corn against December corn, is a type of calendar spread.",
+      "answer": 0,
+      "explanation": "True. Both legs are the same commodity on the same exchange in different months, which makes it a calendar or intramarket spread. Spanning the crop-year boundary means it trades two supply situations rather than one, but its classification does not change.",
+      "citation": "Market structure principles",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.spreads.052",
+      "format": "mc",
+      "prompt": "May corn is $4.40 and July corn is $4.52, and full carry between the two months is 15 cents. A trader buys May and sells July. If arbitrage holds the July premium at or below full carry, the most the spread can lose is about:",
+      "options": [
+        "$150",
+        "$600",
+        "$750",
+        "Unlimited"
+      ],
+      "answer": 0,
+      "explanation": "The bull spreader loses as the July premium widens, but it can widen only from 12 cents to the 15 cent full-carry cap, 3 cents: $0.03 x 5,000 = $150. That cap is why the bull spread is the limited-risk side in a carrying-charge market. The $600 and $750 figures value the whole premium rather than the room left to full carry.",
+      "citation": "Market structure principles",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.spreads.053",
+      "format": "mc",
+      "prompt": "An oil refiner wants to hedge its refining margin with a crack spread. The refiner should:",
+      "options": [
+        "Buy crude oil futures and sell gasoline and heating oil futures",
+        "Sell crude oil futures and buy gasoline and heating oil futures",
+        "Buy crude oil, gasoline and heating oil futures",
+        "Sell natural gas futures and buy electricity futures"
+      ],
+      "answer": 0,
+      "explanation": "The refiner will buy crude and sell refined products in the cash market, so it hedges by buying crude futures and selling product futures, locking in the margin between input and outputs. Selling crude and buying products is the reverse of the refiner's position, and gas against electricity is the spark spread.",
+      "citation": "Market structure principles; Hedging",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.054",
+      "format": "mc",
+      "prompt": "A trader buys December corn at $4.70 and sells March corn at $4.82. Both months then fall, December to $4.58 and March to $4.65. The result on one spread is:",
+      "options": [
+        "A loss of $600",
+        "A loss of $250",
+        "A profit of $250",
+        "A profit of $1,450"
+      ],
+      "answer": 2,
+      "explanation": "The March premium narrowed from 12 cents to 7 cents, 5 cents in favour of a trader who is long the nearby: $0.05 x 5,000 = $250. Leg by leg, the long December lost 12 cents and the short March gained 17 cents, netting 5 cents. The market fell, but the long leg fell less than the short leg, and that is all a spreader needs.",
+      "citation": "Standard futures calculations",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.055",
+      "format": "tf",
+      "prompt": "A long July corn position in one account and a short December corn position in a different account qualify together for spread margin.",
+      "answer": 1,
+      "explanation": "False. Spread margin is granted only when both legs are in the same account. Two offsetting legs in two accounts are margined as two outright positions.",
+      "citation": "Exchange margin rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.056",
+      "format": "mc",
+      "prompt": "A customer enters a spread order: buy 1 July corn, sell 1 December corn, 20 cents December over. When it was entered July was $4.40 and December $4.60. The broker fills July at $4.47 and December at $4.67. The fill is:",
+      "options": [
+        "Invalid, because the July leg was filled 7 cents above its price at entry",
+        "Invalid, because a spread order must fill at the prices prevailing at entry",
+        "Valid only after the customer approves the new leg prices",
+        "Valid, because the order specifies the difference, and 20 cents was met"
+      ],
+      "answer": 3,
+      "explanation": "A spread order prices the difference, not the legs. December at $4.67 less July at $4.47 is 20 cents December over, exactly the order's terms, so the broker may fill both legs at those levels even though the whole market has moved up. Executing both legs together at a set difference is what spares the trader legging risk.",
+      "citation": "Exchange order types",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.spreads.057",
+      "format": "mc",
+      "prompt": "A trader sells 3 March crude oil at $70.40 and buys 3 June crude oil at $71.10. The spreads are closed with March at $71.85 and June at $72.20. The result is:",
+      "options": [
+        "A profit of $1,050",
+        "A loss of $1,050",
+        "A loss of $350",
+        "A loss of $4,350"
+      ],
+      "answer": 1,
+      "explanation": "The June premium narrowed from 70 cents to 35 cents, 35 cents against a trader who is long the deferred. Leg by leg, the short March lost $1.45 and the long June gained $1.10, a net loss of $0.35. On 1,000 barrels that is $350 per spread, and three spreads gives $1,050.",
+      "citation": "Standard futures calculations",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.spreads.058",
+      "format": "mc",
+      "prompt": "In a normal carrying-charge market, which calendar spread position is exposed to unlimited loss if immediate supplies suddenly become scarce?",
+      "options": [
+        "Long the nearby and short the deferred",
+        "Either position, equally",
+        "Short the nearby and long the deferred",
+        "Neither, because full carry limits losses in both directions"
+      ],
+      "answer": 2,
+      "explanation": "Scarcity lifts the nearby, and nothing caps how far the nearby can rise over the deferred, because a commodity cannot be stored backwards in time. The trader short the nearby, the bear spreader, therefore has open-ended risk. The bull spreader is the limited-risk side, since its worst case is the deferred reaching full carry.",
+      "citation": "Market structure principles",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.spreads.059",
+      "format": "tf",
+      "prompt": "Checking a spread result leg by leg should give the same answer as measuring the change in the spread itself.",
+      "answer": 0,
+      "explanation": "True. The net of the two legs and the widening or narrowing of the difference are the same quantity measured two ways. When the two methods disagree, one leg has been given the wrong sign.",
+      "citation": "Standard futures calculations",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.spreads.060",
+      "format": "mc",
+      "prompt": "March soybeans are $12.85 and May soybeans are $12.70. The spread is:",
+      "options": [
+        "15 cents March over, an inverted market",
+        "15 cents May over, a normal market",
+        "15 cents March over, a normal market",
+        "$25.55"
+      ],
+      "answer": 0,
+      "explanation": "The nearby March trades above the deferred May, so the spread is 15 cents March over. A nearby premium is an inverted market; a normal carrying-charge market has the deferred above the nearby.",
+      "citation": "Standard futures market convention",
+      "difficulty": 1
     }
   ]
 }

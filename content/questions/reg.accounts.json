@@ -520,6 +520,114 @@
       "explanation": "False. Regulation 166.2 allows a transaction for a customer's account only if the customer specifically authorised it, meaning the precise contract and the exact quantity, or has given written authorisation to trade without specific instructions. An expression of interest is neither, and without a written power of attorney the AP has no discretion. The AP must wait for an actual order.",
       "citation": "CFTC Regulation 166.2; NFA Compliance Rule 2-8(a)",
       "difficulty": 2
+    },
+    {
+      "id": "reg.accounts.041",
+      "format": "mc",
+      "prompt": "A customer gives her brother, an AP who has been registered for ten months, a written power of attorney to trade her futures account at his firm. Under NFA Compliance Rule 2-8, which statement is correct?",
+      "options": [
+        "He may not exercise discretion until he has been registered for two years, unless NFA grants a waiver",
+        "He may not exercise discretion at all, because a relative cannot hold trading authority over a family member's account",
+        "He may exercise discretion, because the two-year experience requirement and the supervisory-review requirement do not apply when the account owner and the person exercising discretion are members of the same family",
+        "He may exercise discretion without any written authorisation, because family members are exempt from Rule 2-8 entirely"
+      ],
+      "answer": 2,
+      "explanation": "Rule 2-8(e) switches off sections (b), (c) and (d) of the rule (supervisory review of discretionary trading, the two-year minimum experience requirement and the third-party controller provisions) when the account owner and the person exercising discretion are members of the same family, a list that includes a brother or sister. Section (a) still applies, so the grant of discretion must be in writing. The tempting answer is the two-year rule, but it is one of the provisions the family exception removes.",
+      "citation": "NFA Compliance Rule 2-8(a) and (e)",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.accounts.042",
+      "format": "tf",
+      "prompt": "NFA Compliance Rule 2-27 does not prohibit a carrying Member from transferring a customer's account on the strength of the customer's oral request.",
+      "answer": 0,
+      "explanation": "True. Rule 2-27(c) says so expressly. What a signed instruction (giving the customer's name, address and account number and the receiving Member's name and address) does is start the rule's timetable: confirm balances and open positions within two business days, then effect the transfer within three business days after that. An oral request may still be honoured; it simply does not trigger those deadlines.",
+      "citation": "NFA Compliance Rule 2-27(a) and (c)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.accounts.043",
+      "format": "mc",
+      "prompt": "A CTA who is not an Associate of an IB telephones the IB with an order for a customer's account, saying he holds the customer's trading authority. The IB has nothing on file about the CTA. Before accepting the order, the IB must obtain:",
+      "options": [
+        "The CTA's oral assurance, noted on the order ticket, that he holds a power of attorney",
+        "NFA's written approval of the CTA's trading programme",
+        "A new risk disclosure acknowledgment signed by the CTA",
+        "A copy of the CTA's written trading authorisation, or the customer's written acknowledgment that such authorisation has been given"
+      ],
+      "answer": 3,
+      "explanation": "Rule 2-8(d) bars an FCM or IB from accepting an order from a third party who is not its own Associate without first obtaining a copy of the account controller's written trading authorisation or a written acknowledgment from the customer that the authorisation has been given. An oral assurance, even one noted on the ticket, is exactly what the rule is written to stop, and NFA does not approve trading programmes.",
+      "citation": "NFA Compliance Rule 2-8(d)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.accounts.044",
+      "format": "mc",
+      "prompt": "Under NFA Compliance Rule 2-30, a Member may open a futures account for a new individual customer only with the approval of:",
+      "options": [
+        "A partner, officer, director, branch office manager or supervisory employee of the Member",
+        "The AP who solicited the account, after reviewing the customer's information",
+        "NFA's Compliance Department",
+        "The clearing organisation through which the customer's trades will clear"
+      ],
+      "answer": 0,
+      "explanation": "Rule 2-30(g) allows a Member to open, introduce or agree to direct trading in a futures account only upon the approval of a partner, officer, director, branch office manager or supervisory employee of the Member. The soliciting AP gathers the customer information but cannot approve the account, and neither NFA nor a clearing organisation approves individual accounts.",
+      "citation": "NFA Compliance Rule 2-30(g)",
+      "difficulty": 1
+    },
+    {
+      "id": "reg.accounts.045",
+      "format": "mc",
+      "prompt": "A registered CTA with written discretion over 40 client accounts places a single bunched order that fills at 10:15 a.m., intending to allocate the contracts after execution. Under Regulation 1.35(b)(5), the CTA must give the clearing FCM the allocation:",
+      "options": [
+        "Before the opening of trading on the next business day",
+        "As soon as practicable, and in any event sufficiently before the end of that day for clearing records to identify the ultimate customer for each trade",
+        "Within three business days, with the accounts' confirmations",
+        "At any time before the positions are offset"
+      ],
+      "answer": 1,
+      "explanation": "Post-execution allocation is open only to eligible account managers holding written discretion, and Regulation 1.35(b)(5)(iv)(A) requires the allocation as soon as practicable after the entire transaction is executed and, for cleared trades, sufficiently before the end of the day the order is executed that clearing records identify the ultimate customer for each trade. Allocating overnight or later leaves room to hand out the good fills with hindsight, which is cherry-picking.",
+      "citation": "CFTC Regulation 1.35(b)(5); NFA Interpretive Notice 9029",
+      "difficulty": 3
+    },
+    {
+      "id": "reg.accounts.046",
+      "format": "mc",
+      "prompt": "A new individual customer gives her name, address and occupation but refuses to state her income, net worth or trading experience. Under NFA Compliance Rule 2-30, the Member:",
+      "options": [
+        "Must refuse the account, because the income and net worth figures are a precondition to opening it",
+        "May open the account without making any record of the refusal",
+        "May open the account only if the customer deposits twice the normal margin",
+        "May open the account, but must make a record that the customer declined to provide the information"
+      ],
+      "answer": 3,
+      "explanation": "Rule 2-30(g) requires the Member to record that the customer declined, and NFA's interpretive notice on the rule confirms that a customer who declines may still open an account. What must always be obtained is the true name, address and occupation that Regulation 1.37(a) requires. A Member whose APs coax customers into declining has not discharged its duty to obtain the information and cannot hide behind the record.",
+      "citation": "NFA Compliance Rule 2-30(g); NFA Interpretive Notice 9004",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.accounts.047",
+      "format": "tf",
+      "prompt": "A customer's written power of attorney authorising an AP to trade her futures account without specific instructions is, by itself, sufficient authority for the AP to trade foreign futures for her without specific instructions.",
+      "answer": 1,
+      "explanation": "False. Rule 2-8(a) requires the customer to have specifically authorised discretion over foreign futures or foreign options transactions in writing, and Regulation 166.2(b) requires authority to trade foreign futures or foreign options without specific authorisation to be expressly documented. A general futures power of attorney does not reach them.",
+      "citation": "NFA Compliance Rule 2-8(a); CFTC Regulation 166.2(b)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.accounts.048",
+      "format": "mc",
+      "prompt": "A customer's speculative account is long three March soybean futures, one bought on Monday and two on Tuesday. On Thursday she sells one March soybean contract and gives no other instruction. The FCM must:",
+      "options": [
+        "Offset the sale that day against the contract bought on Monday, and send her a statement showing the result",
+        "Carry the short contract as a new position alongside the three longs",
+        "Offset the sale against one of Tuesday's contracts, as the most recent purchase",
+        "Hold the sale unapplied until she says which long position to close"
+      ],
+      "answer": 0,
+      "explanation": "Regulation 1.46 requires an FCM to apply a sale against a long position in the same future on the same day, against the oldest portion of that position unless the customer specifically instructs otherwise, and to send a statement showing the financial result. Carrying the long and the short side by side is what the rule forbids; its exceptions cover things such as bona fide hedges, not an ordinary speculative account.",
+      "citation": "CFTC Regulation 1.46(a) and (b)",
+      "difficulty": 2
     }
   ]
 }

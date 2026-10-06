@@ -487,6 +487,144 @@
       "explanation": "If the premiums drift out of line with the futures price, a conversion or reverse conversion locks in a riskless profit. Arbitrage removes the mispricing, which is what holds the relationship together.",
       "citation": "Options terminology",
       "difficulty": 3
+    },
+    {
+      "id": "mk.opt-terms.038",
+      "format": "mc",
+      "prompt": "Soybean futures are $11.20 and an $11.50 put trades at $0.42. Intrinsic and time value are:",
+      "options": [
+        "$0.42 intrinsic and no time value",
+        "No intrinsic value and $0.42 time value",
+        "$0.30 intrinsic and $0.12 time value",
+        "$0.12 intrinsic and $0.30 time value"
+      ],
+      "answer": 2,
+      "explanation": "Put intrinsic value is strike minus futures price: $11.50 minus $11.20 equals $0.30. The remaining $0.12 of the $0.42 premium is time value. Treating the put like a call, and calling it out of the money because the futures are below the strike, is the tempting error.",
+      "citation": "Options pricing conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.opt-terms.039",
+      "format": "tf",
+      "prompt": "Exercising an in-the-money option before expiry captures both its intrinsic value and its remaining time value.",
+      "answer": 1,
+      "explanation": "False. Exercise converts the option into a futures position at the strike and captures only the intrinsic value; the remaining time value is forfeited. Offsetting, by selling the option, is the only way to recover time value, which is why offset usually pays more than exercise.",
+      "citation": "Options terminology",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.opt-terms.040",
+      "format": "mc",
+      "prompt": "Gold futures are $2,400. Which of these options is out of the money?",
+      "options": [
+        "A $2,350 call",
+        "A $2,450 put",
+        "A $2,400 call",
+        "A $2,350 put"
+      ],
+      "answer": 3,
+      "explanation": "A put is out of the money when the futures price is above the strike, so the $2,350 put has no intrinsic value with gold at $2,400. The $2,350 call and the $2,450 put are both $50 in the money, and the $2,400 call is at the money.",
+      "citation": "Options terminology",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.opt-terms.041",
+      "format": "mc",
+      "prompt": "A crude oil put is quoted at $1.85. The premium for one 1,000-barrel option is:",
+      "options": [
+        "$185",
+        "$1,850",
+        "$18,500",
+        "$18.50"
+      ],
+      "answer": 1,
+      "explanation": "Option premiums are quoted in the same units as the futures, so the dollar value uses the same multiplier: $1.85 per barrel times 1,000 barrels is $1,850.",
+      "citation": "Options pricing conventions",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.opt-terms.042",
+      "format": "mc",
+      "prompt": "A December $4.60 corn put trades at $0.25 with a delta of -0.30. December corn futures fall 10 cents. The put's premium is approximately:",
+      "options": [
+        "$0.28",
+        "$0.22",
+        "$0.35",
+        "$0.15"
+      ],
+      "answer": 0,
+      "explanation": "Delta is the change in premium per unit change in the futures. A put's delta is negative, so a fall in the futures raises the premium: -0.30 times -$0.10 is +$0.03, taking the put to about $0.28. $0.22 applies the change in the wrong direction, and $0.35 passes the full 10-cent move through as if delta were -1.",
+      "citation": "Options pricing conventions",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.opt-terms.043",
+      "format": "mc",
+      "prompt": "The writer of a corn call wants to be certain it will not be assigned. The writer can:",
+      "options": [
+        "Exercise the call before the holder does",
+        "Buy back the same call in an offsetting transaction",
+        "File instructions not to exercise with the clearing firm",
+        "Post additional margin to block exercise"
+      ],
+      "answer": 1,
+      "explanation": "The writer has no say in exercise; it is assigned whenever a holder exercises. The only way out is to offset by buying back the identical option. Exercising, or filing instructions not to exercise, are rights that belong to the holder, not the writer.",
+      "citation": "Options terminology",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.opt-terms.044",
+      "format": "mc",
+      "prompt": "At expiry a December $4.60 corn call is in the money. The holder has not offset it and gives no instructions. Under exercise by exception the holder:",
+      "options": [
+        "Loses the option, which expires worthless because no instruction was given",
+        "Receives 5,000 bushels of corn at $4.60",
+        "Receives a cash payment equal to the intrinsic value and holds no futures position",
+        "Becomes long one December corn futures contract at $4.60"
+      ],
+      "answer": 3,
+      "explanation": "Exercise by exception means an option in the money at expiry is exercised automatically. A call is the right to buy, and the underlying is the futures contract, so the holder ends up long December corn futures at the $4.60 strike, with margin obligations. A holder who does not want that position must file instructions not to exercise.",
+      "citation": "Exchange options rules",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.opt-terms.045",
+      "format": "mc",
+      "prompt": "All March soybean calls with a $12.00 strike price make up one option:",
+      "options": [
+        "Class",
+        "Spread",
+        "Series",
+        "Serial option"
+      ],
+      "answer": 2,
+      "explanation": "A series is options of one class at one strike and one expiry. The class is wider: all soybean calls, whatever the strike or month. A serial option is one that expires in a month with no listed futures contract, and March is a listed soybean futures month.",
+      "citation": "Options terminology",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.opt-terms.046",
+      "format": "tf",
+      "prompt": "Before expiry, an at-the-money option's premium is made up entirely of time value.",
+      "answer": 0,
+      "explanation": "True. With the futures price equal to the strike there is no intrinsic value, so the whole premium is time value. At-the-money options in fact carry the most time value of any strike, because uncertainty about the outcome is greatest there.",
+      "citation": "Options pricing conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.opt-terms.047",
+      "format": "mc",
+      "prompt": "A December $4.40 corn put trades at $0.31, of which $0.09 is time value. December corn futures are:",
+      "options": [
+        "$4.18",
+        "$4.62",
+        "$4.31",
+        "$4.09"
+      ],
+      "answer": 0,
+      "explanation": "Intrinsic value is the premium less time value: $0.31 minus $0.09 equals $0.22. A put's intrinsic value is strike minus futures, so the futures are $4.40 minus $0.22, or $4.18. $4.62 adds the intrinsic value as though the option were a call.",
+      "citation": "Options pricing conventions",
+      "difficulty": 3
     }
   ]
 }

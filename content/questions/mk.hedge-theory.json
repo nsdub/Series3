@@ -403,6 +403,144 @@
       "explanation": "Selling forward at a fixed price without owning the grain makes the merchant short the basis: if cash prices rise, the grain must be bought at a higher price to fill the commitment. Buying futures offsets that risk, since the futures gain on a rise approximately matches the higher cost of the cash grain. This is a long hedge, the same position as any buyer of the commodity who fears a price advance.",
       "citation": "Hedging theory",
       "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.035",
+      "format": "mc",
+      "prompt": "Which of the following would place a short (selling) hedge?",
+      "options": [
+        "A bank that will invest cash in Treasury bills next month",
+        "A cereal maker that will buy oats in the spring",
+        "A crude oil producer holding oil in storage tanks",
+        "An exporter that has sold wheat forward to a foreign buyer at a fixed price but has not yet bought the wheat"
+      ],
+      "answer": 2,
+      "explanation": "The oil producer owns the commodity and fears a price decline, so it sells futures. The other three all still have to buy: the bank fears rates falling (bill prices rising), the cereal maker fears an oat rally, and the exporter has already sold forward and must now buy the wheat, so all three are long hedgers. Read for what the hedger still has to do, not for the word 'sold'.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.036",
+      "format": "mc",
+      "prompt": "In May a farmer sells December corn futures to hedge the expected crop. Through the summer, corn futures rally sharply. The farmer's most immediate practical problem is:",
+      "options": [
+        "The hedge has failed, so the futures loss is a net loss on the crop",
+        "Meeting variation margin calls in cash, while the offsetting gain on the growing crop is not realised until harvest",
+        "The account must be reclassified as speculative because it is showing a loss",
+        "The basis has necessarily weakened, reducing the net selling price"
+      ],
+      "answer": 1,
+      "explanation": "Futures losses are debited daily and must be met in cash, but the higher value of the crop is unrealised until it is sold. That cash-flow risk is why hedgers keep a liquidity reserve. The hedge has not failed: the crop will be sold for correspondingly more. A futures rally says nothing by itself about the basis, and a loss does not change an account's hedge designation.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.037",
+      "format": "mc",
+      "prompt": "A hedger whose cash exposure runs past the nearby contract hedges in the nearby and later rolls into the next month. Compared with a single hedge in one month, the rolled hedge carries additional:",
+      "options": [
+        "Delivery risk, because rolling requires taking delivery on the nearby contract",
+        "Loss of hedge treatment, because a rolled position is treated as speculative",
+        "No additional risk, because the roll is executed as a spread at a known price",
+        "Spread risk, because the price difference between the two months at the time of the roll is locked into the result"
+      ],
+      "answer": 3,
+      "explanation": "Each roll offsets the nearby and re-establishes the position in the next month, crystallising whatever spread exists between the two months on that day. That spread is not known when the hedge is first placed, so a rolled hedge carries spread risk on top of basis risk. The roll is done before first notice day precisely to avoid delivery, and rolling does not cost the position its hedge status.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.038",
+      "format": "tf",
+      "prompt": "A hedger who lifts a hedge early because he expects prices to move in his favour, planning to replace it later, reintroduces speculation into the position.",
+      "answer": 0,
+      "explanation": "True. Lifting or placing a hedge on a market view is selective hedging. While the cash position is unhedged, the hedger is carrying outright price risk in the hope of a favourable move, which is speculation on that exposure.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.039",
+      "format": "mc",
+      "prompt": "In June a farmer sells November soybean futures at $11.40 to hedge the expected crop. At harvest, cash soybeans are $11.95 and November futures are $12.10, so the futures position shows a 70-cent loss. Which assessment is correct?",
+      "options": [
+        "The net price is $11.25, which is the $11.40 futures price plus the 15-under ending basis, and the hedge did what it was placed to do",
+        "The net price is $11.95, because a futures loss on a hedge is not part of the net price",
+        "The net price is $12.65, because the futures result is added to the cash sale",
+        "The net price is exactly $11.40, because a hedge locks in the futures price"
+      ],
+      "answer": 0,
+      "explanation": "The farmer sells cash at $11.95 and loses $12.10 minus $11.40, or $0.70, on futures, netting $11.25. The formula agrees: $11.40 plus the ending basis of $11.95 minus $12.10, or minus $0.15, is $11.25. The futures loss is the price of the protection, not a failure; the hedge locks in the futures price plus whatever basis prevails at the end, not the futures price alone.",
+      "citation": "Hedging theory",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.hedge-theory.040",
+      "format": "mc",
+      "prompt": "A copper mine and a manufacturer of copper wire both hedge their exposure to the copper price. Which is correct?",
+      "options": [
+        "Both sell copper futures",
+        "The mine buys futures and the wire maker sells futures",
+        "The mine sells futures and the wire maker buys futures",
+        "Both buy copper futures"
+      ],
+      "answer": 2,
+      "explanation": "The mine will sell copper and fears a price decline, so it places a short hedge. The wire maker will buy copper as an input and fears a price rise, so it places a long hedge. The same price move helps one and hurts the other, which is why their hedges are opposite.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.hedge-theory.041",
+      "format": "tf",
+      "prompt": "Because a hedger's cash position offsets its futures position, a hedge account is not subject to margin calls when the futures position moves against it.",
+      "answer": 1,
+      "explanation": "False. Hedge margins are lower than speculative margins but not zero, and futures losses are debited daily and must be met in cash. The offsetting gain on the cash position is unrealised until the commodity is sold, so the hedger carries real cash-flow risk.",
+      "citation": "Hedging theory; Exchange margin rules",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.hedge-theory.042",
+      "format": "mc",
+      "prompt": "A pension fund will receive $20,000,000 in three months to invest in long-term Treasury bonds and fears yields will fall before the money arrives. To hedge, the fund should:",
+      "options": [
+        "Sell Treasury bond futures, since falling yields are the risk being hedged",
+        "Buy Treasury bond futures, since falling yields would raise the prices of the bonds it must buy",
+        "Sell Treasury bond futures, since the fund will soon own the bonds",
+        "Take no position until the cash arrives, since an exposure that does not yet exist cannot be hedged"
+      ],
+      "answer": 1,
+      "explanation": "Bond prices move inversely to yields, so falling yields mean the fund pays more for the bonds it must buy. A future buyer fearing a price rise takes a long hedge and buys futures. Selling futures would add to the exposure rather than offset it, and hedging an expected purchase is an ordinary anticipatory hedge.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.043",
+      "format": "mc",
+      "prompt": "A grain sorghum producer, for which no actively traded sorghum futures contract exists, hedges with corn futures. Compared with a direct hedge, this position:",
+      "options": [
+        "Removes basis risk, because corn futures are more liquid than the cash sorghum market",
+        "Should always use exactly one corn contract per 5,000 bushels of sorghum",
+        "Must be placed as a long hedge, because no matching contract exists",
+        "Adds the risk that sorghum and corn prices diverge, and the contract count should reflect the price relationship between them"
+      ],
+      "answer": 3,
+      "explanation": "Hedging one commodity with futures on a different but correlated commodity is a cross hedge. It carries correlation risk on top of ordinary basis risk, and the hedge ratio must reflect how the two prices move relative to each other rather than matching quantity one for one. The producer still fears a price decline, so the hedge is a short hedge.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.hedge-theory.044",
+      "format": "mc",
+      "prompt": "A feed mill hedging a summer corn purchase is long March corn futures. In February it rolls the hedge by selling March at $4.50 and buying May at $4.62. Ignoring commissions, the roll:",
+      "options": [
+        "Lowers the mill's net purchase price by 12 cents, because May is priced higher",
+        "Has no effect, because both legs are traded at the same moment",
+        "Adds 12 cents to the mill's net purchase price, on top of the original futures price plus the ending basis",
+        "Adds 12 cents to the net purchase price only if the basis weakens"
+      ],
+      "answer": 2,
+      "explanation": "The mill gives up its March position at $4.50 and re-buys at $4.62, so its long futures position now starts 12 cents higher. Net purchase price becomes the original futures price, plus the ending basis against May, plus the 12-cent spread. The two legs are simultaneous, but the spread between them is crystallised into the result whatever the basis does, which is the spread risk of a rolled hedge.",
+      "citation": "Hedging theory; Standard futures calculations",
+      "difficulty": 3
     }
   ]
 }

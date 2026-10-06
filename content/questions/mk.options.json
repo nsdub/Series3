@@ -658,6 +658,228 @@
       "explanation": "Currency futures are quoted in dollars per unit of foreign currency, so a weaker dollar is a higher yen price. The right to buy yen at a fixed strike gains value.",
       "citation": "Options strategy conventions",
       "difficulty": 2
+    },
+    {
+      "id": "mk.options.047",
+      "format": "mc",
+      "prompt": "An exporter has agreed to sell wheat in three months at a fixed price and has not yet bought it. To protect against a price rise while keeping the benefit of a decline, the exporter should:",
+      "options": [
+        "Buy wheat puts",
+        "Write wheat puts",
+        "Buy wheat calls",
+        "Sell wheat futures"
+      ],
+      "answer": 2,
+      "explanation": "The exporter is short the cash commodity, so the risk is a rise. A long call sets a ceiling on the purchase cost and leaves the benefit of a fall open. Writing puts brings in premium but gives no protection beyond it, and selling futures adds to the exposure the exporter already fears.",
+      "citation": "Hedging theory",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.options.048",
+      "format": "mc",
+      "prompt": "A soybean farmer buys a $12.00 put for $0.35. At harvest soybeans are $11.10; the farmer sells the crop at that price and sells the put for its intrinsic value. Ignoring basis, the net selling price is:",
+      "options": [
+        "$12.00",
+        "$11.10",
+        "$12.35",
+        "$11.65"
+      ],
+      "answer": 3,
+      "explanation": "The put is worth $12.00 minus $11.10, or $0.90. The farmer nets $11.10 plus $0.90 minus the $0.35 premium, which is $11.65: the floor of strike minus premium. $12.35 adds the premium instead of subtracting it.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.options.049",
+      "format": "mc",
+      "prompt": "A refiner buys a $78 crude oil call for $2.40 to cap the cost of crude it must buy. At expiry crude is $71, and the refiner buys crude at that price. Ignoring basis, the effective purchase price is:",
+      "options": [
+        "$80.40",
+        "$73.40",
+        "$78.00",
+        "$71.00"
+      ],
+      "answer": 1,
+      "explanation": "The call expires worthless, so the refiner pays the $71 market price plus the $2.40 premium already spent, or $73.40. $80.40 is the ceiling, strike plus premium, which applies only if crude finishes above $78.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.options.050",
+      "format": "mc",
+      "prompt": "A speculator buys a $2,400 gold put for $32. At expiry gold futures are $2,350. The result on one 100-ounce contract is:",
+      "options": [
+        "A profit of $1,800",
+        "A profit of $5,000",
+        "A loss of $3,200",
+        "A profit of $8,200"
+      ],
+      "answer": 0,
+      "explanation": "The put is worth $50 intrinsic at expiry. Less the $32 premium, the gain is $18 per ounce, or $1,800 on 100 ounces. Break-even was $2,368. $5,000 ignores the premium paid.",
+      "citation": "Options strategy conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.options.051",
+      "format": "mc",
+      "prompt": "A trader sells a $4.80 corn put for $0.26 and buys a $4.50 corn put for $0.09, both with the same expiry. On one 5,000-bushel contract, the maximum profit and maximum loss are:",
+      "options": [
+        "Maximum profit $650 and maximum loss $850",
+        "Maximum profit $850 and maximum loss $650",
+        "Maximum profit $850 and unlimited maximum loss",
+        "Maximum profit $1,500 and maximum loss $850"
+      ],
+      "answer": 1,
+      "explanation": "This is a bull put spread, a credit spread. The net credit of $0.17 is the maximum profit, $850, kept if the market finishes at or above $4.80. The maximum loss is the $0.30 strike difference less the credit, $0.13 per bushel or $650, reached at or below $4.50. The long $4.50 put caps the risk, so it is not unlimited.",
+      "citation": "Options strategy conventions",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.options.052",
+      "format": "tf",
+      "prompt": "A bear call spread is a credit spread that earns its maximum profit when the market finishes at or below the lower strike.",
+      "answer": 0,
+      "explanation": "True. The bear call spread sells the lower strike call and buys the higher one, collecting a net credit. At or below the lower strike both calls expire worthless and the trader keeps the whole credit, which is the maximum profit.",
+      "citation": "Options strategy conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.options.053",
+      "format": "mc",
+      "prompt": "A trader is long crude oil futures at $75 and writes a $78 call for $1.50. At expiry crude is $82. The result on one 1,000-barrel contract is:",
+      "options": [
+        "A profit of $7,000",
+        "A profit of $8,500",
+        "A profit of $3,000",
+        "A profit of $4,500"
+      ],
+      "answer": 3,
+      "explanation": "The futures gain $7.00. The short call loses $4.00 of intrinsic value but brought in $1.50, a net loss of $2.50. Together that is $4.50 per barrel, or $4,500, which is the most this covered write can make: the strike less the futures price plus the premium. $7,000 counts only the futures leg.",
+      "citation": "Options strategy conventions",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.options.054",
+      "format": "tf",
+      "prompt": "A speculator who buys a call instead of buying futures has a loss limited to the premium and is not subject to margin calls on the option.",
+      "answer": 0,
+      "explanation": "True. The call buyer pays the premium in full and can never lose more than that, so no margin is required. The long futures position has full exposure in both directions and is marked to market with margin calls.",
+      "citation": "Options strategy conventions",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.options.055",
+      "format": "mc",
+      "prompt": "A trader buys an out-of-the-money call and an out-of-the-money put on the same futures contract with the same expiry. The maximum loss is:",
+      "options": [
+        "Unlimited",
+        "The difference between the two strikes",
+        "The total premium paid for both options",
+        "The premium paid for the call only"
+      ],
+      "answer": 2,
+      "explanation": "This is a long strangle. Both options are bought, so the most the trader can lose is the combined premium, which happens if the market finishes anywhere between the two strikes and both expire worthless. Unlimited risk belongs to the short strangle.",
+      "citation": "Options strategy conventions",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.options.056",
+      "format": "mc",
+      "prompt": "A trader buys a $72 crude oil put for $3.10 and sells a $68 put for $1.40, both with the same expiry. The break-even at expiry and the maximum profit per barrel are:",
+      "options": [
+        "$69.70 break-even and $1.70 maximum profit",
+        "$70.30 break-even and $4.00 maximum profit",
+        "$66.30 break-even and $2.30 maximum profit",
+        "$70.30 break-even and $2.30 maximum profit"
+      ],
+      "answer": 3,
+      "explanation": "This bear put spread costs a net debit of $1.70. Break-even is the long strike less the debit, $72.00 minus $1.70 equals $70.30. Maximum profit is the $4.00 strike difference less the debit, $2.30, reached at or below $68. $4.00 forgets to subtract the debit, and $1.70 is the maximum loss.",
+      "citation": "Options strategy conventions",
+      "difficulty": 3
+    },
+    {
+      "id": "mk.options.057",
+      "format": "mc",
+      "prompt": "A speculator buys a $12.00 soybean call for 25 cents. At expiry soybeans are $12.60 and the call is sold for its intrinsic value. On one 5,000-bushel contract, the profit and the return on the premium invested are:",
+      "options": [
+        "$3,000 profit, a 240% return",
+        "$1,750 profit, a 140% return",
+        "$1,750 profit, a 58.3% return",
+        "$1,250 profit, a 100% return"
+      ],
+      "answer": 1,
+      "explanation": "The call is worth 60 cents at expiry. Less the 25-cent premium, the gain is 35 cents times 5,000, or $1,750. The investment was the premium, 25 cents times 5,000, or $1,250, so the return is $1,750 divided by $1,250, or 140%. $3,000 ignores the premium.",
+      "citation": "Options strategy conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.options.058",
+      "format": "mc",
+      "prompt": "A trader sells gold futures at $2,400 and buys a $2,450 call for $15 to protect the position. The maximum loss on one 100-ounce contract is:",
+      "options": [
+        "$6,500",
+        "$1,500",
+        "$5,000",
+        "Unlimited"
+      ],
+      "answer": 0,
+      "explanation": "Above $2,450 every further dollar lost on the short futures is made back on the call, so the loss stops at the $50 between the futures price and the strike plus the $15 premium: $65 per ounce, or $6,500. The call turns the short futures into a synthetic long put, so the risk is no longer unlimited.",
+      "citation": "Options strategy conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.options.059",
+      "format": "mc",
+      "prompt": "A farmer holding corn buys a $4.40 put for $0.18 and sells a $5.00 call for $0.12, both with the same expiry. Ignoring basis, the farmer's net selling price will fall within:",
+      "options": [
+        "$4.40 to $5.00",
+        "$4.22 to $5.12",
+        "$4.34 to $4.94",
+        "$4.46 to $5.06"
+      ],
+      "answer": 2,
+      "explanation": "This fence costs a net $0.06. Below $4.40 the put makes the sale worth $4.40 less $0.06, or $4.34. Above $5.00 the short call gives up the gain beyond the strike, so the sale is worth $5.00 less $0.06, or $4.94. $4.40 to $5.00 ignores the net cost of the options.",
+      "citation": "Hedging theory",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.options.060",
+      "format": "mc",
+      "prompt": "A speculator expects soybean prices to fall and buys a put instead of selling futures. Compared with the short futures position, the long put:",
+      "options": [
+        "Requires margin and is marked to market daily",
+        "Caps the loss at the premium, but the market must fall further before the trade breaks even",
+        "Carries unlimited risk if prices rise",
+        "Gains value if prices rise"
+      ],
+      "answer": 1,
+      "explanation": "The put buyer's worst case is losing the premium, however far prices rise. The price of that protection is the premium itself, which puts the break-even at the strike less the premium, below where a short futures position would break even. Margin and unlimited upside risk describe the short futures, not the put.",
+      "citation": "Options strategy conventions",
+      "difficulty": 1
+    },
+    {
+      "id": "mk.options.061",
+      "format": "mc",
+      "prompt": "A trader writes an $80 crude oil call for $2.20. At expiry crude is $83.50. The result on one 1,000-barrel contract is:",
+      "options": [
+        "A gain of $2,200",
+        "A loss of $3,500",
+        "A loss of $5,700",
+        "A loss of $1,300"
+      ],
+      "answer": 3,
+      "explanation": "The call is worth $3.50 intrinsic at expiry, which the writer pays out, but the writer kept the $2.20 premium. The net loss is $1.30 per barrel, or $1,300. Break-even for the writer was $82.20. $3,500 ignores the premium received.",
+      "citation": "Options strategy conventions",
+      "difficulty": 2
+    },
+    {
+      "id": "mk.options.062",
+      "format": "tf",
+      "prompt": "A trader sells a $5.00 corn call for $0.20 and buys a $5.30 corn call for $0.08, both with the same expiry. The maximum loss on one 5,000-bushel contract is $600.",
+      "answer": 1,
+      "explanation": "False. This bear call spread brings in a net credit of $0.12, which is the maximum profit: $600. The maximum loss is the $0.30 strike difference less the credit, $0.18 per bushel, or $900, reached at or above $5.30.",
+      "citation": "Options strategy conventions",
+      "difficulty": 3
     }
   ]
 }

@@ -340,6 +340,84 @@
       "explanation": "False. A reportable position is defined by the size of the position a trader owns, holds or controls in a futures contract on a reporting market, whatever accounts it is spread across. The trader who holds a reportable position must file a Form 40 on special call and keep books and records of all positions on all markets under Regulation 18.05, and Regulation 18.00 subjects the trader to special calls for reports. Splitting the position across firms does not change the trader's obligations.",
       "citation": "CFTC Regulations 15.00, 18.00, 18.04 and 18.05",
       "difficulty": 3
+    },
+    {
+      "id": "reg.records.030",
+      "format": "mc",
+      "prompt": "An FCM's APs take customer orders by telephone, and the FCM records the calls. Under Regulation 1.31, the recording of a call in which a customer places an order that is then executed must be kept for at least:",
+      "options": [
+        "Five years, readily accessible for the first two",
+        "One year from the date of the call",
+        "Two years from the date of the call",
+        "Until the customer's account is closed"
+      ],
+      "answer": 1,
+      "explanation": "Regulation 1.35(a)(1)(iii) requires an FCM to keep oral communications that lead to the execution of a transaction, and Regulation 1.31(b)(2) sets a separate retention period for oral communications: not less than one year from the date of the communication. The five-year period governs written records such as the order ticket the call produces, which is why it is the tempting wrong answer here.",
+      "citation": "CFTC Regulations 1.31(b)(2) and 1.35(a)(1)(iii)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.records.031",
+      "format": "tf",
+      "prompt": "When a customer's account is controlled by a CTA, the FCM carrying it must also furnish the account's monthly statements and trade confirmations to the CTA.",
+      "answer": 0,
+      "explanation": "True. Regulation 1.33(d) requires the FCM to furnish promptly to the person controlling an account the monthly statements and confirmations the customer receives. The exception is an account controlled by the customer's spouse, parent or child, and a CTA is none of those.",
+      "citation": "CFTC Regulation 1.33(d)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.records.032",
+      "format": "mc",
+      "prompt": "A customer's futures account is guaranteed by her father and traded under a power of attorney by a CTA. Under Regulation 1.37, the FCM's record for the account must show:",
+      "options": [
+        "Only the customer's account number, so that ownership stays confidential",
+        "The customer's name and address only, since she alone owns the account",
+        "The customer's name, address and occupation, and the CTA's name, but not her father's",
+        "The customer's true name, address and principal occupation, and the names of both her father as guarantor and the CTA as the person exercising trading control"
+      ],
+      "answer": 3,
+      "explanation": "Regulation 1.37(a) requires a permanent record of the true name, address and principal occupation or business of the person for whom the account is carried, together with the name of any other person guaranteeing the account or exercising any trading control over it. Both the guarantor and the controller must appear; a record that leaves out either hides someone with a stake in or power over the account.",
+      "citation": "CFTC Regulation 1.37(a)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.records.033",
+      "format": "mc",
+      "prompt": "Before an FCM may send monthly statements and confirmations electronically to an individual customer who is not an institutional customer, it must:",
+      "options": [
+        "Obtain NFA's approval of its electronic delivery system",
+        "Disclose the medium, the duration of the consent, any charges and the information to be delivered, and obtain the customer's signed consent, which the customer may revoke at any time",
+        "Do nothing further, since electronic delivery is the default for all accounts",
+        "Obtain the customer's consent, which once given cannot be revoked while the account is open"
+      ],
+      "answer": 1,
+      "explanation": "Regulation 1.33(g) allows electronic statements only with the customer's consent, given after disclosure of the electronic medium, how long the consent lasts, any charges, the information to be delivered and the fact that consent may be revoked at any time. For a customer who is not an institutional customer the consent must be signed. Irrevocable consent is the opposite of what the rule requires.",
+      "citation": "CFTC Regulation 1.33(g)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.records.034",
+      "format": "tf",
+      "prompt": "An FCM must furnish a trade confirmation even for an account that holds only bona fide hedge positions.",
+      "answer": 0,
+      "explanation": "True. Regulation 1.33(c)(3) relieves accounts containing only bona fide hedge positions of some of the monthly-statement requirements, but states in terms that confirmations must still be furnished to them. The confirmation is due no later than the next business day after the trade, as for any other account.",
+      "citation": "CFTC Regulation 1.33(b) and (c)",
+      "difficulty": 2
+    },
+    {
+      "id": "reg.records.035",
+      "format": "mc",
+      "prompt": "An IB prepares a paper order ticket on 10 June 2026 and keeps it only on paper. Under Regulation 1.31, the minimum requirement is that the ticket be kept until:",
+      "options": [
+        "10 June 2028, readily accessible for the first year",
+        "10 June 2029, readily accessible throughout",
+        "10 June 2031, readily accessible until 10 June 2028",
+        "10 June 2033, readily accessible until 10 June 2028"
+      ],
+      "answer": 2,
+      "explanation": "Regulation 1.31(b)(3) requires a regulatory record to be kept for not less than five years from the date it was created, and 1.31(b)(4) requires a record kept only on paper to be readily accessible for at least two years. A ticket written on 10 June 2026 is therefore kept to 10 June 2031 and readily accessible to 10 June 2028. Had it been kept electronically, it would have to stay readily accessible for the full five years.",
+      "citation": "CFTC Regulation 1.31(b)",
+      "difficulty": 1
     }
   ]
 }
