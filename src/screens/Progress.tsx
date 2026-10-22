@@ -54,10 +54,16 @@ export default function Progress() {
                 </div>
                 <div className="relative mt-1 h-2.5 w-full overflow-hidden rounded-full bg-[var(--surface-2)]">
                   {e.answered > 0 ? (
-                    <div
-                      className="absolute inset-y-0 rounded-full opacity-35 transition-all duration-500"
-                      style={{ left: `${e.low}%`, width: `${e.high - e.low}%`, background: tone }}
-                    />
+                    <>
+                      <div
+                        className="absolute inset-y-0 rounded-full opacity-35 transition-all duration-500"
+                        style={{ left: `${e.low}%`, width: `${e.high - e.low}%`, background: tone }}
+                      />
+                      <div
+                        className="absolute inset-y-0 w-2.5 -translate-x-1/2 rounded-full transition-all duration-500"
+                        style={{ left: `${e.pct}%`, background: tone }}
+                      />
+                    </>
                   ) : null}
                   <div
                     className="absolute inset-y-0 w-[2px] bg-[var(--text)]"
@@ -94,8 +100,8 @@ export default function Progress() {
         {answered > 0 ? (
           <p className="mt-3 text-[13px] leading-snug text-[var(--text-2)]">
             Estimated exam scores, from the latest answer you gave to each question, including mocks
-            and practice tests. The shaded band is the likely range, which narrows as you answer
-            more. The line marks the {BLUEPRINT.passPct}% pass mark.
+            and practice tests. The dot is the estimate and the shaded band the likely range, which
+            narrows as you answer more. The line marks the {BLUEPRINT.passPct}% pass mark.
           </p>
         ) : null}
 
