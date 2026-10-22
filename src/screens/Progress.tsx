@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
 import { useStore } from '../state/store'
-import {
-  SIGNAL_COLOUR, partWorthColouring, projectedPartScore, topicMastery, topicSignal,
-} from '../lib/mastery'
+import { SIGNAL_COLOUR, topicMastery, topicSignal } from '../lib/mastery'
+import { estimateExam } from '../lib/estimate'
+import { BANK } from '../content'
 import { BLUEPRINT, PART_LABEL, STUDY_SLUGS, TOPICS_BY_PART } from '../lib/blueprint'
 import { dailyTarget, dayStreak, daysUntil, missedCount, volume } from '../lib/game'
 import type { Part } from '../lib/types'
@@ -16,6 +16,8 @@ import type { Part } from '../lib/types'
 export default function Progress() {
   const { state, bank } = useStore()
   const mastery = useMemo(() => topicMastery(state, bank), [state, bank])
+  // Every question, practice tests included: their answers are evidence too.
+  const estimate = useMemo(() => estimateExam(state, BANK), [state])
   const { answered, correct } = volume(state)
   const left = daysUntil(state.examDate)
   const target = dailyTarget(bank.length, left)
@@ -36,34 +38,37 @@ export default function Progress() {
       <div className="mx-auto w-full max-w-[560px]">
         <div className="grid grid-cols-2 gap-3">
           {(['regulations', 'market'] as Part[]).map((part) => {
-            const pct = projectedPartScore(mastery, part)
-            const passing = pct >= BLUEPRINT.passPct
-            const partSeen = TOPICS_BY_PART[part]
-              .reduce((n, t) => n + (mastery.get(t.id)?.seen ?? 0), 0)
-            // Quiet until the projection is measuring the reader rather
-            // than the part of the bank they have not reached yet.
-            const tone = partSeen === 0 || !partWorthColouring(mastery, part)
+            const e = estimate.parts[part]
+            // Quiet until the estimate is measuring the reader rather than
+            // the part of the bank they have not reached yet.
+            const tone = !e.ready
               ? 'var(--text-3)'
-              : passing ? 'var(--good)' : 'var(--bad)'
+              : e.pct >= BLUEPRINT.passPct ? 'var(--good)' : 'var(--bad)'
             return (
               <div key={part} className="card p-4">
                 <div className="text-[13px] font-bold text-[var(--text-2)]">
                   {PART_LABEL[part]}
                 </div>
                 <div className="num display text-[38px]" style={{ color: tone }}>
-                  {partSeen === 0 ? '—' : `${pct.toFixed(0)}%`}
+                  {e.answered === 0 ? '—' : `${e.pct.toFixed(0)}%`}
                 </div>
-                <div className="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-[var(--surface-2)]">
+                <div className="relative mt-1 h-2.5 w-full overflow-hidden rounded-full bg-[var(--surface-2)]">
+                  {e.answered > 0 ? (
+                    <div
+                      className="absolute inset-y-0 rounded-full opacity-35 transition-all duration-500"
+                      style={{ left: `${e.low}%`, width: `${e.high - e.low}%`, background: tone }}
+                    />
+                  ) : null}
                   <div
-                    className="h-full rounded-full transition-[width] duration-500"
-                    style={{ width: `${Math.min(100, partSeen === 0 ? 0 : pct)}%`, background: tone }}
+                    className="absolute inset-y-0 w-[2px] bg-[var(--text)]"
+                    style={{ left: `${BLUEPRINT.passPct}%` }}
                   />
                 </div>
                 <div className="mt-1.5 text-[12px] font-semibold text-[var(--text-2)]">
-                  {partSeen === 0
+                  {e.answered === 0
                     ? 'not started'
-                    : partWorthColouring(mastery, part)
-                      ? `projected · need ${BLUEPRINT.passPct}%`
+                    : e.ready
+                      ? `likely ${e.low.toFixed(0)}–${e.high.toFixed(0)}% · need ${BLUEPRINT.passPct}%`
                       : 'too early to call'}
                 </div>
               </div>
@@ -71,11 +76,26 @@ export default function Progress() {
           })}
         </div>
 
+        {estimate.ready ? (
+          <div className="card mt-3 flex items-center gap-3 px-4 py-3.5">
+            <span
+              className="num display text-[26px]"
+              style={{ color: estimate.passChance >= 0.5 ? 'var(--good)' : 'var(--bad)' }}
+            >
+              {passChanceLabel(estimate.passChance)}
+            </span>
+            <span className="flex-1 text-[14px] leading-snug text-[var(--text-2)]">
+              chance of passing if you sat the exam today. Passing takes {BLUEPRINT.passPct}% on
+              both parts.
+            </span>
+          </div>
+        ) : null}
+
         {answered > 0 ? (
           <p className="mt-3 text-[13px] leading-snug text-[var(--text-2)]">
-            These are projections of exam performance, not your score. They stay deliberately low
-            until you have answered enough of a topic to judge it — so a perfect quiz on one
-            section moves them only a little.
+            Estimated exam scores, from the latest answer you gave to each question, including mocks
+            and practice tests. The shaded band is the likely range, which narrows as you answer
+            more. The line marks the {BLUEPRINT.passPct}% pass mark.
           </p>
         ) : null}
 
@@ -142,6 +162,13 @@ export default function Progress() {
       </div>
     </div>
   )
+}
+
+/** Never prints 0% or 100%: neither is a thing the estimate can know. */
+function passChanceLabel(p: number): string {
+  if (p < 0.01) return '<1%'
+  if (p > 0.99) return '>99%'
+  return `${Math.round(p * 100)}%`
 }
 
 function Stat({ value, label }: { value: string | number; label: string }) {

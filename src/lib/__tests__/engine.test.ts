@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
-  ENOUGH_TO_JUDGE, partWorthColouring, projectedPartScore, topicMastery, topicSignal,
-  wilsonLowerBound,
+  ENOUGH_TO_JUDGE, topicSignal, wilsonLowerBound,
 } from '../mastery'
+import { estimateExam } from '../estimate'
 import { mergeState, emptyState, recordAnswer, recordCard } from '../merge'
 import { scoreAttempt } from '../score'
 import { composeMockExam, sectionQuiz, selectNextQuestion, shuffle } from '../select'
@@ -247,21 +247,6 @@ describe('selectNextQuestion', () => {
   })
 })
 
-describe('projectedPartScore', () => {
-  it('starts at zero and rises with demonstrated mastery', () => {
-    const bank = makeBank(12)
-    const fresh = emptyState('2026-10-07')
-    expect(projectedPartScore(topicMastery(fresh, bank), 'regulations')).toBe(0)
-
-    let studied = fresh
-    const now = Date.now()
-    for (const q of bank) for (let i = 0; i < 6; i++) studied = recordAnswer(studied, q.id, true, now)
-    const after = projectedPartScore(topicMastery(studied, bank), 'regulations')
-    expect(after).toBeGreaterThan(50)
-    expect(after).toBeLessThanOrEqual(100)
-  })
-})
-
 describe('sync codes', () => {
   it('generates codes in the documented shape', () => {
     for (let i = 0; i < 20; i++) {
@@ -445,51 +430,82 @@ describe('topicSignal', () => {
 })
 
 
-describe('partWorthColouring', () => {
-  // Regression: ISSUE-023 — one answer painted a part card red. The number
-  // is an average over every topic in the part, and an untouched topic
-  // contributes zero, so after one answer it is almost entirely absence of
-  // evidence being reported as failure. The topic rows below already
-  // withhold colour until three answers; this is the same rule one level up.
-  // Found by /qa on 2026-09-22
-  // Report: .gstack/qa-reports/qa-report-series3-2026-09-22.md
+describe('estimateExam', () => {
   const BANK = makeBank()
   const REG_TOPICS = TOPICS.filter((t) => t.part === 'regulations')
 
-  function stateWithAnswersIn(topicCount: number, perTopic: number): AppState {
+  /** Answer `perTopic` distinct questions in each of the first `topicCount` topics. */
+  function stateWithAnswersIn(topicCount: number, perTopic: number, accuracy = 1): AppState {
     let state = emptyState('2026-10-07')
     for (const topic of REG_TOPICS.slice(0, topicCount)) {
-      for (const q of BANK.filter((b) => b.topic === topic.id).slice(0, perTopic)) {
-        state = recordAnswer(state, q.id, true)
-      }
+      BANK.filter((b) => b.topic === topic.id).slice(0, perTopic).forEach((q, i) => {
+        state = recordAnswer(state, q.id, i < Math.round(accuracy * perTopic), 1)
+      })
     }
     return state
   }
 
-  it('stays quiet on an untouched part', () => {
-    const mastery = topicMastery(emptyState('2026-10-07'), BANK)
-    expect(partWorthColouring(mastery, 'regulations')).toBe(false)
+  it('reports nothing answered on an untouched part', () => {
+    const e = estimateExam(emptyState('2026-10-07'), BANK)
+    expect(e.parts.regulations.answered).toBe(0)
+    expect(e.ready).toBe(false)
   })
 
-  it('stays quiet after a single answer', () => {
-    const mastery = topicMastery(stateWithAnswersIn(1, 1), BANK)
-    expect(partWorthColouring(mastery, 'regulations')).toBe(false)
+  // Regression: the previous projection averaged Wilson lower bounds, so a
+  // reader answering 80% correctly on every topic was shown 65% and failing
+  // after forty answers a topic. The estimate must track true accuracy.
+  it('estimates close to the accuracy actually shown, without a low bias', () => {
+    const bank = makeBank(40)
+    let state = emptyState('2026-10-07')
+    for (const q of bank) {
+      const i = Number(q.id.split('#')[1])
+      state = recordAnswer(state, q.id, i % 5 !== 0, 1) // 80% correct everywhere
+    }
+    const e = estimateExam(state, bank)
+    expect(e.parts.regulations.pct).toBeGreaterThan(78)
+    expect(e.parts.regulations.pct).toBeLessThan(82)
+    expect(e.parts.regulations.low).toBeLessThan(e.parts.regulations.pct)
+    expect(e.parts.regulations.high).toBeGreaterThan(e.parts.regulations.pct)
+    expect(e.parts.regulations.passChance).toBeGreaterThan(0.8)
+    expect(e.passChance).toBeLessThanOrEqual(e.parts.regulations.passChance)
   })
 
-  it('stays quiet while fewer than half the topics have been judged', () => {
+  it('counts a question once, by its latest answer, however often it is drilled', () => {
+    let state = emptyState('2026-10-07')
+    const q = BANK.find((b) => b.part === 'regulations') as Question
+    for (let i = 0; i < 20; i++) state = recordAnswer(state, q.id, false, i)
+    state = recordAnswer(state, q.id, true, 21)
+    const e = estimateExam(state, BANK)
+    expect(e.parts.regulations.answered).toBe(1)
+  })
+
+  it('takes finished mock answers as evidence and ignores blanks and unfinished sittings', () => {
+    const qs = BANK.filter((b) => b.part === 'regulations').slice(0, 3)
+    const finished: ExamAttempt = {
+      id: 'a', mode: 'mock', startedAt: 0, finishedAt: 10, secondsLeft: 0,
+      qids: qs.map((q) => q.id), answers: [0, 1, null],
+    }
+    const open: ExamAttempt = { ...finished, id: 'b', finishedAt: null, answers: [0, 0, 0] }
+    const state = { ...emptyState('2026-10-07'), attempts: { a: finished, b: open } }
+    expect(estimateExam(state, BANK).parts.regulations.answered).toBe(2)
+  })
+
+  it('stays not ready while fewer than half the topics have been judged', () => {
     const half = Math.floor(REG_TOPICS.length / 2)
-    const mastery = topicMastery(stateWithAnswersIn(half - 1, ENOUGH_TO_JUDGE), BANK)
-    expect(partWorthColouring(mastery, 'regulations')).toBe(false)
+    expect(estimateExam(stateWithAnswersIn(half - 1, ENOUGH_TO_JUDGE), BANK).parts.regulations.ready).toBe(false)
   })
 
-  it('colours once half the topics have enough behind them', () => {
+  it('is ready once half the topics have enough behind them', () => {
     const needed = Math.ceil(REG_TOPICS.length / 2)
-    const mastery = topicMastery(stateWithAnswersIn(needed, ENOUGH_TO_JUDGE), BANK)
-    expect(partWorthColouring(mastery, 'regulations')).toBe(true)
+    expect(estimateExam(stateWithAnswersIn(needed, ENOUGH_TO_JUDGE), BANK).parts.regulations.ready).toBe(true)
   })
 
-  it('does not count a topic with fewer than ENOUGH_TO_JUDGE answers', () => {
-    const mastery = topicMastery(stateWithAnswersIn(REG_TOPICS.length, ENOUGH_TO_JUDGE - 1), BANK)
-    expect(partWorthColouring(mastery, 'regulations')).toBe(false)
+  it('does not let a strong reader fail on thin topics, nor a weak one pass', () => {
+    const strong = estimateExam(stateWithAnswersIn(REG_TOPICS.length, 10, 0.9), BANK).parts.regulations
+    const weak = estimateExam(stateWithAnswersIn(REG_TOPICS.length, 10, 0.5), BANK).parts.regulations
+    expect(strong.pct).toBeGreaterThan(80)
+    expect(strong.passChance).toBeGreaterThan(0.9)
+    expect(weak.pct).toBeLessThan(60)
+    expect(weak.passChance).toBeLessThan(0.1)
   })
 })

@@ -1,5 +1,5 @@
 import type { AppState, Part, Question, QuestionRecord, TopicId } from './types.js'
-import { TOPICS, TOPICS_BY_PART } from './blueprint.js'
+import { TOPICS } from './blueprint.js'
 
 /** Confidence level for the Wilson interval. 1.96 ≈ 95%. */
 const Z = 1.96
@@ -67,20 +67,6 @@ export function topicMastery(state: AppState, bank: Question[]): Map<TopicId, To
   return byTopic
 }
 
-/**
- * Projected percentage for one part, as a blueprint-weighted average of topic
- * mastery. Topics with no data contribute 0, so the projection starts
- * pessimistic and climbs as evidence arrives — the right direction to be wrong
- * in when the cost of overconfidence is failing the exam.
- */
-export function projectedPartScore(mastery: Map<TopicId, TopicMastery>, part: Part): number {
-  let total = 0
-  for (const t of TOPICS_BY_PART[part]) {
-    total += t.weight * (mastery.get(t.id)?.mastery ?? 0)
-  }
-  return total * 100
-}
-
 /** How a topic's standing should read to a person, as opposed to the engine. */
 export interface TopicSignal {
   /** What to show: a plain record of what happened, not a statistic. */
@@ -91,26 +77,6 @@ export interface TopicSignal {
 
 /** Below this many answers, a topic's accuracy is not worth colouring. */
 export const ENOUGH_TO_JUDGE = 3
-
-/**
- * Whether a part's projection has enough behind it to be coloured.
- *
- * The projection averages Wilson bounds across every topic in the part, and a
- * topic with no data contributes zero. So after one answer the number is
- * almost entirely absence of evidence — and it was being painted red, which
- * reads as failure rather than as "ask me later". The topic rows below it
- * already withhold colour until three answers exist; this is the same rule
- * one level up. Half the topics having real data is the point at which the
- * average is measuring the reader rather than the empty bank.
- */
-export function partWorthColouring(
-  mastery: Map<TopicId, TopicMastery>,
-  part: Part,
-): boolean {
-  const topics = TOPICS_BY_PART[part]
-  const judged = topics.filter((t) => (mastery.get(t.id)?.seen ?? 0) >= ENOUGH_TO_JUDGE).length
-  return judged * 2 >= topics.length
-}
 
 /**
  * What to show a person about a topic.
