@@ -4,6 +4,7 @@ import {
 } from 'react'
 import type { AppState, ExamAttempt, Question } from '../lib/types'
 import { emptyState, mergeState, recordAnswer, recordCard } from '../lib/merge'
+import { recordPoints } from '../lib/game'
 import { loadState, saveState } from './db'
 import { SYNC_URL, deleteRemote, syncNow, type SyncStatus } from './sync'
 import { BANK } from '../content'
@@ -67,6 +68,7 @@ export function reducer(store: Store, action: Action): Store {
       return { ...store, state: action.state, pit: action.pit, ready: true }
 
     case 'answer': {
+      const prevRecord = store.state.questions[action.question.id]
       const streak = action.correct ? store.session.streak + 1 : 0
       const print: TapePrint = {
         id: ++printId,
@@ -77,7 +79,10 @@ export function reducer(store: Store, action: Action): Store {
       return {
         ...store,
         revision: store.revision + 1,
-        state: recordAnswer(store.state, action.question.id, action.correct, action.at),
+        state: recordAnswer(
+          store.state, action.question.id, action.correct, action.at,
+          (prevRecord ? recordPoints(prevRecord, action.question) : 0) + action.delta,
+        ),
         session: {
           ...store.session,
           streak,

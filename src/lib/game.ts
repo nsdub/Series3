@@ -12,7 +12,7 @@ import { BLUEPRINT } from './blueprint.js'
  */
 
 /** Points a correct answer earns, before the streak multiplier. */
-const BASE_POINTS: Record<Difficulty, number> = { 1: 25, 2: 50, 3: 100 }
+export const BASE_POINTS: Record<Difficulty, number> = { 1: 25, 2: 50, 3: 100 }
 
 /** Streak thresholds. Names come from the exchange, not from nowhere. */
 export const STREAK_TIERS = [
@@ -54,16 +54,21 @@ export function scoreFor(q: Question, correct: boolean, streak: number): number 
 }
 
 /**
- * Total score, derived from the answer record rather than stored.
+ * Points a question's record has earned so far: the stored total, or for a
+ * record written before totals were stored, base points per correct answer.
+ */
+export function recordPoints(rec: { correct: number; points?: number }, q: Question): number {
+  return rec.points ?? rec.correct * BASE_POINTS[q.difficulty]
+}
+
+/**
+ * Total score: the sum of every question's earned points.
  *
- * Deriving it means it cannot drift out of step with what was actually
- * answered, and it survives the per-question merge without needing a conflict
- * rule of its own: two devices that answered different questions produce the
- * right total once their records are merged.
- *
- * The streak multiplier is deliberately not replayed here. It belongs to the
- * sitting it was earned in, and reconstructing it from a merged record would
- * make the same history score differently depending on sync order.
+ * Each record carries the points it earned, streak multipliers included, so
+ * the total is exactly the sum of the "+N" the reader saw after each answer.
+ * It used to count base points only, which made the total rise by less than
+ * the "+N" on any streak. Kept per record, it survives the per-question merge
+ * with no conflict rule of its own.
  */
 export function totalScore(state: AppState, bank: Question[]): number {
   const byId = new Map(bank.map((q) => [q.id, q]))
@@ -71,7 +76,7 @@ export function totalScore(state: AppState, bank: Question[]): number {
   for (const rec of Object.values(state.questions)) {
     const q = byId.get(rec.qid)
     if (!q) continue
-    total += rec.correct * BASE_POINTS[q.difficulty]
+    total += recordPoints(rec, q)
   }
   return total
 }

@@ -3,6 +3,8 @@ import {
   ENOUGH_TO_JUDGE, topicSignal, wilsonLowerBound,
 } from '../mastery'
 import { estimateExam } from '../estimate'
+import { recordPoints, totalScore } from '../game'
+import { parseState } from '../state-schema'
 import { mergeState, emptyState, recordAnswer, recordCard } from '../merge'
 import { scoreAttempt } from '../score'
 import { composeMockExam, sectionQuiz, selectNextQuestion, shuffle } from '../select'
@@ -507,5 +509,42 @@ describe('estimateExam', () => {
     expect(strong.passChance).toBeGreaterThan(0.9)
     expect(weak.pct).toBeLessThan(60)
     expect(weak.passChance).toBeLessThan(0.1)
+  })
+})
+
+describe('score', () => {
+  const bank = makeBank(2)
+  const q = bank[0] as Question // difficulty 2: 50 base points
+
+  // Regression: the "+N" after an answer included the streak multiplier, but
+  // the total counted base points only, so on a streak the total rose by less
+  // than the reader was shown.
+  it('adds exactly the points shown after each answer, multipliers included', () => {
+    let state = emptyState('2026-10-07')
+    state = recordAnswer(state, q.id, true, 1, 63)
+    expect(totalScore(state, bank)).toBe(63)
+    state = recordAnswer(state, q.id, true, 2, 63 + 100)
+    expect(totalScore(state, bank)).toBe(163)
+  })
+
+  it('keeps the total when an answer earns nothing', () => {
+    let state = recordAnswer(emptyState('2026-10-07'), q.id, true, 1, 50)
+    state = recordAnswer(state, q.id, false, 2, 50)
+    expect(totalScore(state, bank)).toBe(50)
+  })
+
+  it('counts base points for records written before points were stored', () => {
+    let state = recordAnswer(emptyState('2026-10-07'), q.id, true, 1)
+    state = recordAnswer(state, q.id, true, 2)
+    expect(state.questions[q.id]?.points).toBeUndefined()
+    expect(totalScore(state, bank)).toBe(100)
+    expect(recordPoints(state.questions[q.id]!, q)).toBe(100)
+  })
+
+  it('accepts stored points in a synced document and refuses nonsense', () => {
+    const state = recordAnswer(emptyState('2026-10-07'), q.id, true, 1, 63)
+    expect(parseState(state)).not.toBeNull()
+    const bad = { ...state, questions: { [q.id]: { ...state.questions[q.id]!, points: -5 } } }
+    expect(parseState(bad)).toBeNull()
   })
 })

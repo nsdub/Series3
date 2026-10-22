@@ -135,6 +135,7 @@ export function recordAnswer(
   qid: string,
   correct: boolean,
   now: number = Date.now(),
+  points?: number,
 ): AppState {
   const prev = state.questions[qid]
   const recent = [...(prev?.recent ?? []), correct].slice(-8)
@@ -145,6 +146,10 @@ export function recordAnswer(
     recent,
     lastAt: now,
   }
+  // The caller passes the record's new running total; without one, whatever
+  // the record already carried is kept.
+  const total = points ?? prev?.points
+  if (total !== undefined) next.points = total
   return { ...state, questions: { ...state.questions, [qid]: next } }
 }
 

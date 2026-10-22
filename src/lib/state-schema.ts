@@ -98,6 +98,7 @@ export function isAppState(value: unknown): value is AppState {
   return (
     everyEntry(v.questions, LIMITS.questions, (key, r) =>
       isObject(r) && r.qid === key && isCount(r.seen) && isCount(r.correct) && isTime(r.lastAt) &&
+      (r.points === undefined || (isCount(r.points) && r.points <= 1_000_000)) &&
       Array.isArray(r.recent) && r.recent.length <= LIMITS.recent &&
       r.recent.every((x) => typeof x === 'boolean')) &&
     everyEntry(v.cards, LIMITS.cards, (key, r) =>

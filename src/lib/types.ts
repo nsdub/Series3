@@ -53,6 +53,12 @@ export interface QuestionRecord {
   recent: boolean[]
   /** Epoch ms of the last answer. Sole basis for last-write-wins merge. */
   lastAt: number
+  /**
+   * Points earned on this question, streak multipliers included, so the score
+   * is the sum of the "+N" the reader saw. Absent on records written before
+   * points were stored; those count base points per correct answer.
+   */
+  points?: number
 }
 
 /**

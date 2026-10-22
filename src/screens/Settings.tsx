@@ -222,8 +222,16 @@ export default function Settings({ onClose }: { onClose: () => void }) {
           No account and no personal details: sync stores only your answers, reading marks and
           exam date under your code.
         </p>
+        <p className="mb-2 flex justify-center gap-4 text-[13px] font-semibold">
+          <a href="https://series3.vercel.app/privacy/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>
+            Privacy policy
+          </a>
+          <a href="https://series3.vercel.app/support/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>
+            Support
+          </a>
+        </p>
         <p className="num text-center text-[12px] text-[var(--text-3)]">
-          Series 3 · v{__APP_VERSION__}
+          Series 3 Exam Prep · v{__APP_VERSION__}
         </p>
       </div>
     </div>

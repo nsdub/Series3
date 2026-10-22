@@ -84,7 +84,7 @@ National Futures Association, FINRA or the CFTC.
 
 - Icon (512 × 512): `assets/play-icon-512.png`, drawn by `npm run icons`.
 - Feature graphic (1024 × 500): `docs/store/screenshots/play/feature-graphic.png`.
-- Phone screenshots (1200 × 2400, the emulator's 1080 × 2400 padded to Play's 2:1 limit on the app's ground): `docs/store/screenshots/play/01…05`.
+- Phone screenshots (1350 × 2400, the emulator's 1080 × 2400 padded to the 9:16 ratio Play requires, on the app's ground): `docs/store/screenshots/play/01…05`.
 
 ## Releases
 
