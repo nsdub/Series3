@@ -7,7 +7,6 @@ import Exam from './screens/Exam'
 import Settings from './screens/Settings'
 import { useStore } from './state/store'
 import { useBackDismiss, useTabHistory } from './lib/history'
-import { useUpdateReady } from './state/updates'
 
 // 23 markdown sections plus a markdown renderer, fetched only when opened so
 // they stay out of the path to the first question.
@@ -46,7 +45,6 @@ export default function App() {
     if (next === 'learn' && screen === 'learn') setLearnRoot((n) => n + 1)
     else goToTab(next)
   }
-  const update = useUpdateReady()
   useBackDismiss(settingsOpen, () => setSettingsOpen(false))
 
   if (!ready) return <div className="grid h-full place-items-center"><Loading /></div>
@@ -61,22 +59,6 @@ export default function App() {
       {inExam ? null : (
         <ScoreBar onOpenSettings={() => setSettingsOpen(true)} />
       )}
-
-      {update.ready ? (
-        <button
-          type="button"
-          onClick={update.apply}
-          className="enter mx-4 mb-2 flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-left"
-          style={{ background: 'var(--accent-wash)', border: '1px solid rgba(149, 129, 255, .4)' }}
-        >
-          <span className="text-[13px] font-semibold text-[var(--text)]">
-            A new version is ready
-          </span>
-          <span className="ml-auto text-[13px] font-semibold" style={{ color: 'var(--accent)' }}>
-            Update
-          </span>
-        </button>
-      ) : null}
 
       {screen === 'drill' ? <Drill /> : null}
       {screen === 'progress' ? <Progress /> : null}

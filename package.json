@@ -17,10 +17,16 @@
     "typecheck": "tsc -b --noEmit",
     "icons": "python3 scripts/make-icons.py",
     "lint": "eslint .",
-    "check:ids": "tsx scripts/check-removed-ids.ts",
-    "check:offline": "tsx scripts/check-offline.ts"
+    "check:ids": "tsx scripts/check-removed-ids.ts"
   },
   "dependencies": {
+    "@capacitor/android": "^8.5.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.5.3",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.5.3",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.4",
     "@fontsource/instrument-sans": "^5.3.0",
     "@fontsource/instrument-serif": "^5.3.0",
     "@vercel/blob": "^2.8.0",
@@ -30,6 +36,8 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.5.3",
     "@eslint/js": "^9.39.5",
     "@tailwindcss/vite": "^4.1.14",
     "@testing-library/react": "^16.3.3",
@@ -47,7 +55,6 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.70.1",
     "vite": "^7.1.9",
-    "vite-plugin-pwa": "^1.0.3",
     "vitest": "^3.2.4"
   }
 }
