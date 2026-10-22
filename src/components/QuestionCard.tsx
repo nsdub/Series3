@@ -5,6 +5,7 @@ import { topicLabel } from '../lib/blueprint'
 import { shuffle } from '../lib/select'
 import Icon from './Icon'
 import Glossed from './Glossed'
+import { feelVerdict } from '../lib/haptics'
 
 export interface CardOutcome { correct: boolean; chosen: number }
 
@@ -58,6 +59,8 @@ export default function QuestionCard({
   function pick(originalIndex: number) {
     if (locked) return
     setChosen(originalIndex)
+    // Never during a mock: a buzz would give the answer away.
+    if (showResult) feelVerdict(originalIndex === question.answer)
     onAnswer({ correct: originalIndex === question.answer, chosen: originalIndex })
   }
 

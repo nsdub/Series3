@@ -1,6 +1,7 @@
 import { openDB, type IDBPDatabase } from 'idb'
 import type { AppState } from '../lib/types'
-import { emptyState } from '../lib/merge'
+import { emptyState, mergeState } from '../lib/merge'
+import { backupState, readBackup } from './native-backup'
 import { migrateState } from '../lib/state-schema'
 
 const DB_NAME = 'pit-series3'
@@ -30,10 +31,15 @@ function db(): Promise<IDBPDatabase> {
  */
 export async function loadState(): Promise<AppState> {
   try {
-    const stored: unknown = await (await db()).get(STORE, KEY)
-    return migrateState(stored) ?? emptyState()
+    const stored = migrateState(await (await db()).get(STORE, KEY))
+    // The file copy survives iOS clearing the web view's storage. Merging is
+    // per record and last-write-wins, so whichever copy is newer wins each
+    // record and nothing is lost when both are present.
+    const backup = migrateState(await readBackup())
+    if (stored && backup) return mergeState(stored, backup)
+    return stored ?? backup ?? emptyState()
   } catch {
-    return emptyState()
+    return migrateState(await readBackup()) ?? emptyState()
   }
 }
 
@@ -43,4 +49,5 @@ export async function saveState(state: AppState): Promise<void> {
   } catch {
     // Storage unavailable. The session still works from memory.
   }
+  await backupState(state)
 }
