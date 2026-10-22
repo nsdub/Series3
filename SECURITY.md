@@ -1,7 +1,6 @@
 # Security
 
-Nobody monitors this repository, and reports are not acted on. If you run a deployment of this
-code, this is the security model you are operating, and fixing problems in it is up to you.
+The security model of the sync service, and what counts as a vulnerability in it.
 
 ## The sync model, and what counts as a vulnerability
 

@@ -2,7 +2,7 @@
   "name": "series3",
   "private": true,
   "version": "1.0.0",
-  "license": "CC0-1.0",
+  "license": "UNLICENSED",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -24,6 +24,7 @@
     "@capacitor/android": "^8.5.3",
     "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.5.3",
+    "@capacitor/filesystem": "^8.1.5",
     "@capacitor/haptics": "^8.0.2",
     "@capacitor/ios": "^8.5.3",
     "@capacitor/splash-screen": "^8.0.2",

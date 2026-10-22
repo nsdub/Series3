@@ -1,8 +1,19 @@
-# Working on a copy
+# Authoring
 
-This repository is unmaintained, and nobody reviews issues or pull requests. This guide is for
-anyone running or changing their own fork: how the content is authored and what the checks
-enforce.
+How the content is authored and what the checks enforce.
+
+## Scope: only what the exam tests
+
+Everything in the app has to sit inside one of the subject areas of NFA's Series 3 outline
+(`content/sources/nfa-series3-outline.txt`). The outline is not an exhaustive list of questions, so a
+concept squarely inside a listed area is in scope even when the outline does not name it; a topic
+that belongs to no listed area is not, however often other prep material covers it. On 2026-10-22
+the whole app was audited on this test and the following were removed: AML and ethics training,
+Series 30/31/32/34 material, retail forex and RFEDs, swaps, security futures, foreign futures,
+Part 190 bankruptcy detail, account transfers, business continuity, heightened supervision,
+reparations procedure, chart patterns and moving averages, named government reports, the
+Commitments of Traders report, the Greeks beyond delta, option class and series, and named
+spreads beyond crush, crack and NOB. Do not add them back.
 
 ## Setup
 
@@ -13,8 +24,7 @@ npm install
 npm run dev
 ```
 
-The CI workflow in `.github/workflows/ci.yml` runs these on every pull request and push to `main`
-in a fork:
+The CI workflow in `.github/workflows/ci.yml` runs these on every pull request and push to `main`:
 
 ```bash
 npm run lint
@@ -105,10 +115,10 @@ Doing this once before each exam season is enough.
 
 ## Releases
 
-`VERSION` holds the version shown in Settings. Bump it with `package.json` in a commit titled
-`Release x.y.z`.
+`VERSION` holds the version shown in Settings and in the stores, `BUILD` the store build number.
+[release.md](release.md) has the steps.
 
-## Licence
+## Ownership
 
-Code and content are public domain under CC0 (`LICENSE`), except `content/sources/`; see
+Code and content are proprietary to Citrus Industries Ltd, except `content/sources/`; see
 `content/README.md`.
