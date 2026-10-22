@@ -1,10 +1,10 @@
 """
-Generates the PWA icons.
+Generates the source images for the app icon and splash screen.
 
-The manifest referenced icon-192.png and icon-512.png that were never created,
-so installing to a home screen produced no icon at all. Drawing them here
-rather than committing binaries by hand keeps the mark in step with the
-palette: change the colours below and re-run `npm run icons`.
+Drawing them here rather than committing binaries by hand keeps the mark in
+step with the palette: change the colours below and run `npm run icons`, which
+writes assets/ and then has @capacitor/assets cut every size iOS and Android
+need into ios/ and android/.
 
 The mark is a rising step chart on the app's violet, the last bar gold, with a
 green tick sitting on the corner. It has to read at 48px on a home screen,
@@ -21,17 +21,25 @@ WHITE = (255, 255, 255)
 SS = 4  # supersample factor, for clean edges without antialiasing artefacts
 
 
-def draw_icon(size: int, maskable: bool) -> Image.Image:
+GROUND = (11, 9, 21)  # the app's background, #0B0915
+
+
+def draw_icon(size: int, maskable: bool, field: bool = True) -> Image.Image:
+    """
+    The mark on a square. The stores and launchers round the corners
+    themselves, so the square is full-bleed. A maskable (adaptive) icon is
+    cropped to whatever shape the launcher uses, so it keeps the artwork inside
+    the safe zone; `field=False` leaves its background transparent, for the
+    Android foreground layer.
+    """
     s = size * SS
     img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
 
-    # A maskable icon is cropped to whatever shape the launcher uses, so it
-    # fills the square and keeps the artwork inside the safe zone.
-    radius = 0 if maskable else int(s * 0.22)
-    pad = int(s * (0.24 if maskable else 0.17))
+    pad = int(s * (0.30 if maskable else 0.20))
 
-    d.rounded_rectangle([0, 0, s - 1, s - 1], radius=radius, fill=FIELD)
+    if field:
+        d.rectangle([0, 0, s - 1, s - 1], fill=FIELD)
 
     inner = s - pad * 2
     bar_w = int(inner * 0.20)
@@ -53,26 +61,26 @@ def draw_icon(size: int, maskable: bool) -> Image.Image:
     return img.resize((size, size), Image.LANCZOS)
 
 
-TARGETS = [
-    ("icon-192.png", 192, False),
-    ("icon-512.png", 512, False),
-    ("icon-maskable-512.png", 512, True),
-    ("apple-touch-icon.png", 180, False),
-]
+import os
 
-for name, size, maskable in TARGETS:
-    draw_icon(size, maskable).save(f"public/{name}")
+os.makedirs("assets", exist_ok=True)
 
-# The scalable mark for the browser tab, hand-written to match.
-SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Series 3">
-  <rect width="64" height="64" rx="14" fill="#6B3AE8"/>
-  <rect x="11" y="37" width="9" height="16" rx="3" fill="#FFFFFF" opacity=".88"/>
-  <rect x="24.5" y="27" width="9" height="26" rx="3" fill="#FFFFFF" opacity=".88"/>
-  <rect x="38" y="11" width="9" height="42" rx="3" fill="#FFC531"/>
-  <circle cx="49" cy="15" r="7" fill="#17C77C" stroke="#1B1033" stroke-width="2.4"/>
-</svg>
-"""
-with open("public/icon.svg", "w") as f:
-    f.write(SVG)
+# iOS takes one opaque 1024 square; an alpha channel gets the binary rejected.
+draw_icon(1024, False).convert("RGB").save("assets/icon-only.png")
+# Android adaptive icon: the mark on a transparent layer over a flat field.
+draw_icon(1024, True, field=False).save("assets/icon-foreground.png")
+Image.new("RGB", (1024, 1024), FIELD).save("assets/icon-background.png")
+# The Play listing's own 512 icon.
+draw_icon(512, False).convert("RGB").save("assets/play-icon-512.png")
 
-print(f"Wrote {len(TARGETS) + 1} icons to public/")
+# Splash: the mark small and centred on the app's ground, light and dark alike,
+# so launch reads as the app opening rather than as a flash.
+for name in ("splash.png", "splash-dark.png"):
+    splash = Image.new("RGB", (2732, 2732), GROUND)
+    mark = draw_icon(420, False)
+    rounded = Image.new("L", (420, 420), 0)
+    ImageDraw.Draw(rounded).rounded_rectangle([0, 0, 419, 419], radius=92, fill=255)
+    splash.paste(mark, ((2732 - 420) // 2, (2732 - 420) // 2), rounded)
+    splash.save(f"assets/{name}")
+
+print("Wrote assets/: icon-only, icon-foreground, icon-background, play-icon-512, splash, splash-dark")

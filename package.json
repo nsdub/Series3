@@ -1,7 +1,7 @@
 {
   "name": "series3",
   "private": true,
-  "version": "1.9.0",
+  "version": "1.0.0",
   "license": "CC0-1.0",
   "type": "module",
   "engines": {
@@ -10,12 +10,13 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "sync": "npm run build && cap sync",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "validate:content": "tsx scripts/validate-content.ts",
     "typecheck": "tsc -b --noEmit",
-    "icons": "python3 scripts/make-icons.py",
+    "icons": "python3 scripts/make-icons.py && capacitor-assets generate --ios --android --iconBackgroundColor '#6B3AE8' --splashBackgroundColor '#0B0915' --splashBackgroundColorDark '#0B0915'",
     "lint": "eslint .",
     "check:ids": "tsx scripts/check-removed-ids.ts"
   },
