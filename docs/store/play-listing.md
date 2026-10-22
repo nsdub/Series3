@@ -61,7 +61,7 @@ National Futures Association, FINRA or the CFTC.
 
 ## Contact details
 
-- Email: CONTACT_EMAIL (see site/README.md)
+- Email: frenzy-caddy-snowy@duck.com
 - Website: https://series3.vercel.app/support/
 - Privacy policy: https://series3.vercel.app/privacy/
 

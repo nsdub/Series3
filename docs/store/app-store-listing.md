@@ -73,6 +73,7 @@ series 3,nfa,finra,futures,commodity,exam prep,practice test,cftc,options,associ
 - **Support URL:** https://series3.vercel.app/support/
 - **Privacy policy URL:** https://series3.vercel.app/privacy/
 - **Marketing URL:** none.
+- **Contact email (App Review and support):** frenzy-caddy-snowy@duck.com
 
 ## Screenshots
 
