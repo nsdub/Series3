@@ -1,5 +1,14 @@
 import type { AppState } from '../lib/types'
 
+/**
+ * The sync endpoint. A release build runs from the app's own bundle on the
+ * phone, not from the server, so its address is absolute. Development and
+ * tests use a relative one; VITE_API_ORIGIN overrides both.
+ */
+const API_ORIGIN = import.meta.env.VITE_API_ORIGIN
+  ?? (import.meta.env.PROD ? 'https://series3.vercel.app' : '')
+export const SYNC_URL = `${API_ORIGIN}/api/sync`
+
 export type SyncStatus = 'idle' | 'syncing' | 'ok' | 'error' | 'offline'
 
 export interface SyncOutcome {
@@ -35,7 +44,7 @@ export async function syncNow(state: AppState): Promise<SyncOutcome> {
   }
 
   try {
-    const response = await fetch('/api/sync', {
+    const response = await fetch(SYNC_URL, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ syncCode: state.syncCode, state }),
@@ -77,7 +86,7 @@ export async function syncNow(state: AppState): Promise<SyncOutcome> {
  */
 export async function deleteRemote(syncCode: string): Promise<{ ok: boolean; message?: string }> {
   try {
-    const response = await fetch('/api/sync', {
+    const response = await fetch(SYNC_URL, {
       method: 'DELETE',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ syncCode }),

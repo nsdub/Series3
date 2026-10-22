@@ -5,7 +5,7 @@ import {
 import type { AppState, ExamAttempt, Question } from '../lib/types'
 import { emptyState, mergeState, recordAnswer, recordCard } from '../lib/merge'
 import { loadState, saveState } from './db'
-import { deleteRemote, syncNow, type SyncStatus } from './sync'
+import { SYNC_URL, deleteRemote, syncNow, type SyncStatus } from './sync'
 import { BANK } from '../content'
 import { PRACTICE_QIDS } from '../content/practice'
 import { generateSyncCode } from '../lib/sync-code'
@@ -329,11 +329,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         if (revisionRef.current !== syncedRevision.current) {
           const code = stateRef.current.syncCode
           if (code && 'sendBeacon' in navigator) {
+            // text/plain, because the endpoint is on another origin and a
+            // beacon cannot make the preflight a JSON body would need. The
+            // endpoint parses a string body as JSON.
             const body = new Blob(
               [JSON.stringify({ syncCode: code, state: stateRef.current })],
-              { type: 'application/json' },
+              { type: 'text/plain' },
             )
-            if (navigator.sendBeacon('/api/sync', body)) {
+            if (navigator.sendBeacon(SYNC_URL, body)) {
               syncedRevision.current = revisionRef.current
               return
             }

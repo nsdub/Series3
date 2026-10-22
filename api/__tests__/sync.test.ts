@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { handleDelete, handleSync, isAppState, type StoreAdapter } from '../sync'
+import handler, { handleDelete, handleSync, isAppState, type StoreAdapter } from '../sync'
 import { createRateLimiter, clientKey } from '../_rate-limit'
 import { recordCard } from '../../src/lib/merge'
 import { emptyState, recordAnswer } from '../../src/lib/merge'
@@ -172,5 +172,36 @@ describe('rate limiter', () => {
     expect(clientKey({ 'x-real-ip': '1.2.3.4' })).toBe('1.2.3.4')
     expect(clientKey({ 'x-forwarded-for': '5.6.7.8, 10.0.0.1' })).toBe('5.6.7.8')
     expect(clientKey({})).toBe('unknown')
+  })
+})
+
+describe('CORS for the native apps', () => {
+  function fakeRes() {
+    const headers: Record<string, string> = {}
+    const res = {
+      statusCode: 0,
+      headers,
+      status(code: number) { res.statusCode = code; return res },
+      json() {},
+      setHeader(name: string, value: string) { headers[name] = value },
+      end() {},
+    }
+    return res
+  }
+
+  it('answers a preflight from the iOS and Android web views', async () => {
+    for (const origin of ['capacitor://localhost', 'https://localhost']) {
+      const res = fakeRes()
+      await handler({ method: 'OPTIONS', headers: { origin } }, res)
+      expect(res.statusCode).toBe(204)
+      expect(res.headers['access-control-allow-origin']).toBe(origin)
+      expect(res.headers['access-control-allow-methods']).toContain('POST')
+    }
+  })
+
+  it('gives any other origin no CORS headers', async () => {
+    const res = fakeRes()
+    await handler({ method: 'OPTIONS', headers: { origin: 'https://example.com' } }, res)
+    expect(res.headers['access-control-allow-origin']).toBeUndefined()
   })
 })

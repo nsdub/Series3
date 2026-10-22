@@ -163,9 +163,34 @@ interface VercelResponse {
   end: () => void
 }
 
+/**
+ * The origins the native apps' web views report. The app's bundle is served
+ * from inside the app, so every request to this endpoint is cross-origin and
+ * needs CORS. Only these origins are allowed; a web page elsewhere gets no
+ * CORS headers and its browser refuses it the response.
+ */
+export const APP_ORIGINS = new Set(['capacitor://localhost', 'https://localhost', 'http://localhost'])
+
+function allowCors(req: VercelRequest, res: VercelResponse): void {
+  const origin = req.headers.origin
+  if (typeof origin === 'string' && APP_ORIGINS.has(origin)) {
+    res.setHeader('access-control-allow-origin', origin)
+    res.setHeader('access-control-allow-methods', 'POST, DELETE, OPTIONS')
+    res.setHeader('access-control-allow-headers', 'content-type')
+    res.setHeader('access-control-max-age', '86400')
+    res.setHeader('vary', 'origin')
+  }
+}
+
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
+  allowCors(req, res)
+  if (req.method === 'OPTIONS') {
+    res.status(204).end()
+    return
+  }
+
   if (req.method !== 'POST' && req.method !== 'DELETE') {
-    res.setHeader('allow', 'POST, DELETE')
+    res.setHeader('allow', 'POST, DELETE, OPTIONS')
     res.status(405).json({ error: 'Use POST or DELETE.' })
     return
   }
