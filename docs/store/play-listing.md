@@ -1,7 +1,8 @@
 # Google Play listing
 
 Paste-ready text for Play Console → Grow → Store presence → Main store listing. The limits are
-Play's. The full description is the App Store one ([app-store-listing.md](app-store-listing.md)).
+Play's. The full description matches the App Store one ([app-store-listing.md](app-store-listing.md));
+`scripts/play.py listing` uploads this file as written.
 
 ## App name (30)
 
@@ -13,7 +14,45 @@ Series 3 Exam Prep
 
 ## Full description (4000)
 
-The App Store description, unchanged.
+Pass the Series 3 National Commodity Futures Examination with practice that tells you where you
+stand.
+
+1,020 PRACTICE QUESTIONS
+Original multiple-choice and true/false questions across every subject area of NFA's Series 3
+outline, Market Knowledge and Regulations. Every question has a written explanation and cites the
+NFA rule or CFTC regulation behind it.
+
+ONLY WHAT THE EXAM COVERS
+Everything in the app was checked against NFA's published outline, and anything outside it was
+left out. No hours lost on material from other exams.
+
+YOUR ESTIMATED SCORE
+See your likely score on each part, the range it could fall in, and your chance of passing both
+parts if you sat the exam today. Passing takes 70% on each part separately, and the estimate
+treats it that way.
+
+FULL-LENGTH MOCK EXAMS
+120 questions in the real proportions, a 150-minute clock, and a pass or fail scored part by part.
+Two fixed practice tests are held out of the drill entirely, so they are a cold read. Flag
+questions as you go and review them at the end.
+
+ADAPTIVE DRILLING
+The drill concentrates on your weakest topics, weighted by how heavily the exam tests them. Every
+question you missed waits in your misses list until you get it right.
+
+A STUDY GUIDE FOR EVERY TOPIC
+23 sections written for someone who knows finance but not futures-industry convention, with the
+traps and the exam favourites called out. Tap any abbreviation or term for its definition.
+
+FLASHCARDS FOR THE MUST-KNOW FACTS
+The numbers and rules worth memorising, as flashcards.
+
+WORKS OFFLINE
+Everything is on your phone. Optional sync carries your progress to another device with a code,
+with no account and no email.
+
+Series 3 Exam Prep is independent study material. It is not affiliated with or endorsed by
+National Futures Association, FINRA or the CFTC.
 
 ## Category and tags
 
@@ -45,7 +84,7 @@ The App Store description, unchanged.
 
 - Icon (512 × 512): `assets/play-icon-512.png`, drawn by `npm run icons`.
 - Feature graphic (1024 × 500): `docs/store/screenshots/play/feature-graphic.png`.
-- Phone screenshots (1080 × 2160): `docs/store/screenshots/play/01…05`.
+- Phone screenshots (1200 × 2400, the emulator's 1080 × 2400 padded to Play's 2:1 limit on the app's ground): `docs/store/screenshots/play/01…05`.
 
 ## Releases
 
