@@ -16,6 +16,11 @@ const config: CapacitorConfig = {
       launchAutoHide: true,
       backgroundColor: '#0B0915',
     },
+    // Android draws the app edge to edge; light icons on the dark ground.
+    SystemBars: {
+      style: 'DARK',
+      initialViewportFitValueHint: 'cover',
+    },
     StatusBar: {
       style: 'DARK',
       backgroundColor: '#0B0915',
