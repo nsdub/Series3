@@ -265,7 +265,7 @@
         "An equity portfolio hedge"
       ],
       "answer": 0,
-      "explanation": "A direct hedge in the same commodity uses a one-to-one ratio. Cross hedges, duration-based hedges, and beta-adjusted equity hedges all require a ratio reflecting the relationship between the positions.",
+      "explanation": "A direct hedge in the same commodity uses a one-to-one ratio. Cross hedges and beta-adjusted equity hedges both require a ratio reflecting the relationship between the positions.",
       "citation": "Hedging theory",
       "difficulty": 2
     },
@@ -715,21 +715,6 @@
       "explanation": "$77.20 minus $78.05 equals minus $0.85, quoted as 85 cents under.",
       "citation": "Standard futures market convention",
       "difficulty": 1
-    },
-    {
-      "id": "mk.basis.053",
-      "format": "mc",
-      "prompt": "An interest-rate hedge ratio is typically based on:",
-      "options": [
-        "The ratio of the dollar values of a basis point for the cash position and the futures contract",
-        "The beta of the bond portfolio",
-        "The ratio of face values alone",
-        "The coupon rate difference"
-      ],
-      "answer": 0,
-      "explanation": "Matching dollar value of a basis point aligns the interest-rate sensitivity of the futures position to that of the cash position. Face value alone ignores duration differences.",
-      "citation": "Hedging theory",
-      "difficulty": 3
     },
     {
       "id": "mk.basis.054",

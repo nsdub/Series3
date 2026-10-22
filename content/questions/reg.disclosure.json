@@ -204,27 +204,12 @@
       "options": [
         "A separate options disclosure statement",
         "Regulation 1.55",
-        "Regulation 30.6",
+        "Regulation 4.24",
         "Regulation 22.16"
       ],
       "answer": 0,
       "explanation": "Regulation 33.7 requires a separate options disclosure statement, acknowledged by the customer, before the account trades options. The futures statement under Regulation 1.55 does not cover options.",
       "citation": "CFTC Regulation 33.7",
-      "difficulty": 2
-    },
-    {
-      "id": "reg.disclosure.017",
-      "format": "mc",
-      "prompt": "A customer wishes to trade futures on a foreign exchange. Which additional disclosure applies?",
-      "options": [
-        "The foreign futures and options disclosure under Regulation 30.6",
-        "No additional disclosure is required",
-        "A second copy of the Regulation 1.55 statement",
-        "The security futures risk disclosure statement"
-      ],
-      "answer": 0,
-      "explanation": "Regulation 30.6 requires a separate disclosure for foreign futures and foreign options, covering the different regulatory protections and the fact that funds may be held outside the United States.",
-      "citation": "CFTC Regulation 30.6",
       "difficulty": 2
     },
     {
@@ -360,21 +345,6 @@
       "difficulty": 3
     },
     {
-      "id": "reg.disclosure.029",
-      "format": "mc",
-      "prompt": "A customer opens a security futures account. Under NFA's know-your-customer rule, Rule 2-30, additional information includes:",
-      "options": [
-        "Employment status, liquid net worth, marital status, and number of dependents",
-        "Only the customer's tax identification number",
-        "A list of the customer's brokerage accounts elsewhere",
-        "The customer's credit score"
-      ],
-      "answer": 0,
-      "explanation": "For security futures accounts, Rule 2-30 requires employment status, estimated liquid net worth, marital status, and number of dependents in addition to the standard items.",
-      "citation": "NFA Compliance Rule 2-30(c)",
-      "difficulty": 3
-    },
-    {
       "id": "reg.disclosure.030",
       "format": "mc",
       "prompt": "The purpose of requiring both a risk disclosure statement and, where applicable, a Disclosure Document is that:",
@@ -448,7 +418,7 @@
       "format": "tf",
       "prompt": "A Member opening an account must independently verify the income and net worth figures the customer supplies under NFA's know-your-customer rule, Rule 2-30.",
       "answer": 1,
-      "explanation": "False. Rule 2-30 entitles a Member to rely on the customer as the sole source of the information and states that the Member is not required to verify it, apart from the security futures provisions.",
+      "explanation": "False. Rule 2-30 entitles a Member to rely on the customer as the sole source of the information and states that the Member is not required to verify it.",
       "citation": "NFA Compliance Rule 2-30(f)",
       "difficulty": 2
     },

@@ -256,10 +256,10 @@
         "Registered options principal",
         "Introducing broker",
         "Commodity pool operator",
-        "Retail foreign exchange dealer"
+        "Floor trader"
       ],
       "answer": 0,
-      "explanation": "Registered options principal is a securities-industry category under FINRA rules. IB, CPO, and RFED are all CFTC registration categories.",
+      "explanation": "Registered options principal is a securities-industry category under FINRA rules. IB, CPO, and floor trader are all CFTC registration categories.",
       "citation": "CEA Section 4; CFTC Part 3",
       "difficulty": 2
     },
@@ -285,11 +285,11 @@
       "options": [
         "The proficiency requirement for AP registration",
         "The net capital requirement for an independent IB",
-        "The ethics training requirement for a Member firm",
+        "The Disclosure Document requirement for a CTA",
         "The NFA membership application requirement"
       ],
       "answer": 0,
-      "explanation": "The Series 3 satisfies the proficiency requirement for associated persons and sole proprietors. Capital, ethics training, and membership are separate obligations that passing an exam does not discharge.",
+      "explanation": "The Series 3 satisfies the proficiency requirement for associated persons and sole proprietors. Capital, Disclosure Documents, and membership are separate obligations that passing an exam does not discharge.",
       "citation": "NFA Registration Rule 401(a); NFA Compliance Rule 2-24(a)(1)",
       "difficulty": 1
     },
@@ -316,21 +316,6 @@
       "explanation": "Regulation 4.13(b) requires a notice of exemption to be filed with NFA before the exemption is effective. An operator who meets the conditions but never files has not perfected the exemption and is operating without registration. By contrast, the CTA exemption in Regulation 4.14(a)(10) is self-executing and needs no filing.",
       "citation": "CFTC Regulation 4.13(a)(3), 4.13(b)",
       "difficulty": 3
-    },
-    {
-      "id": "reg.registration.026",
-      "format": "mc",
-      "prompt": "Which entity acts as counterparty to retail foreign exchange transactions and must register accordingly?",
-      "options": [
-        "Retail foreign exchange dealer",
-        "Introducing broker",
-        "Commodity pool operator",
-        "Floor broker"
-      ],
-      "answer": 0,
-      "explanation": "An RFED acts as counterparty to retail forex transactions. The category was created to bring retail forex dealing within the registration framework.",
-      "citation": "CEA Section 2(c)(2); CFTC Regulation 5.1",
-      "difficulty": 2
     },
     {
       "id": "reg.registration.027",
@@ -607,13 +592,13 @@
       "format": "mc",
       "prompt": "Which statement correctly describes how an introducing broker handles the accounts of the customers it introduces?",
       "options": [
-        "It opens each account with a carrying FCM on a fully disclosed basis, and may not itself carry customer accounts, proprietary accounts or foreign futures accounts",
+        "It opens each account with a carrying FCM on a fully disclosed basis, and may not itself carry customer accounts or proprietary accounts",
         "It may carry the accounts on its own books once it meets the $45,000 capital requirement",
-        "It carries domestic futures accounts itself but must introduce foreign futures accounts to an FCM",
+        "It carries futures accounts itself but must introduce options accounts to an FCM",
         "It may choose between carrying the accounts and introducing them, provided it tells the customer which it does"
       ],
       "answer": 0,
-      "explanation": "Regulation 1.57 requires an IB to open and carry every customer account with a carrying FCM on a fully disclosed basis (with its guarantor FCM, if it is guaranteed), and forbids it to carry proprietary accounts or accounts in foreign futures. Capital does not change this: carrying accounts and holding customer funds is FCM business, which needs FCM registration.",
+      "explanation": "Regulation 1.57 requires an IB to open and carry every customer account with a carrying FCM on a fully disclosed basis (with its guarantor FCM, if it is guaranteed), and forbids it to carry proprietary accounts. Capital does not change this: carrying accounts and holding customer funds is FCM business, which needs FCM registration.",
       "citation": "CFTC Regulation 1.57",
       "difficulty": 1
     }

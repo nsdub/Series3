@@ -139,8 +139,7 @@ Where the cash position and the contract do not match one for one:
 > Number of contracts = (Cash quantity ÷ Contract size) × Hedge ratio
 
 For a direct hedge the ratio is 1. For a **cross hedge** it reflects the relationship between the
-two commodities. For interest-rate hedging it uses the ratio of dollar values of a basis point, and
-for equity portfolios it uses **beta**:
+two commodities. For equity portfolios it uses **beta**:
 
 > Contracts = (Portfolio value ÷ (Index level × Multiplier)) × Beta
 

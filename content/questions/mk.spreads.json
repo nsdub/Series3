@@ -597,21 +597,6 @@
       "difficulty": 3
     },
     {
-      "id": "mk.spreads.045",
-      "format": "mc",
-      "prompt": "The spread between natural gas and electricity futures, representing a power generator's margin, is called the:",
-      "options": [
-        "Crack spread",
-        "Crush spread",
-        "Intermarket spread",
-        "Spark spread"
-      ],
-      "answer": 3,
-      "explanation": "The spark spread trades the fuel, natural gas, against the output, electricity, so it captures the generator's margin. The crack spread is crude oil against refined products, and the crush is soybeans against meal and oil.",
-      "citation": "Market structure principles",
-      "difficulty": 1
-    },
-    {
       "id": "mk.spreads.046",
       "format": "mc",
       "prompt": "In a normal market a trader sells March soybeans at $12.40 and buys July soybeans at $12.62. The spread is later closed with March at $12.25 and July at $12.55. The result on one spread is:",
@@ -640,13 +625,13 @@
       "format": "mc",
       "prompt": "A spread between 10-year Treasury note futures and Treasury bond futures is known as:",
       "options": [
-        "A TED spread, an intermarket spread",
+        "An intermarket spread, since the two contracts trade on different exchanges",
         "The NOB spread, an intercommodity spread",
         "A calendar spread",
         "A crack spread"
       ],
       "answer": 1,
-      "explanation": "NOB stands for notes over bonds: 10-year notes against T-Bonds. They are different though related instruments, so the NOB is an intercommodity spread. A TED-style spread pairs a Treasury with a private short-term rate, and a calendar spread uses two months of the same contract.",
+      "explanation": "NOB stands for notes over bonds: 10-year notes against T-Bonds. They are different though related instruments, so the NOB is an intercommodity spread. Both contracts trade on the same exchange, so it is not an intermarket spread, and a calendar spread uses two months of the same contract.",
       "citation": "Market structure principles",
       "difficulty": 2
     },
@@ -715,7 +700,7 @@
         "Sell natural gas futures and buy electricity futures"
       ],
       "answer": 0,
-      "explanation": "The refiner will buy crude and sell refined products in the cash market, so it hedges by buying crude futures and selling product futures, locking in the margin between input and outputs. Selling crude and buying products is the reverse of the refiner's position, and gas against electricity is the spark spread.",
+      "explanation": "The refiner will buy crude and sell refined products in the cash market, so it hedges by buying crude futures and selling product futures, locking in the margin between input and outputs. Selling crude and buying products is the reverse of the refiner's position, and natural gas against electricity involves neither the refiner's input nor its outputs.",
       "citation": "Market structure principles; Hedging",
       "difficulty": 2
     },

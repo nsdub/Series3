@@ -140,24 +140,26 @@ describe('question bank integrity', () => {
   }
 
   /**
-   * Coverage is additive, and deliberately so.
+   * The compliance rules the app must teach.
    *
-   * An earlier version of this test asserted the opposite — that rules the NFA
-   * outline does not enumerate should be absent — and material was deleted on
-   * that basis. That was wrong on the outline's own terms: it states that it is
-   * "a general listing of the major subject areas covered by the examination and
-   * does not represent an exhaustive list of the actual test questions", and it
-   * names only four rules by number in Regulations. A strict reading would have
-   * cut 2-2, 2-8, 2-9 and 3-14 as well.
+   * The test is the NFA outline's subject areas, not the rule numbers it
+   * happens to name: it is "a general listing of the major subject areas
+   * covered by the examination and does not represent an exhaustive list of
+   * the actual test questions", and it names only four rules in Regulations.
+   * So a rule that sits inside a listed subject area stays even when the
+   * outline does not number it (2-2, 2-8, 2-9 and 3-14 among them).
    *
-   * The risk is one-sided. Reading a rule that is not tested costs minutes;
-   * missing one that is tested costs marks against a 70% threshold. So this
-   * list only grows.
+   * A rule that belongs to no listed subject area is not on the exam and is
+   * not in the app (decided 2026-10-22): 2-7 (branch office managers, the
+   * Series 30), 2-11, 2-27 (account transfers), 2-31 (foreign futures), 2-36
+   * (retail forex) and 2-38 (business continuity) were removed, along with the
+   * AML and ethics-training topic. Remove a rule from this list only on that
+   * test.
    */
   const COMPLIANCE_RULES = [
-    '2-2', '2-3', '2-4', '2-5', '2-6', '2-7', '2-8', '2-9', '2-10', '2-11',
-    '2-13', '2-22', '2-23', '2-24', '2-27', '2-29', '2-30', '2-34', '2-35',
-    '2-38', '2-45', '3-14',
+    '2-2', '2-3', '2-4', '2-5', '2-6', '2-8', '2-9', '2-10',
+    '2-13', '2-22', '2-23', '2-24', '2-29', '2-30', '2-34', '2-35',
+    '2-45', '3-14',
   ]
 
   it('covers every compliance rule in scope', () => {

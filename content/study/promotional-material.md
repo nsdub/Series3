@@ -101,8 +101,7 @@ recommendation** or **refer to the extent of past or achievable profits** must b
 **NFA's Promotional Material Review Team at least 10 days before first use**.
 
 Note the trigger carefully. Not all broadcast advertising must be pre-filed; only that which makes
-a specific recommendation or speaks to profits. Firms under heightened supervision may be required
-to file all material.
+a specific recommendation or speaks to profits.
 
 ## Record retention
 
@@ -112,11 +111,10 @@ last use** (Rule 2-29(f)), in the form Regulation 1.31 requires: electronic reco
 accessible for the whole period**, paper-only records readily accessible for the first **two
 years**.
 
-## Forex and pools
+## Pools and CTA programmes
 
-Forex promotional material carries additional requirements under Rule 2-36, and material for a
-pool or a CTA programme is also subject to the Disclosure Document rules: the promotional piece
-may not contradict the document or be used in place of it.
+Material for a pool or a CTA programme is also subject to the Disclosure Document rules: the
+promotional piece may not contradict the document or be used in place of it.
 
 ## Traps
 

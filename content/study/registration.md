@@ -52,9 +52,7 @@ sponsored by a registered firm; the registration is not portable on its own. Pur
 who do not solicit are not APs. Neither is a firm's outside accountant or lawyer.
 
 **Floor Broker (FB)** executes orders on an exchange floor for others. **Floor Trader (FT)** trades
-for its own account on the floor. **Retail Foreign Exchange Dealer (RFED)** acts as counterparty
-to retail forex transactions. **Swap Dealer / Major Swap Participant** are post-Dodd-Frank swaps
-categories.
+for its own account on the floor.
 
 > [!TESTED] Which category is this?
 > Accepts customer money to margin trades: **FCM**. Takes orders but never money: **IB**. Runs a
@@ -81,13 +79,8 @@ A **principal** — an officer, director, general partner, sole proprietor, or s
 more — must file an 8-R even if that person never solicits a single customer. A principal who does
 not solicit need not take the Series 3, but is subject to the same fitness review.
 
-| Exam | Who takes it |
-|---|---|
-| **Series 3** | APs and sole proprietors of FCMs, IBs, CPOs and CTAs; the general futures exam |
-| **Series 30** | Branch office managers, in addition to the Series 3 |
-| **Series 31** | APs whose only futures business is selling interests in commodity pools or managed accounts through a securities firm |
-| **Series 32** | Persons already qualified in the UK, in place of the Series 3 |
-| **Series 34** | APs of forex firms, in addition to the Series 3 |
+The **Series 3** is the general futures exam, taken by APs and sole proprietors of FCMs, IBs, CPOs
+and CTAs.
 
 ## Two rules that sit on top of registration
 
@@ -151,5 +144,5 @@ not wait for renewal, and a change in principals must be reported.
 - The exam tests **what the rules require**, not their numbers. Rule numbers appear in prompts as
   labels; the answer is never "because it is Rule 2-30". Learn the handful that recur — 2-29
   promotional material, 2-30 customer information, 2-8 discretion, 2-9 supervision, 1.55 risk
-  disclosure, 4.7 and 4.13 exemptions, 30.7 secured amount, 2-45 pool loans — as names for
-  the substance, and spend the rest of the effort on the substance.
+  disclosure, 4.7 and 4.13 exemptions, 2-45 pool loans — as names for the substance, and spend
+  the rest of the effort on the substance.

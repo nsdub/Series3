@@ -74,12 +74,9 @@ neither increases the downside — the buyer's loss is capped at the premium eit
 
 ## Greeks at Series 3 depth
 
-- **Delta** — change in premium per one-unit change in the futures price. Calls run 0 to +1, puts
-  0 to −1. Deep in the money approaches 1 in absolute value; deep out of the money approaches 0;
-  at the money is roughly 0.5. Delta also approximates the probability of finishing in the money.
-- **Theta** — time decay, working against the buyer and for the writer.
-- **Vega** — sensitivity to volatility. Long options are long volatility.
-- **Gamma** — the rate at which delta changes.
+**Delta** is the change in premium per one-unit change in the futures price. Calls run 0 to +1,
+puts 0 to −1. Deep in the money approaches 1 in absolute value; deep out of the money approaches 0;
+at the money is roughly 0.5. Delta also approximates the probability of finishing in the money.
 
 ## Three ways out of an option
 
@@ -117,10 +114,7 @@ into a position with no market exposure, so any mispricing between them is a ris
 arbitraged away. A **reverse conversion** is the same trade inverted: sell futures, sell a put,
 buy a call.
 
-## Class, series, serial and standard
-
-An option **class** is all options of one type on one underlying — all corn calls. A **series** is
-one class at one strike and one expiry — the December $4.50 corn calls.
+## Serial and standard
 
 **Standard options** expire against the corresponding futures month. **Serial options** expire in
 months without a listed futures contract, and exercise into the **next listed** futures month. A

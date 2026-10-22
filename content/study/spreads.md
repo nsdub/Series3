@@ -26,7 +26,7 @@ City wheat.
 
 **Intercommodity spread.** **Different but related** commodities, same month. Buy corn, sell wheat.
 In the financial markets the **NOB** (notes over bonds) spread trades the 10-year note against the
-T-Bond, and a **TED**-style spread trades a Treasury against a private short rate.
+T-Bond.
 
 **Processing spreads**, which have names the exam expects:
 
@@ -38,7 +38,6 @@ T-Bond, and a **TED**-style spread trades a Treasury against a private short rat
   expected to widen.
 - **Crack spread** — crude oil versus refined products, gasoline and heating oil. The refiner's
   margin: buy crude, sell products.
-- **Spark spread** — natural gas versus electricity. The generator's margin.
 
 > [!TESTED] Name the spread from its description
 > Same commodity, different months: **calendar / intramarket**. Same commodity, different

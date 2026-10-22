@@ -54,22 +54,9 @@ Arbitration Rules**. Key features of customer arbitration:
 
 ## CFTC reparations
 
-A reparations claim is filed with the CFTC's Office of Proceedings and alleges a **violation of the
-Commodity Exchange Act or CFTC regulations** by a **registrant**. Because it requires a registrant
-respondent and a statutory violation, it is narrower than arbitration, which can hear ordinary
-contract disputes.
-
-Three procedural tracks:
-
-- **Voluntary decisional** — any amount, decided on the papers by a Judgment Officer, **no appeal**
-  and no reasoned opinion; the parties trade the right to appeal for speed and a lower fee.
-- **Summary decisional** — claims of **$30,000 or less**, decided on the papers with a written
-  decision, appealable.
-- **Formal decisional** — claims above **$30,000**, with an oral hearing before an Administrative
-  Law Judge.
-
-Decisions may be appealed to the CFTC and then to a **US Court of Appeals**. A registrant that
-fails to pay a reparations award has its registration **suspended** automatically until it pays.
+Reparations is the CFTC's alternative to NFA arbitration: a claim against a **registrant** alleging
+a **violation of the Commodity Exchange Act or CFTC regulations**. Because it requires both, it is
+narrower than arbitration, which can hear ordinary contract disputes.
 
 ## Handling complaints at the firm
 

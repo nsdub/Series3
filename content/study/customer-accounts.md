@@ -15,9 +15,7 @@ Before the first trade, the firm must have:
 2. The **Risk Disclosure Statement** (Reg 1.55), signed and dated by the customer
 3. The **NFA Rule 2-30** customer information — name, address, occupation, estimated annual income
    and net worth, age or date of birth, prior investment and futures experience
-4. Any product-specific disclosure — options (Reg 33.7), foreign futures (Reg 30.6), security
-   futures
-5. The **Customer Identification Program** record required by the anti-money-laundering rules
+4. Any product-specific disclosure — options (Reg 33.7)
 
 Additional documents by account type: a **corporate resolution** for a corporate account, naming
 the persons authorised to trade; the partnership agreement for a partnership; the trust instrument
@@ -115,17 +113,6 @@ otherwise for a bona fide hedge, a spread, or a specific different lot.
 Customer complaints must be handled promptly, forwarded to the appropriate supervisory personnel,
 and recorded. The firm maintains a complaint file. Attempting to settle a complaint by having the
 customer sign a release that waives their right to arbitration or reparations is improper.
-
-## Transferring an account — Rule 2-27
-
-On a customer's **signed instruction** naming the receiving Member, the carrying Member must
-**confirm all balances and open positions** to the receiving Member within **two business days**,
-and **effect the transfer** within **three business days** after that, or such further time as due
-diligence requires. The rule applies only to transfers the customer requests, and a Member may not
-sit on the account to retain the business.
-
-Rule 2-11 is a single sentence: an FCM that is not a member of a contract market may not carry
-customer accounts without prior notice to NFA.
 
 ## Cost disclosure
 

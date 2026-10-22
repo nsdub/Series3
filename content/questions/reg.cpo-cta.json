@@ -193,7 +193,7 @@
       "format": "tf",
       "prompt": "A commodity pool may lend money to its own commodity pool operator if the loan is made on commercial terms and secured.",
       "answer": 1,
-      "explanation": "False. For a CPO generally, Rule 2-45 bars a pool from lending to its CPO or affiliates except in three narrow cases added in 2026: a CPO that is or is affiliated with an SEC-registered adviser managing at least $1.5 billion, lending from a 4.13 or 4.7 pool on terms that are commercially reasonable and fair to participants, with monitoring and records; pools that are registered investment companies or business development companies; and the transactions listed in Interpretive Notice 9062. Commercial terms alone do not qualify.",
+      "explanation": "False. Rule 2-45 bars a pool from lending to its CPO or the CPO's affiliates. Commercial terms and security do not make the loan permissible.",
       "citation": "NFA Compliance Rule 2-45(a); NFA Interpretive Notice 9062",
       "difficulty": 2
     },
@@ -355,7 +355,7 @@
         "It guarantees execution at quoted prices"
       ],
       "answer": 0,
-      "explanation": "Regulation 4.34(b)(3) requires a CTA that is not also a registered FCM or retail foreign exchange dealer to add to the prescribed Risk Disclosure Statement that it is prohibited by law from accepting funds in its own name from a client for trading commodity interests, and that the client must place all funds directly with an FCM or RFED.",
+      "explanation": "Regulation 4.34(b)(3) requires a CTA that is not also a registered FCM to add to the prescribed Risk Disclosure Statement that it is prohibited by law from accepting funds in its own name from a client for trading commodity interests, and that the client must place all funds directly with an FCM.",
       "citation": "CFTC Regulation 4.34(b)(3)",
       "difficulty": 2
     },

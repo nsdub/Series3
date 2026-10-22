@@ -31,14 +31,16 @@ describe('terms of art', () => {
 
   /**
    * The terms Nathaniel found used without definition, plus the ones the
-   * same sweep turned up. This list only grows.
+   * same sweep turned up. A term leaves this list only when the material
+   * that used it is removed as off the exam ('secured amount' went with foreign
+   * futures on 2026-10-22).
    */
   it('defines the terms the guide is known to use cold', () => {
     const required = [
       'performance bond', 'cross hedge', 'pre-dispute arbitration agreement',
       'break-even analysis', 'corporate resolution', 'qualified eligible person',
       'complaint file', 'debit balance', 'hearing panel', 'appeals committee',
-      'seller\'s option', 'residual interest', 'secured amount', 'reportable level',
+      'seller\'s option', 'residual interest', 'reportable level',
       'exercise by exception', 'locked limit', 'bunched order', 'squeeze', 'corner',
     ]
     expect(required.filter((t) => !TERMS[t])).toEqual([])

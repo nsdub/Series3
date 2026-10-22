@@ -115,11 +115,6 @@ already reflected in price.
   clear trend. The edges of a congestion area act as support and resistance, and a decisive break
   out of one is read as the start of a move.
 - **Trendline** — drawn under successive lows in an uptrend, above successive highs in a downtrend.
-- **Head and shoulders** — three peaks, the middle highest, with a **neckline**. A break below the
-  neckline is read as a reversal signal. Inverted for bottoms.
-- **Double top / double bottom** — two failures at the same level.
-- **Moving averages** — trend-following and lagging by construction. A short average crossing above
-  a long average is a conventional buy signal.
 - **Gaps** — a session's range entirely away from the previous session's.
 - **Chart types** — bar (open, high, low, close), point-and-figure (which ignores time entirely
   and plots only price reversals), candlestick.
@@ -153,9 +148,8 @@ Fundamental analysis studies **supply and demand**.
   to any supply disruption.
 - **Seasonals** — harvest lows and pre-harvest highs in grains; the analogous cycles in livestock
   and heating fuels.
-- USDA reports — **Prospective Plantings**, **Acreage**, **Crop Production**, **WASDE**, **Grain
-  Stocks**, **Cattle on Feed** — move agricultural markets on release.
-- Energy: **EIA** weekly inventories. Metals: mine supply, industrial demand, inventories.
+- Government crop and inventory reports move agricultural markets on release.
+- Energy: inventories. Metals: mine supply, industrial demand, inventories.
 - Financials: central bank policy, inflation data, employment. **Prices and yields move opposite**,
   so an expectation of rising rates is bearish for interest-rate futures.
 

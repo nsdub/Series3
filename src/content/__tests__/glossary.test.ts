@@ -134,8 +134,8 @@ describe('annotateHtml and expansions already in the text', () => {
   })
 
   it('uses a dash instead of nesting parentheses inside the author\'s own', () => {
-    const out = annotateHtml('<p>Part 22 (LSOC) governs cleared swaps.</p>')
-    expect(text(out)).toBe('Part 22 (LSOC — Legally Segregated, Operationally Commingled) governs cleared swaps.')
+    const out = annotateHtml('<p>Regulation 4.7 (QEP) relief applies.</p>')
+    expect(text(out)).toBe('Regulation 4.7 (QEP — Qualified Eligible Person) relief applies.')
   })
 
   it('matches the expansion regardless of case', () => {

@@ -65,11 +65,7 @@ the failure rather than the defence.
 
 A supervisory system requires written procedures, a designated supervisor, review of promotional
 material, review of customer accounts and discretionary accounts, and a means of detecting
-problems. Firms whose personnel have a disciplinary history may be subjected to **heightened
-supervisory requirements** under NFA's Rule 2-9 interpretive notice, including **taped lines** on
-sales calls, mandatory filing of all promotional material, and a designated supervisor for the
-sales force. Rule 2-9 also houses the AML programme requirement (2-9(c)) and the ethics training
-obligation.
+problems.
 
 > [!TESTED] The firm is liable for the AP
 > A supervision question describes an AP's misconduct and asks who NFA can discipline. The
@@ -138,21 +134,10 @@ investigated — a firm can be disciplined for stonewalling even where the origi
 business with, or employ, a person expelled or suspended by NFA, for the duration of the sanction.
 The bar would mean little if a barred person could simply move to another Member.
 
-**Rule 2-7 — branch office managers.** Each branch office must have a designated branch office
-manager, who must be registered as an AP and must have passed the **Series 30** branch manager
-examination in addition to the Series 3. The branch manager is the supervisory point of contact
-the Rule 2-9 obligation runs through.
-
 **Rule 2-22 — prohibited representations.** No Member or Associate may represent that NFA, the
 CFTC, or any other regulator has **approved or endorsed** the Member, its trading programme, or any
 transaction. Nor may anyone imply that registration or membership constitutes such approval. This
 is the rule behind the point that no regulator ever passes on the merits of anything.
-
-**Rule 2-38 — business continuity and disaster recovery.** Each Member must establish a written
-business continuity and disaster recovery plan, keep it current, and provide NFA with emergency
-contact information. The plan must be reasonably designed to let the Member **continue operating,
-re-establish operations, or transfer its business to another Member** with minimal disruption to
-customers, other Members and the markets.
 
 ## NFA Compliance Rules at a glance
 
@@ -163,33 +148,20 @@ customers, other Members and the markets.
 | **2-4** | Just and equitable principles of trade |
 | **2-5** | Cooperation in NFA investigations |
 | **2-6** | Business with expelled or suspended persons |
-| **2-7** | Branch office managers |
 | **2-8** | Discretionary customer accounts |
-| **2-9** | Supervision, AML programmes, ethics training |
+| **2-9** | Supervision |
 | **2-10** | Recordkeeping |
-| **2-11** | Customer accounts |
 | **2-13** | CPO and CTA regulations |
 | **2-22** | Prohibited representations |
 | **2-23** | FCM responsibility for guaranteed IBs |
 | **2-24** | Qualification testing of associated persons |
 | **2-26** | FCM and IB regulations |
-| **2-27** | Transfer of customer accounts |
 | **2-29** | Communications with the public and promotional material |
 | **2-30** | Customer information and risk disclosure |
-| **2-31** | Foreign futures and foreign options |
 | **2-34** | CTA performance reporting and disclosures |
 | **2-35** | CPO and CTA disclosure documents |
-| **2-36** | Forex transactions |
-| **2-38** | Business continuity and disaster recovery |
 | **2-45** | Loans by commodity pools to their operators |
 | **3-14** | Penalties a disciplinary panel may impose |
 
 The numbers are labels. The exam asks what the rule requires, and offers the number only to tell
 you which rule it means; it does not ask you to supply a number from memory.
-
-## Ethics training
-
-NFA requires Members to have ethics training appropriate to the firm. Training must cover the
-duties owed to customers, regulatory requirements, and the firm's own procedures. There is no
-fixed hour count set by NFA; the Member determines appropriate frequency and content, and NFA
-reviews its adequacy on audit.

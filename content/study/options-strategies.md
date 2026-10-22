@@ -93,8 +93,6 @@ at any price of $5.40 or above. Break-even is $5.00 + $0.18 = **$5.18**.
 **Horizontal (calendar) spread** — same strike, different expiries. Sells near-term time decay and
 buys longer-dated.
 
-**Diagonal spread** — different strike **and** different expiry.
-
 > [!TESTED] Debit or credit, and the maximum figures
 > Buying the more expensive option makes a **debit** spread: the bull call and the bear put. Its
 > maximum loss is the debit and its maximum gain is the strike difference less the debit. Selling

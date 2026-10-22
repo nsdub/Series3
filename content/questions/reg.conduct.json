@@ -201,21 +201,6 @@
       "difficulty": 2
     },
     {
-      "id": "reg.conduct.016",
-      "format": "mc",
-      "prompt": "Heightened supervisory requirements may be imposed on a firm because:",
-      "options": [
-        "Its personnel have a disciplinary history",
-        "It trades more than a specified volume",
-        "It has fewer than ten employees",
-        "It carries only hedge accounts"
-      ],
-      "answer": 0,
-      "explanation": "Firms whose personnel have a disciplinary history may be subjected to heightened supervision, which can include taped telephone lines and mandatory filing of all promotional material.",
-      "citation": "NFA Compliance Rule 2-9(b); NFA Interpretive Notice 9021",
-      "difficulty": 3
-    },
-    {
       "id": "reg.conduct.017",
       "format": "tf",
       "prompt": "Making a false statement in a record required under the Act violates NFA rules even if no customer suffers a loss.",
@@ -252,21 +237,6 @@
       "answer": 0,
       "explanation": "Rule 2-2 prohibits deceiving by wilful omission of a material fact. Delivery of the generic risk disclosure statement does not license a specific material omission in a recommendation.",
       "citation": "NFA Compliance Rule 2-2(a); CEA Section 4b(a)(2)(C)",
-      "difficulty": 2
-    },
-    {
-      "id": "reg.conduct.020",
-      "format": "mc",
-      "prompt": "NFA's ethics training requirement specifies:",
-      "options": [
-        "That Members provide training appropriate to their business, without a fixed hour count",
-        "Exactly four hours every two years",
-        "Eight hours annually for every associated person",
-        "A one-time course at registration only"
-      ],
-      "answer": 0,
-      "explanation": "NFA does not mandate a fixed number of hours or a fixed interval. The Member determines what is appropriate to its business and personnel, and NFA assesses that judgement on examination.",
-      "citation": "NFA Interpretive Notice on Ethics Training",
       "difficulty": 2
     },
     {
@@ -447,21 +417,6 @@
       "difficulty": 2
     },
     {
-      "id": "reg.conduct.035",
-      "format": "mc",
-      "prompt": "A Member opens a new branch office. Under NFA rules, the branch must have:",
-      "options": [
-        "A designated branch office manager who is registered and has passed the required proficiency examination",
-        "At least two associated persons",
-        "A separate adjusted net capital calculation",
-        "Its own guarantee agreement with an FCM"
-      ],
-      "answer": 0,
-      "explanation": "Rule 2-7 requires a designated branch office manager, registered and proficiency-tested. The branch manager is the point through which the Rule 2-9 supervisory obligation runs at that location.",
-      "citation": "NFA Compliance Rule 2-7(a); NFA Interpretive Notice 9002",
-      "difficulty": 2
-    },
-    {
       "id": "reg.conduct.036",
       "format": "tf",
       "prompt": "A Member may state that NFA membership indicates NFA's endorsement of the Member's trading programme.",
@@ -484,30 +439,6 @@
       "explanation": "Rule 2-22 covers prohibited representations, including any claim or implication of regulatory approval or endorsement. No regulator passes on the merits of anything.",
       "citation": "NFA Compliance Rule 2-22",
       "difficulty": 2
-    },
-    {
-      "id": "reg.conduct.038",
-      "format": "mc",
-      "prompt": "A flood or a systems failure could shut a Member's main office. To prepare for that, NFA requires each Member to:",
-      "options": [
-        "Maintain a written business continuity and disaster recovery plan and give NFA emergency contact information",
-        "Carry insurance against customer losses",
-        "Maintain a second office in a different city",
-        "File a quarterly operations report"
-      ],
-      "answer": 0,
-      "explanation": "Rule 2-38 requires a written, current business continuity and disaster recovery plan addressing how the firm would resume operations and how customers would reach their funds and positions, plus emergency contact details for NFA.",
-      "citation": "NFA Compliance Rule 2-38",
-      "difficulty": 2
-    },
-    {
-      "id": "reg.conduct.039",
-      "format": "tf",
-      "prompt": "A Member's business continuity plan must be reasonably designed to let the firm continue operating, re-establish operations, or transfer its business to another Member with minimal disruption to customers.",
-      "answer": 0,
-      "explanation": "True. Rule 2-38(a) requires a plan reasonably designed to enable the Member to continue operating, to re-establish operations, or to transfer its business to another Member with minimal disruption to its customers, other Members and the markets.",
-      "citation": "NFA Compliance Rule 2-38(a)",
-      "difficulty": 3
     },
     {
       "id": "reg.conduct.040",
@@ -711,21 +642,6 @@
       "difficulty": 3
     },
     {
-      "id": "reg.conduct.057",
-      "format": "mc",
-      "prompt": "Under NFA's supervision guidance, a Member that supervises branch offices and guaranteed IBs must inspect each of them on-site:",
-      "options": [
-        "At least annually, subject to a documented risk-based exception permitting every other calendar year",
-        "Only when a customer complains",
-        "Every five years",
-        "Never, provided daily surveillance is in place"
-      ],
-      "answer": 0,
-      "explanation": "Interpretive Notice 9019 requires an on-site inspection of every branch office and guaranteed IB on at least an annual calendar-year basis, with a prompt inspection on any indication of irregularity and a documented risk-based option to move a location to every other year with a remote inspection in between.",
-      "citation": "NFA Interpretive Notice 9019; NFA Compliance Rule 2-9",
-      "difficulty": 3
-    },
-    {
       "id": "reg.conduct.058",
       "format": "tf",
       "prompt": "The CFTC may bring an action in federal district court to enjoin a violation of the Commodity Exchange Act without first referring the matter to the Attorney General.",
@@ -765,15 +681,6 @@
       "difficulty": 3
     },
     {
-      "id": "reg.conduct.061",
-      "format": "tf",
-      "prompt": "A branch office of an FCM may hold itself out to the public under a trade name of its own that differs from the FCM's name.",
-      "answer": 1,
-      "explanation": "False. Regulation 166.4 requires each branch office of a registrant to use the name of the firm of which it is a branch for all purposes and to hold itself out to the public under that name. The same rule makes the acts and omissions of anyone acting for the branch, within the scope of that role, the acts of the registrant as well.",
-      "citation": "CFTC Regulation 166.4",
-      "difficulty": 1
-    },
-    {
       "id": "reg.conduct.062",
       "format": "mc",
       "prompt": "Which of these statements may an AP properly make to a prospective customer?",
@@ -787,36 +694,6 @@
       "explanation": "Rule 2-22 forbids representing or implying that NFA or any federal or state regulator has sponsored, recommended or approved a Member or passed on its abilities, but it expressly allows a Member to state the fact of its membership, provided the effect of membership is not misrepresented. Each of the other statements claims an approval or a protection that membership and registration do not confer.",
       "citation": "NFA Compliance Rule 2-22",
       "difficulty": 1
-    },
-    {
-      "id": "reg.conduct.063",
-      "format": "mc",
-      "prompt": "An AP of one FCM wants to open a personal futures account at a different FCM. Under the CFTC's trading standards, he may do so only if:",
-      "options": [
-        "NFA approves the account in writing before it opens",
-        "He first gives up his registration with his own FCM",
-        "A person designated by his own FCM authorises the account in writing, and copies of its statements and order records are sent regularly to his own FCM",
-        "The account trades only contracts that his own FCM does not offer"
-      ],
-      "answer": 2,
-      "explanation": "Regulation 155.3(d) lets an affiliated person of an FCM, a term that covers its APs and employees, hold an account at another FCM only with written authorisation from the person his own FCM has designated to surveil such accounts, and only if copies of all statements and order records for the account are sent regularly to his own FCM. The point is surveillance: his firm must be able to see whether he trades ahead of its customers.",
-      "citation": "CFTC Regulation 155.3(c) and (d)",
-      "difficulty": 2
-    },
-    {
-      "id": "reg.conduct.064",
-      "format": "mc",
-      "prompt": "An Associate passed the NFA Branch Manager Examination and managed a branch office for several years. He then left the industry and was not registered in any capacity for three years. A Member now wants him to manage a branch office. Under NFA Compliance Rule 2-7:",
-      "options": [
-        "He must take and pass the Branch Manager Examination again, because he was unregistered for more than two years",
-        "He may resume at once, because the examination never has to be retaken once passed",
-        "He must retake the examination only if he was unregistered for more than five years",
-        "He may resume once he has served six months as an AP under supervision"
-      ],
-      "answer": 0,
-      "explanation": "Rule 2-7(a)(1) excuses a former branch manager from retaking the Branch Manager Examination unless, after acting as a branch manager, he was not registered in any capacity for more than two years. Three years unregistered crosses that line, so he must pass the examination again before he can manage a branch.",
-      "citation": "NFA Compliance Rule 2-7(a)",
-      "difficulty": 3
     },
     {
       "id": "reg.conduct.065",

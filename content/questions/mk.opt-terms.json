@@ -127,7 +127,7 @@
         "Irrelevant to option pricing"
       ],
       "answer": 0,
-      "explanation": "Theta accelerates as expiry nears, so an option loses value faster in its final weeks than in its first.",
+      "explanation": "Time value decays faster as expiry nears, so an option loses value faster in its final weeks than in its first.",
       "citation": "Options pricing conventions",
       "difficulty": 2
     },
@@ -202,7 +202,7 @@
         "0.25"
       ],
       "answer": 0,
-      "explanation": "At-the-money delta is roughly 0.5, which also reflects the approximate probability of finishing in the money.",
+      "explanation": "At-the-money delta is roughly 0.5: the premium moves about half as much as the underlying futures price.",
       "citation": "Options pricing conventions",
       "difficulty": 2
     },
@@ -304,15 +304,6 @@
       "explanation": "A put is the right to sell, so exercise produces a short futures position at the strike. The assigned writer receives the corresponding long.",
       "citation": "Exchange options rules",
       "difficulty": 2
-    },
-    {
-      "id": "mk.opt-terms.025",
-      "format": "tf",
-      "prompt": "Delta approximates the probability that an option will finish in the money.",
-      "answer": 0,
-      "explanation": "True. Delta serves as a rough probability proxy, which is why an at-the-money option's delta of about 0.5 corresponds to roughly even odds.",
-      "citation": "Options pricing conventions",
-      "difficulty": 3
     },
     {
       "id": "mk.opt-terms.026",
@@ -585,21 +576,6 @@
       "answer": 3,
       "explanation": "Exercise by exception means an option in the money at expiry is exercised automatically. A call is the right to buy, and the underlying is the futures contract, so the holder ends up long December corn futures at the $4.60 strike, with margin obligations. A holder who does not want that position must file instructions not to exercise.",
       "citation": "Exchange options rules",
-      "difficulty": 2
-    },
-    {
-      "id": "mk.opt-terms.045",
-      "format": "mc",
-      "prompt": "All March soybean calls with a $12.00 strike price make up one option:",
-      "options": [
-        "Class",
-        "Spread",
-        "Series",
-        "Serial option"
-      ],
-      "answer": 2,
-      "explanation": "A series is options of one class at one strike and one expiry. The class is wider: all soybean calls, whatever the strike or month. A serial option is one that expires in a month with no listed futures contract, and March is a listed soybean futures month.",
-      "citation": "Options terminology",
       "difficulty": 2
     },
     {

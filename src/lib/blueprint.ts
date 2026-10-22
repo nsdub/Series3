@@ -50,17 +50,16 @@ export const TOPICS: Topic[] = [
   { id: 'mk.options', part: 'market', weight: 0.09, study: 'options-strategies', label: 'Options: hedging, speculating, spreading' },
 
   // ---- Part 2: Regulations -------------------------------------------------
-  { id: 'reg.registration', part: 'regulations', weight: 0.14, study: 'registration', label: 'Registration categories & NFA membership' },
-  { id: 'reg.disclosure', part: 'regulations', weight: 0.12, study: 'disclosure', label: 'Risk disclosure & disclosure documents' },
-  { id: 'reg.promo', part: 'regulations', weight: 0.12, study: 'promotional-material', label: 'Promotional material' },
-  { id: 'reg.accounts', part: 'regulations', weight: 0.11, study: 'customer-accounts', label: 'Customer accounts & suitability' },
-  { id: 'reg.conduct', part: 'regulations', weight: 0.12, study: 'conduct-and-supervision', label: 'Conduct, fraud & supervision' },
-  { id: 'reg.records', part: 'regulations', weight: 0.08, study: 'recordkeeping', label: 'Recordkeeping & reporting' },
-  { id: 'reg.segregation', part: 'regulations', weight: 0.07, study: 'segregation', label: 'Segregation of customer funds' },
-  { id: 'reg.arbitration', part: 'regulations', weight: 0.08, study: 'arbitration', label: 'Arbitration & complaints' },
-  { id: 'reg.aml', part: 'regulations', weight: 0.05, study: 'aml-and-ethics', label: 'AML & ethics training' },
-  { id: 'reg.cpo-cta', part: 'regulations', weight: 0.07, study: 'cpo-cta', label: 'CPO & CTA obligations' },
-  { id: 'reg.position-limits', part: 'regulations', weight: 0.04, study: 'position-limits', label: 'Position limits & large-trader reporting' },
+  { id: 'reg.registration', part: 'regulations', weight: 0.148, study: 'registration', label: 'Registration categories & NFA membership' },
+  { id: 'reg.disclosure', part: 'regulations', weight: 0.126, study: 'disclosure', label: 'Risk disclosure & disclosure documents' },
+  { id: 'reg.promo', part: 'regulations', weight: 0.126, study: 'promotional-material', label: 'Promotional material' },
+  { id: 'reg.accounts', part: 'regulations', weight: 0.116, study: 'customer-accounts', label: 'Customer accounts & suitability' },
+  { id: 'reg.conduct', part: 'regulations', weight: 0.126, study: 'conduct-and-supervision', label: 'Conduct, fraud & supervision' },
+  { id: 'reg.records', part: 'regulations', weight: 0.084, study: 'recordkeeping', label: 'Recordkeeping & reporting' },
+  { id: 'reg.segregation', part: 'regulations', weight: 0.074, study: 'segregation', label: 'Segregation of customer funds' },
+  { id: 'reg.arbitration', part: 'regulations', weight: 0.084, study: 'arbitration', label: 'Arbitration & complaints' },
+  { id: 'reg.cpo-cta', part: 'regulations', weight: 0.074, study: 'cpo-cta', label: 'CPO & CTA obligations' },
+  { id: 'reg.position-limits', part: 'regulations', weight: 0.042, study: 'position-limits', label: 'Position limits & large-trader reporting' },
 ]
 
 export const TOPIC_BY_ID: Map<TopicId, Topic> = new Map(TOPICS.map((t) => [t.id, t]))

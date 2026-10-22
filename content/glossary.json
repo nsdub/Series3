@@ -5,7 +5,7 @@
   },
   "CFTC": {
     "term": "Commodity Futures Trading Commission",
-    "meaning": "The federal regulator of futures and options on futures. Five Commissioners, no more than three from one party."
+    "meaning": "The federal regulator of futures and options on futures."
   },
   "CEA": {
     "term": "Commodity Exchange Act",
@@ -39,18 +39,6 @@
     "term": "Floor Trader",
     "meaning": "Trades for its own account on an exchange floor."
   },
-  "RFED": {
-    "term": "Retail Foreign Exchange Dealer",
-    "meaning": "Acts as counterparty to retail foreign exchange transactions."
-  },
-  "SD": {
-    "term": "Swap Dealer",
-    "meaning": "A post-Dodd-Frank registration category for firms dealing in swaps."
-  },
-  "MSP": {
-    "term": "Major Swap Participant",
-    "meaning": "A post-Dodd-Frank category for firms holding substantial swap positions without being dealers."
-  },
   "DCM": {
     "term": "Designated Contract Market",
     "meaning": "An exchange authorised by the CFTC to list futures contracts."
@@ -71,34 +59,6 @@
     "term": "Securities Investor Protection Corporation",
     "meaning": "Insures securities customers against broker failure. There is no futures equivalent."
   },
-  "BSA": {
-    "term": "Bank Secrecy Act",
-    "meaning": "The statute behind anti-money-laundering obligations, extended to FCMs and IBs by the USA PATRIOT Act."
-  },
-  "AML": {
-    "term": "Anti-Money Laundering",
-    "meaning": "The programme every FCM and IB must maintain: policies, a compliance officer, training, and an independent audit."
-  },
-  "SAR": {
-    "term": "Suspicious Activity Report",
-    "meaning": "Filed for transactions of $5,000 or more that appear to involve illegal funds. Due within 30 days, and its filing is confidential."
-  },
-  "CTR": {
-    "term": "Currency Transaction Report",
-    "meaning": "Filed for currency transactions over $10,000."
-  },
-  "CIP": {
-    "term": "Customer Identification Program",
-    "meaning": "The requirement to obtain and verify a customer's name, date of birth, address and identification number."
-  },
-  "OFAC": {
-    "term": "Office of Foreign Assets Control",
-    "meaning": "Publishes the Specially Designated Nationals list, which customers must be screened against."
-  },
-  "FinCEN": {
-    "term": "Financial Crimes Enforcement Network",
-    "meaning": "The Treasury bureau that administers Bank Secrecy Act reporting."
-  },
   "ECP": {
     "term": "Eligible Contract Participant",
     "meaning": "A sophisticated party defined by the CEA, to whom several customer-protection rules apply differently."
@@ -106,10 +66,6 @@
   "QEP": {
     "term": "Qualified Eligible Person",
     "meaning": "The sophisticated-investor category that makes Regulation 4.7 relief available to a CPO or CTA."
-  },
-  "LSOC": {
-    "term": "Legally Segregated, Operationally Commingled",
-    "meaning": "The Part 22 framework for holding cleared swaps customer collateral."
   },
   "ANC": {
     "term": "Adjusted Net Capital",
@@ -123,21 +79,9 @@
     "term": "Generally Accepted Accounting Principles",
     "meaning": "The accounting basis required for pool financial statements."
   },
-  "COT": {
-    "term": "Commitments of Traders",
-    "meaning": "The CFTC's weekly report splitting open interest into commercial and non-commercial positions. Its purpose is surveillance."
-  },
   "USDA": {
     "term": "United States Department of Agriculture",
     "meaning": "Publishes the crop and livestock reports that move agricultural futures."
-  },
-  "WASDE": {
-    "term": "World Agricultural Supply and Demand Estimates",
-    "meaning": "The USDA's monthly supply and demand report."
-  },
-  "EIA": {
-    "term": "Energy Information Administration",
-    "meaning": "Publishes the weekly energy inventory data that moves crude and natural gas."
   },
   "CME": {
     "term": "Chicago Mercantile Exchange",
@@ -166,14 +110,6 @@
   "BASIC": {
     "term": "Background Affiliation Status Information Center",
     "meaning": "NFA's public lookup for a firm's or individual's registration and disciplinary history."
-  },
-  "CRD": {
-    "term": "Central Registration Depository",
-    "meaning": "FINRA's registration database for the securities industry."
-  },
-  "EDGAR": {
-    "term": "Electronic Data Gathering, Analysis and Retrieval",
-    "meaning": "The SEC's filing system. It has nothing to do with CFTC registration."
   },
   "MIT": {
     "term": "Market-If-Touched",
@@ -209,11 +145,7 @@
   },
   "CFR": {
     "term": "Code of Federal Regulations",
-    "meaning": "Where federal rules are codified. CFTC regulations sit in Title 17; anti-money-laundering rules sit in Title 31."
-  },
-  "USC": {
-    "term": "United States Code",
-    "meaning": "Where federal statutes are codified, as opposed to the regulations agencies write under them."
+    "meaning": "Where federal rules are codified. CFTC regulations sit in Title 17."
   },
   "EFP": {
     "term": "Exchange for Physical",
@@ -239,17 +171,9 @@
     "term": "Notes Over Bonds",
     "meaning": "An intercommodity spread between 10-year Treasury note futures and T-Bond futures, trading the shape of the yield curve."
   },
-  "TED": {
-    "term": "Treasury-Eurodollar",
-    "meaning": "A spread between a Treasury bill rate and a private short-term rate, historically Eurodollar. Trades credit risk in the banking system rather than rate direction."
-  },
   "RBOB": {
     "term": "Reformulated Blendstock for Oxygenate Blending",
     "meaning": "The gasoline grade underlying the NYMEX gasoline futures contract, 42,000 gallons, quoted in dollars per gallon."
-  },
-  "RCR": {
-    "term": "Registered Commodity Representative",
-    "meaning": "An older name for an associated person, still used in some practice material."
   },
   "OTC": {
     "term": "Over The Counter",

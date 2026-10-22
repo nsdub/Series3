@@ -34,39 +34,20 @@ substance:
   example at a **limit move**.
 - A **spread position may not be less risky** than an outright long or short position.
 - **Leverage** can work **against** the customer as well as for them.
-- The FCM must publish **firm-specific disclosures** on its website.
 
 The older statement's warning that a stop-loss order may not limit losses is no longer in the
 prescribed text; the mechanics behind it (a stop becomes a market order, and a locked market
 offers no fill) are still examined under order types.
 
-Two further disclosures ride with it and are tested by name. The **bankruptcy disclosure**
-(Regulation 190.10) tells the customer that in an FCM insolvency customer property is shared
-**pro rata** and may not be returned in full. The **non-cash margin disclosure** tells the customer
-that securities deposited as margin may be sold or treated as cash in a bankruptcy.
-
-Since 2014 the FCM must also publish **firm-specific disclosures** (Regulation 1.55(k)): its
-financial condition, its principals, its business, material litigation, and the risks of the way
-it invests customer funds. These sit on the FCM's website and let a customer judge the firm, not
-just the product.
-
-Related disclosures, each triggered by a specific product:
-
-| Product | Disclosure |
-|---|---|
-| Options on futures | Options disclosure statement, **CFTC Reg 33.7** |
-| Foreign futures and options | **Reg 30.6** foreign-market disclosure |
-| Security futures | Security futures risk disclosure statement |
-| Cleared swaps | **Reg 22.16** |
-| Retail forex | **Reg 5.5** forex risk disclosure, including the firm's profitable-account percentages |
-| Electronic trading | Disclosure of the risks of system failure, delayed execution and lost stops |
+Options on futures carry a related disclosure of their own: the options disclosure statement,
+**CFTC Reg 33.7**.
 
 > [!TESTED] Signed, dated, before the account opens
 > Every version of the risk-disclosure question turns on the same three facts: the customer
 > **signs and dates** an acknowledgement, the firm keeps it, and it happens **before** the
-> account is opened. Options and foreign futures need their **own** statements; the futures
-> statement does not cover them. And the customer's signature acknowledges receipt, nothing
-> more — it is not a waiver of any right.
+> account is opened. Options need their **own** statement; the futures statement does not
+> cover them. And the customer's signature acknowledges receipt, nothing more — it is not a
+> waiver of any right.
 
 **Institutional customers** — eligible contract participants, other registrants, large
 institutions — may be treated differently: the FCM may open the account without the standard

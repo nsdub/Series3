@@ -903,21 +903,6 @@
       "difficulty": 2
     },
     {
-      "id": "mk.margin.066",
-      "format": "mc",
-      "prompt": "An exchange margins short options as the premium plus the greater of (a) the futures margin minus half the out-of-the-money amount or (b) half the futures margin. Futures margin is $2,400. A trader sells a $5.00 corn call for $0.12 ($600) when December corn is $4.80. The margin required is:",
-      "options": [
-        "$2,500",
-        "$3,000",
-        "$1,800",
-        "$600"
-      ],
-      "answer": 0,
-      "explanation": "The call is $0.20 out of the money, which on 5,000 bushels is $1,000; half is $500. Test (a) gives $2,400 minus $500, or $1,900. Test (b) gives $1,200. The greater is $1,900, plus the $600 premium equals $2,500.",
-      "citation": "Exchange margin rules",
-      "difficulty": 3
-    },
-    {
       "id": "mk.margin.067",
       "format": "mc",
       "prompt": "A clearing member owes variation margin to the clearinghouse on the day's settlement. The payment is due:",

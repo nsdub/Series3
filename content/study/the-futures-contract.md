@@ -40,20 +40,6 @@ months set by the growing season. The harvest splits them into old-crop months, 
 new-crop months, after it; the dividing line is the **crop year**, which runs from one harvest to
 the next. Crude oil, by contrast, lists every month of the year.
 
-## Reading a price screen (not on the exam)
-
-Price screens shorten the month to a single letter. NFA's Series 3 outline does not list these
-codes, so treat the table as reference, not something to memorise:
-
-| Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| F | G | H | J | K | M | N | Q | U | V | X | Z |
-
-A screen symbol strings three things together: the exchange's code for the commodity, the month
-letter, and the last digit of the year. On CME, December 2026 corn appears as `ZCZ6`: the code
-for corn, then Z for December, then 6 for 2026. Those commodity codes are exchange conventions you would look up, not something the exam
-expects you to know.
-
 ## Basis grade, premiums and discounts
 
 The exchange names one **basis grade** — the standard deliverable quality against which the contract

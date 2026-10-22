@@ -171,21 +171,6 @@
       "difficulty": 2
     },
     {
-      "id": "mk.hedge-theory.016",
-      "format": "mc",
-      "prompt": "In the same hedge, had corn risen to $5.00 cash and $5.00 futures, the farmer's effective price would be approximately:",
-      "options": [
-        "$4.50, since the futures loss offsets the higher cash price",
-        "$5.00",
-        "$4.00",
-        "$5.50"
-      ],
-      "answer": 0,
-      "explanation": "The farmer sells cash at $5.00 but loses $0.50 on the short futures, netting about $4.50. The hedge works in both directions, which is exactly its cost.",
-      "citation": "Hedging theory",
-      "difficulty": 2
-    },
-    {
       "id": "mk.hedge-theory.017",
       "format": "tf",
       "prompt": "Hedge accounts receive lower margin than speculative accounts.",
@@ -352,7 +337,7 @@
         "Fluctuations in foreign exchange rates"
       ],
       "answer": 0,
-      "explanation": "Input cost, product demand and currency are each assumed stable, which removes three of the exporter's four main risks. What remains is the cost of moving the product to the buyer, and a rise in freight rates would eat directly into the margin. That exposure can be hedged by buying freight futures.",
+      "explanation": "Input cost, product demand and currency are each assumed stable, which removes three of the exporter's four main risks. What remains is the cost of moving the product to the buyer, and a rise in freight rates would eat directly into the margin.",
       "citation": "Hedging theory",
       "difficulty": 2
     },

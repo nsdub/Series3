@@ -77,14 +77,13 @@ members' guaranty-fund contributions.
 | Layer | Body | Role |
 |---|---|---|
 | Statute | **Commodity Exchange Act** (1936) | The governing federal law |
-| Federal regulator | **CFTC** (created 1974) | Five Commissioners, no more than three from one party, appointed by the President with Senate confirmation to staggered five-year terms |
+| Federal regulator | **CFTC** (created 1974) | Exclusive federal jurisdiction over futures |
 | Self-regulatory organisation | **NFA** (began operations 1982) | Registration, audit, discipline, arbitration |
 | Exchange / DCM | CME Group, ICE, and others | Contract design, trading rules, market surveillance |
 | Clearing / DCO | CME Clearing, ICE Clear and others | Guarantee, margin, settlement |
 
 The CFTC has **exclusive jurisdiction** over futures and options on futures. The SEC regulates
-securities; **security futures** (futures on single stocks and narrow indices) are regulated
-jointly. Registration is **with the CFTC**, but NFA **performs** the registration function.
+securities. Registration is **with the CFTC**, but NFA **performs** the registration function.
 
 An exchange is a **designated contract market**. It writes the contract, sets trading hours, tick
 size, price limits and position limits, and enforces its own rules, subject to CFTC oversight and

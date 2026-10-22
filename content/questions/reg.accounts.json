@@ -297,21 +297,6 @@
       "difficulty": 1
     },
     {
-      "id": "reg.accounts.023",
-      "format": "mc",
-      "prompt": "A customer dies holding open futures positions. The firm should:",
-      "options": [
-        "Freeze trading in the account pending instructions from the estate representative",
-        "Liquidate all positions immediately without notice",
-        "Transfer the positions to the next of kin automatically",
-        "Continue trading under the existing power of attorney"
-      ],
-      "answer": 0,
-      "explanation": "Death terminates a power of attorney, so authority to trade ends. The account is restricted pending documentation from the estate's authorised representative, subject to the firm's right to manage risk on open positions.",
-      "citation": "Account agreement terms; agency law principles",
-      "difficulty": 3
-    },
-    {
       "id": "reg.accounts.024",
       "format": "mc",
       "prompt": "Which is required of a Member firm regarding customer information gathered under NFA's know-your-customer rule, Rule 2-30?",
@@ -379,30 +364,6 @@
       "explanation": "Discretion means deciding what or how much (the contract and the quantity); time-and-price discretion alone does not make an account discretionary, and needs no written authorisation to trade without contacting the customer first. A customer who habitually accepts recommendations has still made each decision, so the account is solicited, not discretionary.",
       "citation": "NFA Compliance Rule 2-8(a); CFTC Regulation 166.2",
       "difficulty": 2
-    },
-    {
-      "id": "reg.accounts.029",
-      "format": "mc",
-      "prompt": "On a customer's signed instruction to transfer an account, the carrying Member must confirm balances and open positions to the receiving Member within:",
-      "options": [
-        "Two business days, and then transfer within three business days",
-        "Thirty days",
-        "Five business days",
-        "Ten business days"
-      ],
-      "answer": 0,
-      "explanation": "Rule 2-27(a): the carrying Member confirms all balances and open positions to the receiving Member within two business days of the signed instruction, and effects the transfer within three business days of the day the confirmation was due, or such further time as due diligence requires.",
-      "citation": "NFA Compliance Rule 2-27(a)",
-      "difficulty": 2
-    },
-    {
-      "id": "reg.accounts.030",
-      "format": "tf",
-      "prompt": "A carrying Member may retain a customer's entire balance during an account transfer to protect itself against future claims.",
-      "answer": 1,
-      "explanation": "False. Rule 2-27 requires the carrying Member, on a signed customer instruction, to confirm all balances and open positions to the receiving Member within two business days and to effect the transfer within three business days after that, or such further time as due diligence requires. Nothing permits holding the balance back.",
-      "citation": "NFA Compliance Rule 2-27(a)",
-      "difficulty": 3
     },
     {
       "id": "reg.accounts.032",
@@ -537,15 +498,6 @@
       "difficulty": 3
     },
     {
-      "id": "reg.accounts.042",
-      "format": "tf",
-      "prompt": "NFA Compliance Rule 2-27 does not prohibit a carrying Member from transferring a customer's account on the strength of the customer's oral request.",
-      "answer": 0,
-      "explanation": "True. Rule 2-27(c) says so expressly. What a signed instruction (giving the customer's name, address and account number and the receiving Member's name and address) does is start the rule's timetable: confirm balances and open positions within two business days, then effect the transfer within three business days after that. An oral request may still be honoured; it simply does not trigger those deadlines.",
-      "citation": "NFA Compliance Rule 2-27(a) and (c)",
-      "difficulty": 2
-    },
-    {
       "id": "reg.accounts.043",
       "format": "mc",
       "prompt": "A CTA who is not an Associate of an IB telephones the IB with an order for a customer's account, saying he holds the customer's trading authority. The IB has nothing on file about the CTA. Before accepting the order, the IB must obtain:",
@@ -603,15 +555,6 @@
       "answer": 3,
       "explanation": "Rule 2-30(g) requires the Member to record that the customer declined, and NFA's interpretive notice on the rule confirms that a customer who declines may still open an account. What must always be obtained is the true name, address and occupation that Regulation 1.37(a) requires. A Member whose APs coax customers into declining has not discharged its duty to obtain the information and cannot hide behind the record.",
       "citation": "NFA Compliance Rule 2-30(g); NFA Interpretive Notice 9004",
-      "difficulty": 2
-    },
-    {
-      "id": "reg.accounts.047",
-      "format": "tf",
-      "prompt": "A customer's written power of attorney authorising an AP to trade her futures account without specific instructions is, by itself, sufficient authority for the AP to trade foreign futures for her without specific instructions.",
-      "answer": 1,
-      "explanation": "False. Rule 2-8(a) requires the customer to have specifically authorised discretion over foreign futures or foreign options transactions in writing, and Regulation 166.2(b) requires authority to trade foreign futures or foreign options without specific authorisation to be expressly documented. A general futures power of attorney does not reach them.",
-      "citation": "NFA Compliance Rule 2-8(a); CFTC Regulation 166.2(b)",
       "difficulty": 2
     },
     {

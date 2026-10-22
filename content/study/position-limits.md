@@ -14,11 +14,8 @@ commodity. Limits are set by the **CFTC** for certain contracts and by the **exc
 others, and they exist to prevent a single trader from accumulating a position large enough to
 distort the market or attempt a squeeze.
 
-**Federal limits** (CEA Section 4a and Part 150) have applied for decades to the legacy
-agricultural contracts — corn, wheat, oats, soybeans, soybean meal, soybean oil, cotton and the
-Kansas City and Minneapolis wheats — and since the 2020 rule to a wider set of core physical
-contracts in energy and metals. Everything else carries **exchange-set** limits or **position
-accountability** levels, which the exchange must have for every contract it lists.
+Contracts without **federal limits** (CEA Section 4a and Part 150) carry **exchange-set** limits or
+**position accountability** levels, which the exchange must have for every contract it lists.
 
 The essential exemption: a **bona fide hedger may exceed speculative position limits**. The
 economic logic is that a hedger's futures position offsets a real cash-market exposure, so it does
@@ -28,8 +25,7 @@ receive a hedge exemption, and must be able to demonstrate the underlying cash p
 Limits apply **at all times, including intraday** — a trader who breaches a limit during the
 session and reduces the position before the close has still violated it — and are commonly
 expressed separately for the **spot month**, for any **single month**, and for **all months
-combined**. The spot-month limit is tightest, since deliverable supply is most constrained there;
-the federal spot-month limit is set at **25% of estimated deliverable supply**.
+combined**. The spot-month limit is tightest, since deliverable supply is most constrained there.
 
 Positions are **aggregated** across accounts under common ownership or control. A trader cannot
 evade a limit by spreading positions across several accounts or several brokers; the limit follows
@@ -58,11 +54,6 @@ different thresholds, and the exam relies on candidates confusing them.
 - The trader holding the reportable position files **Form 40**, the statement of reporting
   trader, when the CFTC calls for it, identifying itself, the nature of its business, its use of
   the markets, and whether its positions are **hedging or speculative**.
-
-The data feeds the CFTC's weekly **Commitments of Traders** report, which breaks open interest into
-reportable and non-reportable categories, and reportable positions into commercial (hedging) and
-non-commercial (speculative). Traders read it as a sentiment indicator; its regulatory purpose is
-market surveillance.
 
 > [!TESTED] Who files what
 > The **FCM** files the daily large-trader report and **Form 102**; the **trader** files **Form

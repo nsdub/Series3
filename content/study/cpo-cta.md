@@ -119,12 +119,8 @@ registrant.
 ## Loans from a pool — Rule 2-45
 
 A commodity pool may **not** lend money to its own CPO, or to any affiliated or related entity.
-Since a 2026 amendment the rule carries three narrow exceptions: a CPO that is, or is affiliated
-with, an SEC-registered adviser managing at least $1.5 billion, lending from a 4.13 or 4.7 pool on
-terms that are commercially reasonable and fair to participants, with monitoring and records; pools
-that are registered investment companies or business development companies; and the transactions
-listed in Interpretive Notice 9062. Outside those, the prohibition does not turn on the interest
-rate, the security offered, or the participants' consent.
+The prohibition does not turn on the interest rate, the security offered, or the participants'
+consent.
 
 ## Pool operation
 

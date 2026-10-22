@@ -82,11 +82,6 @@ function that a wager does not.
 ## Market bias and sentiment
 
 - **Bullish** — expecting higher prices. **Bearish** — expecting lower.
-- The **Commitments of Traders** report separates reportable positions into commercial (hedging)
-  and non-commercial (speculative), and is read as a sentiment gauge. Its regulatory purpose,
-  though, is **market surveillance**.
 - **Open interest** confirms trend: rising price on rising open interest implies new money entering;
   rising price on falling open interest implies short covering, which is a weaker signal because
   the buying is finite.
-- **Contrary opinion** — when nearly everyone is bullish, there is nobody left to buy; extreme
-  consensus is read as a reversal warning rather than a confirmation.

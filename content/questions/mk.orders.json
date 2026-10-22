@@ -306,21 +306,6 @@
       "difficulty": 1
     },
     {
-      "id": "mk.orders.022",
-      "format": "mc",
-      "prompt": "A head and shoulders top is completed when the price:",
-      "options": [
-        "Breaks below the neckline",
-        "Forms a third peak above the head",
-        "Closes above the right shoulder",
-        "Gaps higher on heavy volume"
-      ],
-      "answer": 0,
-      "explanation": "A head and shoulders top has three peaks with the middle one highest. The reversal signal is a break below the neckline joining the two intervening lows.",
-      "citation": "Technical analysis conventions",
-      "difficulty": 2
-    },
-    {
       "id": "mk.orders.023",
       "format": "mc",
       "prompt": "Point-and-figure charts differ from bar charts in that they:",
@@ -332,21 +317,6 @@
       ],
       "answer": 0,
       "explanation": "Point-and-figure has no time axis. It records price movement in defined increments and only marks a new column when a reversal of specified size occurs.",
-      "citation": "Technical analysis conventions",
-      "difficulty": 2
-    },
-    {
-      "id": "mk.orders.024",
-      "format": "mc",
-      "prompt": "A moving average is best described as:",
-      "options": [
-        "A trend-following indicator that lags price by construction",
-        "A leading indicator of reversals",
-        "A measure of open interest",
-        "A fundamental supply metric"
-      ],
-      "answer": 0,
-      "explanation": "Averaging past prices necessarily lags. A short average crossing above a long average is a conventional buy signal, but it confirms rather than anticipates.",
       "citation": "Technical analysis conventions",
       "difficulty": 2
     },
@@ -394,21 +364,6 @@
       "explanation": "A low ratio means little inventory cushion relative to consumption, so any disruption to supply has an outsized price effect.",
       "citation": "Fundamental analysis conventions",
       "difficulty": 3
-    },
-    {
-      "id": "mk.orders.028",
-      "format": "mc",
-      "prompt": "The WASDE report is published by:",
-      "options": [
-        "The USDA",
-        "The CFTC",
-        "The Energy Information Administration",
-        "The Federal Reserve"
-      ],
-      "answer": 0,
-      "explanation": "World Agricultural Supply and Demand Estimates is a USDA publication and is a significant mover of agricultural markets on release.",
-      "citation": "USDA reporting",
-      "difficulty": 2
     },
     {
       "id": "mk.orders.029",
@@ -534,43 +489,13 @@
       "difficulty": 1
     },
     {
-      "id": "mk.orders.038",
-      "format": "mc",
-      "prompt": "A double top is:",
-      "options": [
-        "Two failures to break through the same resistance level",
-        "Two consecutive limit-up sessions",
-        "A gap followed by a reversal",
-        "A pattern requiring rising open interest"
-      ],
-      "answer": 0,
-      "explanation": "A double top marks two rejections at the same level and is read as a reversal signal when the intervening low is broken.",
-      "citation": "Technical analysis conventions",
-      "difficulty": 2
-    },
-    {
-      "id": "mk.orders.039",
-      "format": "mc",
-      "prompt": "The EIA publishes which market-moving data?",
-      "options": [
-        "Weekly energy inventories",
-        "Cattle on feed",
-        "Prospective plantings",
-        "Employment figures"
-      ],
-      "answer": 0,
-      "explanation": "The Energy Information Administration publishes weekly petroleum and natural gas inventories. The agricultural reports are USDA publications.",
-      "citation": "EIA reporting",
-      "difficulty": 2
-    },
-    {
       "id": "mk.orders.040",
       "format": "mc",
       "prompt": "Which is a fundamental rather than a technical consideration?",
       "options": [
         "Ending stocks of a crop",
-        "A break of the 50-day moving average",
-        "A head and shoulders neckline",
+        "A break of an uptrend line",
+        "Prices holding at a support level",
         "A gap on the daily chart"
       ],
       "answer": 0,
@@ -843,15 +768,6 @@
       "difficulty": 2
     },
     {
-      "id": "mk.orders.059",
-      "format": "tf",
-      "prompt": "A head-and-shoulders bottom is read as a bullish reversal pattern.",
-      "answer": 0,
-      "explanation": "True. The inverse of the head-and-shoulders top, it forms after a decline and is confirmed by a break above the neckline. A descending triangle, by contrast, is a bearish formation.",
-      "citation": "Technical analysis conventions",
-      "difficulty": 2
-    },
-    {
       "id": "mk.orders.060",
       "format": "mc",
       "prompt": "A speculator expects a recession to deepen. The consistent trade in interest-rate futures is to:",
@@ -865,21 +781,6 @@
       "explanation": "A slowdown lowers credit demand and invites central-bank easing, so rates fall. Bond prices move inversely to yields, so the trader buys interest-rate futures.",
       "citation": "Fundamental analysis conventions",
       "difficulty": 2
-    },
-    {
-      "id": "mk.orders.061",
-      "format": "mc",
-      "prompt": "Coupon interest on U.S. Treasury notes and bonds is paid:",
-      "options": [
-        "Semiannually",
-        "Monthly",
-        "Annually",
-        "At maturity only"
-      ],
-      "answer": 0,
-      "explanation": "Treasury notes and bonds pay a fixed coupon twice a year. Treasury bills pay no coupon and are sold at a discount instead.",
-      "citation": "Fundamental analysis conventions",
-      "difficulty": 1
     },
     {
       "id": "mk.orders.062",
@@ -921,15 +822,6 @@
       "difficulty": 1
     },
     {
-      "id": "mk.orders.065",
-      "format": "tf",
-      "prompt": "A chartist who sees an ascending triangle forming expects a breakout from the pattern to carry prices lower.",
-      "answer": 1,
-      "explanation": "False. An ascending triangle has a flat resistance line and a series of rising lows, showing buyers becoming more aggressive. It is read as a bullish formation, and a breakout is expected to carry prices upward through the resistance. A descending triangle is the bearish counterpart.",
-      "citation": "Technical analysis conventions",
-      "difficulty": 1
-    },
-    {
       "id": "mk.orders.066",
       "format": "mc",
       "prompt": "A customer offsets a position in the nearby delivery month and simultaneously establishes the same position in a deferred month of the same contract. This is called a:",
@@ -942,15 +834,6 @@
       "answer": 0,
       "explanation": "A switch, also called a roll, liquidates a contract in one delivery month and replaces it with the same position in a later month of the same commodity. It is used to keep a position alive past the nearby month's expiry without going through delivery.",
       "citation": "Exchange order types",
-      "difficulty": 1
-    },
-    {
-      "id": "mk.orders.067",
-      "format": "tf",
-      "prompt": "A double bottom formation is read by chartists as a signal that prices are likely to break sharply lower.",
-      "answer": 1,
-      "explanation": "False. A double bottom forms when price twice falls to the same support level and rebounds each time. Chartists read it as a bullish reversal pattern: the decline has been tested and held, and the next major move is expected to be upward. Its bearish counterpart is the double top.",
-      "citation": "Technical analysis conventions",
       "difficulty": 1
     },
     {
@@ -1053,15 +936,6 @@
       "difficulty": 2
     },
     {
-      "id": "mk.orders.075",
-      "format": "tf",
-      "prompt": "A short-term moving average crossing above a long-term moving average is conventionally read as a buy signal.",
-      "answer": 0,
-      "explanation": "True. The crossover shows recent prices rising faster than the longer trend, and is the conventional buy signal. Moving averages lag price by construction, so the signal confirms a move already under way rather than anticipating it.",
-      "citation": "Technical analysis",
-      "difficulty": 1
-    },
-    {
       "id": "mk.orders.076",
       "format": "mc",
       "prompt": "The central bank raises short-term interest rates sharply while long-term rates change little. The yield curve is most likely to:",
@@ -1151,38 +1025,14 @@
       "prompt": "Soybeans have traded sideways between $11.80 and $12.20 for six weeks, then close decisively at $12.45. A chartist reads the close at $12.45 as:",
       "options": [
         "A breakout from a congestion area, signalling the start of an upward move",
-        "Completion of a head-and-shoulders top",
-        "A double bottom, signalling a decline",
+        "A break below support, signalling the start of a decline",
+        "A failed test of resistance, signalling a return to the range",
         "Of no significance, since a sideways range carries no information"
       ],
       "answer": 0,
-      "explanation": "A band of sideways trading with no clear trend is a congestion area, and its edges act as support and resistance. A decisive break out of the area is read as the start of a move in the direction of the break, here upward. A head-and-shoulders top is a bearish pattern completed by a break below the neckline, not a break above resistance.",
+      "explanation": "A band of sideways trading with no clear trend is a congestion area, and its edges act as support and resistance. A decisive break out of the area is read as the start of a move in the direction of the break, here upward. The break is through resistance at $12.20, not support at $11.80, and a decisive close beyond resistance means resistance has failed, not held.",
       "citation": "Technical analysis",
       "difficulty": 2
-    },
-    {
-      "id": "mk.orders.083",
-      "format": "mc",
-      "prompt": "The USDA's Prospective Plantings report provides:",
-      "options": [
-        "Weekly petroleum inventories",
-        "Farmers' intended acreage for the coming season",
-        "The number of cattle in feedlots",
-        "Interest rate projections"
-      ],
-      "answer": 1,
-      "explanation": "Prospective Plantings surveys farmers on the acreage they intend to plant, an early supply estimate that moves grain markets on release. Weekly petroleum inventories come from the EIA, and cattle numbers from the USDA's separate Cattle on Feed report.",
-      "citation": "USDA reporting",
-      "difficulty": 1
-    },
-    {
-      "id": "mk.orders.084",
-      "format": "tf",
-      "prompt": "On an electronic order book with price-time priority, reducing the quantity of a resting order without changing its price costs the order its place in the queue.",
-      "answer": 1,
-      "explanation": "False. A cancel-replace loses queue position when it changes the price or increases the quantity, because either would let the order jump ahead of orders entered earlier. A reduction in quantity at the same price disadvantages no one, so the order keeps its place.",
-      "citation": "Exchange order handling",
-      "difficulty": 3
     }
   ]
 }

@@ -74,9 +74,8 @@ the futures-specific usage is what to check.
 - **FCM**, **IB**, **CPO**, **CTA**, **AP** — see *Registration Categories*.
 - **Scalper** — trades minimal price increments in size, supplying liquidity.
 - **Hedger** — offsets a cash-market exposure. **Speculator** — takes on risk for return.
-- **Commercial** — a market participant with a cash-market business; the Commitments of Traders
-  report groups these as the hedging side. **Non-commercial** — everyone else, read as the
-  speculative side.
+- **Commercial** — a market participant with a cash-market business. **Non-commercial** — everyone
+  else, read as the speculative side.
 - **Local** — a floor trader trading their own account.
 - **Clearing member / non-clearing member** — whether the firm faces the clearinghouse directly.
 
@@ -91,8 +90,6 @@ the futures-specific usage is what to check.
   interest is **technically strong**.
 - **Contingency order** — the older collective name for any order that executes only when a
   condition is met: stops, market-if-touched, market-on-close.
-- **Registered commodity representative (RCR)** — an older name for an associated person that
-  some practice material still uses.
 
 ## Commonly confused pairs
 

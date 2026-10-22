@@ -326,30 +326,6 @@
       "section": "arbitration",
       "citation": "NFA Code of Arbitration"
     },
-    {
-      "id": "numbers.sar",
-      "group": "numbers",
-      "front": "Suspicious activity report for an FCM or IB",
-      "back": "$5,000 threshold. Within 30 days of detection (60 if no suspect). Filed with FinCEN. Never tell the customer.",
-      "section": "aml-and-ethics",
-      "citation": "31 CFR 1026.320"
-    },
-    {
-      "id": "numbers.ctr",
-      "group": "numbers",
-      "front": "Currency transaction report",
-      "back": "Cash over $10,000, filed with FinCEN whether or not anything is suspicious. Splitting deposits to avoid it is structuring.",
-      "section": "aml-and-ethics",
-      "citation": "31 CFR 1010.311"
-    },
-    {
-      "id": "numbers.segregation",
-      "group": "numbers",
-      "front": "An FCM fails 20% short in segregation. A customer had $100,000.",
-      "back": "About $80,000 back, pro rata with every other customer; an unsecured creditor for the rest. No SIPC, no FDIC.",
-      "section": "segregation",
-      "citation": "CFTC Part 190; Bankruptcy Code Subchapter IV"
-    },
 
     {
       "id": "rules.register",
@@ -369,7 +345,7 @@
       "id": "rules.risk-disclosure",
       "group": "rules",
       "front": "The risk disclosure statement: when, and what the customer does",
-      "back": "Before the account opens. The customer signs and dates an acknowledgement of receipt. Options and foreign futures need their own statements.",
+      "back": "Before the account opens. The customer signs and dates an acknowledgement of receipt. Options need their own statement.",
       "section": "disclosure",
       "citation": "CFTC Regulation 1.55"
     },

@@ -322,7 +322,7 @@
         "A call and a put at the same strike"
       ],
       "answer": 0,
-      "explanation": "A calendar spread sells near-term time decay and buys a longer-dated option at the same strike. A diagonal spread varies both strike and expiry.",
+      "explanation": "A calendar spread sells near-term time decay and buys a longer-dated option at the same strike.",
       "citation": "Options strategy conventions",
       "difficulty": 2
     },
@@ -499,21 +499,6 @@
       "explanation": "The option hedge buys asymmetry — protection one way, participation the other — and the premium is what that asymmetry costs.",
       "citation": "Hedging theory",
       "difficulty": 1
-    },
-    {
-      "id": "mk.options.035",
-      "format": "mc",
-      "prompt": "A diagonal spread involves:",
-      "options": [
-        "Different strikes and different expiries",
-        "The same strike and expiry",
-        "Different strikes and the same expiry",
-        "The same strike and different underlyings"
-      ],
-      "answer": 0,
-      "explanation": "Vertical spreads vary strike, horizontal spreads vary expiry, and diagonal spreads vary both.",
-      "citation": "Options strategy conventions",
-      "difficulty": 2
     },
     {
       "id": "mk.options.036",

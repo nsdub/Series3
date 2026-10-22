@@ -25,8 +25,7 @@ guarantee, or secure futures trades. Segregated funds:
   FCM that the funds are customer funds and may not be used to offset the FCM's own debts
 
 Segregated funds may be commingled with **other customers'** segregated funds in one account;
-what they may never touch is the firm's money. Customers' funds are held collectively, which is
-what makes the pro rata sharing in bankruptcy possible.
+what they may never touch is the firm's money.
 
 The FCM must compute its segregation requirement **daily**, as of the close of each business day,
 and file the computation with its regulator. If the amount actually held is less than the amount
@@ -45,47 +44,24 @@ customers, so that one customer's margin deficit is never covered by another cus
 > firm's obligations, even briefly, even against collateral, is a segregation violation. So is
 > using one customer's excess to cover another customer's deficit. The direction is everything.
 
-## Three separate pools
+## What segregation covers
 
-| Pool | Regulation | Covers |
-|---|---|---|
-| **Segregated** | 1.20 | US futures and options on US futures |
-| **Secured amount** | **30.7** | Foreign futures and foreign options |
-| **Cleared swaps customer account** | Part 22 (LSOC) | Cleared swaps |
+Segregation under Regulation 1.20 covers US futures and options on US futures.
 
-Funds may **not be moved between** these pools to cover a shortfall in another. A common exam item
-tests whether a customer's US futures margin can be used against a foreign futures deficit; it
-cannot.
+If an FCM fails short in segregation, its customers share what is there in proportion to their
+balances, and there is no SIPC-style insurance to make up the gap — which is why the risk
+disclosure statement warns about it.
 
-## Bankruptcy
-
-If an FCM fails, customer segregated funds are **not** part of the FCM's bankruptcy estate in the
-ordinary sense. Customers share **pro rata** within their account class in the property of that
-class. That pro rata sharing is the point candidates miss: segregation does not guarantee any
-individual customer is made whole; it gives the customer class priority and then divides what
-exists proportionally.
-
-Customers are **unsecured general creditors** for any shortfall beyond the segregated pool. There
-is **no SIPC equivalent** for futures — no insurance fund makes up a segregation deficiency. The
-rules are in **Part 190** and Subchapter IV of Chapter 7 of the Bankruptcy Code, and the
-possibility is disclosed to every customer in the bankruptcy disclosure statement.
-
-> [!TESTED] Pro rata, not first in line, not insured
-> The bankruptcy question always has the same shape. A customer with $100,000 in a failed FCM
-> that is 20% short in segregation recovers about $80,000 from the pool, shares pro rata with
-> every other futures customer, and is an unsecured creditor for the rest. There is no SIPC, no
-> FDIC, no guarantee fund. Options that promise full recovery, priority over other customers,
-> or insurance are wrong.
+> [!TESTED] Proportional recovery, no insurance
+> A customer with $100,000 at an FCM that fails 20% short in segregation gets back about $80,000,
+> sharing proportionally with every other customer. Answers promising full recovery, priority
+> over other customers, or insurance are wrong.
 
 ## Where segregated funds may be held
 
 Permitted depositories under Regulation 1.20 are **banks and trust companies**, **derivatives
 clearing organisations**, and **other FCMs**; Regulation 1.49 governs the currency and location of
-those deposits. Investments of segregated funds are restricted by **Regulation 1.25** to a defined
-list of high-quality instruments — US government securities, certain municipal and
-government-sponsored-enterprise securities, money market funds meeting specified conditions. Under
-Regulation 1.29 the FCM keeps the interest earned and bears any loss on those investments; the
-customer's balance is not reduced by them.
+those deposits.
 
 ## Introducing brokers
 

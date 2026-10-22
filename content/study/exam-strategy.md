@@ -54,8 +54,8 @@ section is about the test.
 7. **Learn substance, not rule numbers.** The exam names a rule in the question stem and asks
    what it requires; it never asks you to recall a number. Know the handful that recur as names
    for their subject (2-29 promotional material, 2-30 customer information, 2-8 discretion,
-   2-9 supervision, 1.55 risk disclosure, 4.7 and 4.13 exemptions, 30.7 secured amount) and
-   spend the rest of the effort on what they say.
+   2-9 supervision, 1.55 risk disclosure, 4.7 and 4.13 exemptions) and spend the rest of the
+   effort on what they say.
 
 > [!TESTED] The calculation method that survives exam pressure
 > Every arithmetic question on the paper is one of five: a profit or loss, a margin call, a
