@@ -74,8 +74,8 @@ export default function Settings({ onClose }: { onClose: () => void }) {
               </div>
               <p className="mb-3 text-[14px] leading-snug text-[var(--text-2)]">
                 This code is yours. Enter it on your own second device — anyone else who has it
-                shares your progress, your score and your misses. To give the app to someone else,
-                send them the link and let them make their own code.
+                shares your progress, your score and your misses. Someone else using the app should
+                make their own code.
               </p>
               <button type="button" onClick={() => void runSync()} className="btn btn-accent">
                 Sync now
@@ -175,7 +175,7 @@ export default function Settings({ onClose }: { onClose: () => void }) {
             type="date"
             value={state.examDate}
             onChange={(e) => setExamDate(e.target.value)}
-            className="num mt-2 w-full rounded-2xl bg-[var(--surface-2)] px-4 py-3 text-[16px] font-semibold outline-none"
+            className="date-input num mt-2 block w-full min-w-0 rounded-2xl bg-[var(--surface-2)] px-4 py-3 text-[16px] font-semibold outline-none"
           />
         </section>
 
