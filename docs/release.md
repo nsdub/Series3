@@ -58,39 +58,27 @@ BUILD production` creates it); send it for review from Play Console.
 
 ## iOS
 
-Needs Xcode and an Apple Developer team. Not yet possible: Citrus Industries Ltd has no Apple
-Developer account as of 2026-10-22.
-
-Once it has one **(you)**:
-
-1. Enrol Citrus Industries Ltd in the Apple Developer Program (organisation, D-U-N-S number,
-   US$99 a year).
-2. In App Store Connect, create the app: name "Series 3 Exam Prep", bundle ID
-   `app.series3examprep` (register it under Identifiers first), SKU `series3examprep`, primary
-   language English (U.S.).
-3. Create an App Store Connect API key (Users and Access → Integrations → Team Keys, role App
-   Manager), save the `.p8` to `~/.config/series3/`, and note the Key ID and Issuer ID.
-
-Then a build and upload:
+Signing is automatic under the Citrus Industries Ltd. team (7M48C3WL5U), which is signed into Xcode
+on the release Mac. The app record is "Series 3 Exam Prep" in App Store Connect (Apple ID
+6826995722); 1.0.1 (build 2) was submitted for review on 2026-10-25.
 
 ```bash
 cd ios/App
 xcodebuild -project App.xcodeproj -scheme App -configuration Release \
   -archivePath build/App.xcarchive -destination 'generic/platform=iOS' \
-  DEVELOPMENT_TEAM=<team id> MARKETING_VERSION=$(cat ../../VERSION) \
-  CURRENT_PROJECT_VERSION=$(cat ../../BUILD) \
-  -allowProvisioningUpdates -authenticationKeyPath ~/.config/series3/AuthKey_<key id>.p8 \
-  -authenticationKeyID <key id> -authenticationKeyIssuerID <issuer id> archive
-xcodebuild -exportArchive -archivePath build/App.xcarchive -exportPath build/export \
-  -exportOptionsPlist ExportOptions.plist -allowProvisioningUpdates \
-  -authenticationKeyPath ~/.config/series3/AuthKey_<key id>.p8 \
-  -authenticationKeyID <key id> -authenticationKeyIssuerID <issuer id>
+  DEVELOPMENT_TEAM=7M48C3WL5U CODE_SIGN_STYLE=Automatic \
+  MARKETING_VERSION=$(cat ../../VERSION) CURRENT_PROJECT_VERSION=$(cat ../../BUILD) \
+  -allowProvisioningUpdates archive
+cp ExportOptions.plist build/ExportUpload.plist
+/usr/libexec/PlistBuddy -c "Add :teamID string 7M48C3WL5U" build/ExportUpload.plist
+xcodebuild -exportArchive -archivePath build/App.xcarchive -exportPath build/upload \
+  -exportOptionsPlist build/ExportUpload.plist -allowProvisioningUpdates
 ```
 
-`ExportOptions.plist` (method `app-store-connect`, destination `upload`) uploads the build
-straight to App Store Connect, where it appears in TestFlight. Fill the listing from
-[store/app-store-listing.md](store/app-store-listing.md), the privacy answers from
-[store/data-disclosures.md](store/data-disclosures.md), attach the build and submit for review.
+The export uploads straight to App Store Connect. Then, in App Store Connect: set the version
+number to match `VERSION`, attach the build, and Add for Review, then Submit. iPhone screenshots for
+the default slot must be 1206 × 2622 (the iPhone 17 Pro simulator); the 1320 × 2868 set in
+`docs/store/screenshots/ios/` is rejected there.
 
 ## The server
 
